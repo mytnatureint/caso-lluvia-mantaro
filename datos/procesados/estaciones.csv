@@ -1,0 +1,9 @@
+id,nombre,serie,codigo_archivo,lat,lon,alt
+472D9030,Marcapomacocha,reciente_horaria,,-11.40443,-76.32508,4443.0
+110037,Cerro de Pasco,reciente_diaria,000593,-10.69341,-76.26421,4357.0
+111046,La Oroya,reciente_diaria,000604,-11.57177,-75.95762,3842.0
+111005,Jauja,reciente_diaria,000503,-11.78663,-75.48687,3363.0
+112056,Huayao,reciente_diaria,000635,-12.0402,-75.32049,3321.0
+H000503,Jauja,historica,000503,-11.78663,-75.48687,3363.0
+H000635,Huayao,historica,000635,-12.0402,-75.32049,3321.0
+IGP,IGP Huancayo,igp_horaria,,-12.0401,-75.32049,3329.0

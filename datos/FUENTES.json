@@ -1,0 +1,2630 @@
+[
+ {
+  "ruta": "ana_hidrografia/ana_idep_uh_metadata.json",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7?f=pjson",
+  "bytes": 12230,
+  "sha256": "a8d8ad3986ca6c236668f237b5dc64551b3c3677a47347a97cd1f0ac2a100690",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7?f=pjson",
+  "fecha_descarga": "2026-10-28T19:59:10.824047+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_ids.json",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?f=json&where=1%3D1&returnIdsOnly=true&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+  "bytes": 1940,
+  "sha256": "1ee3c596863a0fec9b29cbfe2ac68ecad8936634adbf5ef1c3619ff2422ce544",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?f=json&where=1%3D1&returnIdsOnly=true&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+  "fecha_descarga": "2026-10-28T19:59:56.325707+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000000.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=47%2C48%2C49%2C50%2C51%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C67%2C68%2C73%2C74%2C75%2C76%2C77%2C78&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10481,
+  "sha256": "49cc8e269e2c9a3cbeb1ab80990b618811dea39734139fd3e37a405c3d3638c0",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=47%2C48%2C49%2C50%2C51%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C67%2C68%2C73%2C74%2C75%2C76%2C77%2C78&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:03.213995+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000025.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=80%2C86%2C87%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10237,
+  "sha256": "f25cd3bea355bafed254e72a13f1de05ef47d8463051637a1f0584408368241c",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=80%2C86%2C87%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:03.193381+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000050.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C225%2C226%2C228%2C230%2C263%2C264%2C265%2C266%2C705%2C723%2C724%2C725%2C726%2C727%2C728%2C729&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10257,
+  "sha256": "4b8db3e6d8b49c587ed5a85af84bcd37d9935898c090a5e39bee7dd26815ec54",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C225%2C226%2C228%2C230%2C263%2C264%2C265%2C266%2C705%2C723%2C724%2C725%2C726%2C727%2C728%2C729&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:03.722782+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000075.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=730%2C731%2C732%2C733%2C734%2C735%2C736%2C738%2C739%2C740%2C741%2C742%2C743%2C744%2C745%2C746%2C749%2C751%2C752%2C753%2C754%2C755%2C756%2C757%2C758&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10208,
+  "sha256": "8fc89a485bbb61115ed4871ffae1f8481fdaf2308f9478f63b13a09124fc6e5c",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=730%2C731%2C732%2C733%2C734%2C735%2C736%2C738%2C739%2C740%2C741%2C742%2C743%2C744%2C745%2C746%2C749%2C751%2C752%2C753%2C754%2C755%2C756%2C757%2C758&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:03.722917+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000100.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=759%2C760%2C761%2C762%2C763%2C764%2C765%2C766%2C767%2C768%2C769%2C770%2C771%2C772%2C773%2C774%2C775%2C776%2C777%2C778%2C779%2C780%2C781%2C782%2C783&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10173,
+  "sha256": "a16b45b240dc29ccec922c6e9690ad32b7f84b29b2aa336693cabde5eb70df84",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=759%2C760%2C761%2C762%2C763%2C764%2C765%2C766%2C767%2C768%2C769%2C770%2C771%2C772%2C773%2C774%2C775%2C776%2C777%2C778%2C779%2C780%2C781%2C782%2C783&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:09.355711+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000125.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=790%2C791%2C792%2C793%2C795%2C799%2C800%2C801%2C802%2C803%2C804%2C805%2C806%2C807%2C808%2C809%2C810%2C811%2C812%2C813%2C814%2C816%2C817%2C832%2C833&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10146,
+  "sha256": "25e1f2af05a37cea3bf00dd3b49abb373c672815a30e5ddf187afd7c80e96ba9",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=790%2C791%2C792%2C793%2C795%2C799%2C800%2C801%2C802%2C803%2C804%2C805%2C806%2C807%2C808%2C809%2C810%2C811%2C812%2C813%2C814%2C816%2C817%2C832%2C833&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:09.382008+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000150.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=834%2C835%2C836%2C838%2C840%2C854%2C872%2C882%2C883%2C884%2C1165%2C1166%2C1167%2C1168%2C1169%2C1170%2C1171%2C1172%2C1173%2C1174%2C1175%2C1176%2C1177%2C1178%2C1179&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10220,
+  "sha256": "0468c12cf4278df87ccd6a82a0e9415ada3a758f56c840b9bfb1e7c630a01026",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=834%2C835%2C836%2C838%2C840%2C854%2C872%2C882%2C883%2C884%2C1165%2C1166%2C1167%2C1168%2C1169%2C1170%2C1171%2C1172%2C1173%2C1174%2C1175%2C1176%2C1177%2C1178%2C1179&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:09.294970+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000175.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1180%2C1181%2C1182%2C1183%2C1184%2C1185%2C1186%2C1187%2C1188%2C1189%2C1190%2C1191%2C1192%2C1193%2C1194%2C1195%2C1196%2C1197%2C1198%2C1199%2C1200%2C1201%2C1202%2C1203%2C1204&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10137,
+  "sha256": "7f72dbaf7e47fd322b56e0c5600dadc617246f0adbacd52d4a008eacff70e81f",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1180%2C1181%2C1182%2C1183%2C1184%2C1185%2C1186%2C1187%2C1188%2C1189%2C1190%2C1191%2C1192%2C1193%2C1194%2C1195%2C1196%2C1197%2C1198%2C1199%2C1200%2C1201%2C1202%2C1203%2C1204&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:09.326413+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000200.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1205%2C1206%2C1207%2C1208%2C1209%2C1210%2C1211%2C1212%2C1213%2C1214%2C1215%2C1216%2C1217%2C1218%2C1219%2C1220%2C1221%2C1222%2C1223%2C1224%2C1225%2C1226%2C1227%2C1228%2C1229&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10288,
+  "sha256": "c304f712ddc7db581527a7197118b60ff1968e0f8938cb251eb5ef1de6802695",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1205%2C1206%2C1207%2C1208%2C1209%2C1210%2C1211%2C1212%2C1213%2C1214%2C1215%2C1216%2C1217%2C1218%2C1219%2C1220%2C1221%2C1222%2C1223%2C1224%2C1225%2C1226%2C1227%2C1228%2C1229&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:15.494465+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000225.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1230%2C1231%2C1232%2C1233%2C1234%2C1235%2C1236%2C1237%2C1238%2C1239%2C1240%2C1241%2C1242%2C1243%2C1244%2C1245%2C1246%2C1247%2C1248%2C1249%2C1250%2C1251%2C1252%2C1253%2C1254&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10107,
+  "sha256": "9d17974d0a9548056d8fbe3e70d819f491f6a2c11fbaa35f611a3440d7f37c84",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1230%2C1231%2C1232%2C1233%2C1234%2C1235%2C1236%2C1237%2C1238%2C1239%2C1240%2C1241%2C1242%2C1243%2C1244%2C1245%2C1246%2C1247%2C1248%2C1249%2C1250%2C1251%2C1252%2C1253%2C1254&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:15.423719+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000250.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1255%2C1256%2C1257%2C1258%2C1259%2C1260%2C1261%2C1262%2C1263%2C1264%2C1265%2C1266%2C1267%2C1268%2C1269%2C1270%2C1271%2C1272%2C1273%2C1274%2C1275%2C1276%2C1277%2C1278%2C1279&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10034,
+  "sha256": "2c863d7e36cb6a8ba02bbaa597efd390aaf6768ea8a61ee421933d965ff3d2ee",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1255%2C1256%2C1257%2C1258%2C1259%2C1260%2C1261%2C1262%2C1263%2C1264%2C1265%2C1266%2C1267%2C1268%2C1269%2C1270%2C1271%2C1272%2C1273%2C1274%2C1275%2C1276%2C1277%2C1278%2C1279&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:15.398506+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000275.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1280%2C1281%2C1282%2C1283%2C1284%2C1285%2C1286%2C1287%2C1288%2C1289%2C1290%2C1291%2C1292%2C1293%2C1294%2C1295%2C1296%2C1297%2C1298%2C1299%2C1300%2C1301%2C1302%2C1303%2C1304&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10108,
+  "sha256": "909837a57ced51577f3cffc952870093fe542e97165aac9875e970e1f07b6eb5",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1280%2C1281%2C1282%2C1283%2C1284%2C1285%2C1286%2C1287%2C1288%2C1289%2C1290%2C1291%2C1292%2C1293%2C1294%2C1295%2C1296%2C1297%2C1298%2C1299%2C1300%2C1301%2C1302%2C1303%2C1304&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:15.452657+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000300.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1305%2C1306%2C1307%2C1308%2C1309%2C1310%2C1311%2C1312%2C1313%2C1314%2C1315%2C1316%2C1317%2C1318%2C1319%2C1320%2C1321%2C1322%2C1323%2C1324%2C1325%2C1326%2C1327%2C1328%2C1329&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10252,
+  "sha256": "b3ce7b74c4b45ad8f5e3ea88c47352f8e4eba4a42d6856b86ab981b2543d882f",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1305%2C1306%2C1307%2C1308%2C1309%2C1310%2C1311%2C1312%2C1313%2C1314%2C1315%2C1316%2C1317%2C1318%2C1319%2C1320%2C1321%2C1322%2C1323%2C1324%2C1325%2C1326%2C1327%2C1328%2C1329&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:21.514677+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000325.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1330%2C1331%2C1332%2C1333%2C1334%2C1335%2C1336%2C1337%2C1338%2C1339%2C1340%2C1341%2C1342%2C1343%2C1344%2C1345%2C1346%2C1347%2C1348%2C1349%2C1350%2C1351%2C1352%2C1353%2C1354&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10228,
+  "sha256": "6679e5d745143e81477da4e46231d95c632586f0634483bb714a540ae34e7171",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1330%2C1331%2C1332%2C1333%2C1334%2C1335%2C1336%2C1337%2C1338%2C1339%2C1340%2C1341%2C1342%2C1343%2C1344%2C1345%2C1346%2C1347%2C1348%2C1349%2C1350%2C1351%2C1352%2C1353%2C1354&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:21.563863+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000350.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1355%2C1356%2C1357%2C1358%2C1359%2C1367%2C1368%2C1369%2C1371%2C1372%2C1373%2C1374%2C1375%2C1376%2C1572%2C1573%2C1574%2C1575%2C1576%2C1577%2C1579%2C1580%2C1581%2C1582%2C1583&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10278,
+  "sha256": "2515d96e5dda4cbaaf92a9b014b2130e7480aa925bb6797037a73e49945a0d89",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1355%2C1356%2C1357%2C1358%2C1359%2C1367%2C1368%2C1369%2C1371%2C1372%2C1373%2C1374%2C1375%2C1376%2C1572%2C1573%2C1574%2C1575%2C1576%2C1577%2C1579%2C1580%2C1581%2C1582%2C1583&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:21.540037+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000375.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1584%2C1585%2C1586%2C1589%2C1590%2C1591%2C1592%2C1593%2C1594%2C1595%2C1596%2C1597%2C1598%2C1599%2C1600%2C1601%2C1602%2C1603%2C1604%2C1605%2C1606%2C1607%2C1608%2C1609%2C1610&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 10221,
+  "sha256": "69144470699381e3e862d86ed5d35f3ef8091bc7b90a1b18cb37134eb0d350e0",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1584%2C1585%2C1586%2C1589%2C1590%2C1591%2C1592%2C1593%2C1594%2C1595%2C1596%2C1597%2C1598%2C1599%2C1600%2C1601%2C1602%2C1603%2C1604%2C1605%2C1606%2C1607%2C1608%2C1609%2C1610&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:21.587366+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/estaciones_ana_bbox_pages/000400.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1611%2C1612%2C1613%2C1614%2C1615%2C1616%2C1617%2C1618%2C1619%2C1620%2C1621%2C1622%2C1623%2C1624%2C1637%2C1638&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 6628,
+  "sha256": "97f6649dcb5651779569ac5817f66b2dd2cc66616d4bc0eee93f310d68533c23",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/4/query?objectIds=1611%2C1612%2C1613%2C1614%2C1615%2C1616%2C1617%2C1618%2C1619%2C1620%2C1621%2C1622%2C1623%2C1624%2C1637%2C1638&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:27.554137+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/hybas_sa_lev07_v1c.zip",
+  "url_o_asset": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_sa_lev07_v1c.zip",
+  "bytes": 17681672,
+  "sha256": "9d518317f2cc439663d0d961a6ca6f322779466c515274a85353d6944293cfd8",
+  "licencia": "HydroSHEDS License; uso comercial con condiciones",
+  "cita_sugerida": "Lehner, B.; Grill, G. (2013). https://doi.org/10.1002/hyp.9740",
+  "fecha_descarga": "2026-10-28T19:59:12.284908+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/hydrobasins.html",
+  "url_o_asset": "https://www.hydrosheds.org/products/hydrobasins",
+  "bytes": 47551,
+  "sha256": "2f445a22939d08afb849d8e74d7a3a820ba39fd5e396045f44e2c8ebbfb50fd2",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.hydrosheds.org/products/hydrobasins",
+  "fecha_descarga": "2026-10-28T19:59:10.395120+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/hydrobasins_lev07_intersecta_mantaro.geojson",
+  "url_o_asset": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_sa_lev07_v1c.zip",
+  "bytes": 494535,
+  "sha256": "e92cbaf60cbe6e54be9e34f63b581ccf413ddfd8e9a26c7999f85289e8e9d367",
+  "licencia": "HydroSHEDS License; uso comercial con condiciones",
+  "cita_sugerida": "Lehner, B.; Grill, G. (2013). https://doi.org/10.1002/hyp.9740",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/mantaro_ana_paginado_ids.json",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7/query?f=json&where=CODIGO+%3D+%274996%27&returnIdsOnly=true",
+  "bytes": 52,
+  "sha256": "b5d26bd7390200d4fb8656adea64da6bc55571e27fc50b12f22937efa726a78d",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7/query?f=json&where=CODIGO+%3D+%274996%27&returnIdsOnly=true",
+  "fecha_descarga": "2026-10-28T19:59:56.290061+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/mantaro_ana_paginado_pages/000000.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7/query?objectIds=182&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 1198212,
+  "sha256": "442680002ae4ca9165b449d5799dd3ac080a4b3205c95ebb8dbc93fda48e6663",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7/query?objectIds=182&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:03.727704+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/mantaro_uh7.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7/query?where=CODIGO%20%3D%20%274996%27&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+  "bytes": 1198212,
+  "sha256": "442680002ae4ca9165b449d5799dd3ac080a4b3205c95ebb8dbc93fda48e6663",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/7/query?where=CODIGO%20%3D%20%274996%27&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+  "fecha_descarga": "2026-10-28T19:59:13.472236+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/rios_alterno_metadata.json",
+  "url_o_asset": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/ArcGIS/rest/services/R%C3%ADos/FeatureServer?f=pjson",
+  "bytes": 5352,
+  "sha256": "dade61ab62a715eff7327c6812cfb845c63ef338e95ed8c3ac2ae582f342623b",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/ArcGIS/rest/services/R%C3%ADos/FeatureServer?f=pjson",
+  "fecha_descarga": "2026-10-28T19:59:13.225273+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/rios_ana_4996_paginado_ids.json",
+  "url_o_asset": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/ArcGIS/rest/services/R%C3%ADos/FeatureServer/2/query?f=json&where=CODIGO_UH+%3D+%274996%27&returnIdsOnly=true",
+  "bytes": 134,
+  "sha256": "c568eea286248e025c36e188aa33307aff3da9d4c75786f75e4e10fae358bf94",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/ArcGIS/rest/services/R%C3%ADos/FeatureServer/2/query?f=json&where=CODIGO_UH+%3D+%274996%27&returnIdsOnly=true",
+  "fecha_descarga": "2026-10-28T19:59:55.949050+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/rios_ana_4996_paginado_pages/000000.geojson",
+  "url_o_asset": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/ArcGIS/rest/services/R%C3%ADos/FeatureServer/2/query?objectIds=466%2C480%2C485%2C492%2C493%2C509%2C512%2C514%2C563%2C1078%2C1131%2C1132%2C1140%2C1141%2C1172%2C1173%2C1174%2C1197%2C1198%2C1215&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 622601,
+  "sha256": "1c01495de85eb16abf9cfd38be5541397f3a32270a5ecb9722efda6eba3eef4d",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/ArcGIS/rest/services/R%C3%ADos/FeatureServer/2/query?objectIds=466%2C480%2C485%2C492%2C493%2C509%2C512%2C514%2C563%2C1078%2C1131%2C1132%2C1140%2C1141%2C1172%2C1173%2C1174%2C1197%2C1198%2C1215&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T19:59:59.887301+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/subcuencas_ana_paginado_ids.json",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/8/query?f=json&where=NIVEL4+%3D+%274996%27&returnIdsOnly=true",
+  "bytes": 52,
+  "sha256": "b5d26bd7390200d4fb8656adea64da6bc55571e27fc50b12f22937efa726a78d",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/8/query?f=json&where=NIVEL4+%3D+%274996%27&returnIdsOnly=true",
+  "fecha_descarga": "2026-10-28T19:59:56.462104+00:00"
+ },
+ {
+  "ruta": "ana_hidrografia/subcuencas_ana_paginado_pages/000000.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/8/query?objectIds=182&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 1198212,
+  "sha256": "442680002ae4ca9165b449d5799dd3ac080a4b3205c95ebb8dbc93fda48e6663",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/ANA_WMS/FeatureServer/8/query?objectIds=182&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:04.511575+00:00"
+ },
+ {
+  "ruta": "dem/copernicus_glo30_mantaro.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/ ; recorte de teselas según dem/tiles_solicitados.json con ANA 4996",
+  "bytes": 117760390,
+  "sha256": "b5bd226d2ce64f3894d2e029d2590bdf477cb378dbb40dde1ed7e5f62974ac62",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "dem/licencia_copdem30.pdf",
+  "url_o_asset": "https://docs.sentinel-hub.com/api/latest/static/files/data/dem/resources/license/License-COPDEM-30.pdf",
+  "bytes": 113786,
+  "sha256": "9cd37d37ea654bbcaf0a2e059e6a3a5b5f76072824d8dd860ccf274ada8951bd",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://docs.sentinel-hub.com/api/latest/static/files/data/dem/resources/license/License-COPDEM-30.pdf",
+  "fecha_descarga": "2026-10-28T19:59:17.502553+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S11_00_W076_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S11_00_W076_00_DEM/Copernicus_DSM_COG_10_S11_00_W076_00_DEM.tif",
+  "bytes": 43424406,
+  "sha256": "0a44aeeb79474df20dff5e907e5db0eb29925a2c61d0105ffd23c29af3b3b0fe",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:15.407713+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S11_00_W077_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S11_00_W077_00_DEM/Copernicus_DSM_COG_10_S11_00_W077_00_DEM.tif",
+  "bytes": 39404720,
+  "sha256": "2b79978376144920246564056673219f6550a4879b7825e60e489a89b2cd17a0",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:08.493515+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S12_00_W075_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S12_00_W075_00_DEM/Copernicus_DSM_COG_10_S12_00_W075_00_DEM.tif",
+  "bytes": 43858395,
+  "sha256": "a98dde4edfec93b379813b023d84b9be668198b46136667c556622886a361e33",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:08.445181+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S12_00_W076_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S12_00_W076_00_DEM/Copernicus_DSM_COG_10_S12_00_W076_00_DEM.tif",
+  "bytes": 40631685,
+  "sha256": "ab12f39080838aef2297968c56d1e22f4bd32c8175e69082c6c6da9b2f8b8a86",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:06.878651+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S12_00_W077_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S12_00_W077_00_DEM/Copernicus_DSM_COG_10_S12_00_W077_00_DEM.tif",
+  "bytes": 40184982,
+  "sha256": "d9f8d410da66bfb85c73b957401aea73043f8618cccdb7d1fc76082d30a31130",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:08.629872+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S13_00_W074_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S13_00_W074_00_DEM/Copernicus_DSM_COG_10_S13_00_W074_00_DEM.tif",
+  "bytes": 43332489,
+  "sha256": "66d656721a02b54d3a58d8914ac1bebb407bf55281b0ee56991ad3aa6138e636",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:08.147788+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S13_00_W075_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S13_00_W075_00_DEM/Copernicus_DSM_COG_10_S13_00_W075_00_DEM.tif",
+  "bytes": 42019897,
+  "sha256": "651f864f7a4776be959c5f23521a2ddb278d72601484fcceda5a0c6ad14e224d",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:01.468582+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S13_00_W076_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S13_00_W076_00_DEM/Copernicus_DSM_COG_10_S13_00_W076_00_DEM.tif",
+  "bytes": 39635230,
+  "sha256": "0636e989fef6d37b5b3574b6f0e289a0b306a3af10e8cc14260d303e5947428d",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:01.792078+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S14_00_W074_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S14_00_W074_00_DEM/Copernicus_DSM_COG_10_S14_00_W074_00_DEM.tif",
+  "bytes": 41662973,
+  "sha256": "5d912aff32b24e6923e498ebd35031edea64f39f6d43b856c93b490326247251",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:01.351165+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S14_00_W075_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S14_00_W075_00_DEM/Copernicus_DSM_COG_10_S14_00_W075_00_DEM.tif",
+  "bytes": 39876882,
+  "sha256": "c907c5f543f55f9b1ddf527e6ddbc1a4e78aee511d4854f071b2ee89225ada65",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:01.623741+00:00"
+ },
+ {
+  "ruta": "dem/tiles/Copernicus_DSM_COG_10_S14_00_W076_00_DEM.tif",
+  "url_o_asset": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S14_00_W076_00_DEM/Copernicus_DSM_COG_10_S14_00_W076_00_DEM.tif",
+  "bytes": 41455608,
+  "sha256": "448ba8725c7531037b6c52c9ad7ab230a01880c74128295b186914c2fa4038fd",
+  "licencia": "Copernicus WorldDEM-30 License; atribución DLR/Airbus/Copernicus, ver licencia_copdem30.pdf",
+  "cita_sugerida": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "fecha_descarga": "2026-10-28T20:00:01.561203+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_COPERNICUS_DEM_GLO30.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_DEM_GLO30",
+  "bytes": 128608,
+  "sha256": "13ee91ace5cccd58d302e2d9913079aa14d30cfa3b5f566feedb91ca2b63df3e",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_DEM_GLO30",
+  "fecha_descarga": "2026-10-28T19:59:27.203764+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_ECMWF_ERA5_LAND_DAILY_AGGR.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR",
+  "bytes": 148898,
+  "sha256": "4c925224b8ac6d820797f2e38403fcf17759ad460e4c5596b8505a9455c6f1ac",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR",
+  "fecha_descarga": "2026-10-28T19:59:21.075393+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_IDAHO_EPSCOR_TERRACLIMATE.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE",
+  "bytes": 108688,
+  "sha256": "dab26d768d162493837c339b29dcfc5d0d951c1c941c60dadc13856571ba25c6",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE",
+  "fecha_descarga": "2026-10-28T19:59:27.045357+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_JAXA_GPM_L3_GSMaP_v8_operational.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_GPM_L3_GSMaP_v8_operational",
+  "bytes": 101620,
+  "sha256": "ba1c78766ba8a01dc6b07e804cd0d50c4ab374d9469355e9ce440f75890a73a4",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_GPM_L3_GSMaP_v8_operational",
+  "fecha_descarga": "2026-10-28T19:59:27.123674+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_NASA_GPM_L3_IMERG_MONTHLY_V07.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3_IMERG_MONTHLY_V07",
+  "bytes": 99310,
+  "sha256": "5efbda838900c7926e2d2f59fddbd54ce18f874efe594e8563bf14140283308f",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3_IMERG_MONTHLY_V07",
+  "fecha_descarga": "2026-10-28T19:59:20.838742+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_NASA_GPM_L3_IMERG_V07.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3_IMERG_V07",
+  "bytes": 109180,
+  "sha256": "3c4ba4f8a4b45117fe20dea2fb8f4534244f39da07f3fc7a4d7f58edce9aa6fd",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3_IMERG_V07",
+  "fecha_descarga": "2026-10-28T19:59:20.819461+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_NOAA_PERSIANN-CDR.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_PERSIANN-CDR",
+  "bytes": 95770,
+  "sha256": "e3b918fe708e32279e182c54a4da2a507b3c84d51f0a3902ef5c4145c925472d",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_PERSIANN-CDR",
+  "fecha_descarga": "2026-10-28T19:59:27.251075+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_UCSB-CHC_CHIRPS_V3_DAILY_RNL.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL",
+  "bytes": 93336,
+  "sha256": "82a7af91d530580054b6a5d3cf17d7bdeb71c81389cdc7c80be26d50eb01d685",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL",
+  "fecha_descarga": "2026-10-28T19:59:20.846824+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_UCSB-CHC_CHIRPS_V3_DAILY_SAT.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT",
+  "bytes": 93364,
+  "sha256": "6714b31fe612ba603dfb081fa2f234ecfb811b5a7c864a8a754ddc88035ddfe6",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT",
+  "fecha_descarga": "2026-10-28T19:59:20.819420+00:00"
+ },
+ {
+  "ruta": "gee/catalogo_UCSB-CHG_CHIRPS_DAILY.html",
+  "url_o_asset": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY",
+  "bytes": 99194,
+  "sha256": "1821faf0897526a59baeb75cea507e0c5bd8b5a7682120c71bf25a943a38e9e4",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY",
+  "fecha_descarga": "2026-10-28T19:59:20.791414+00:00"
+ },
+ {
+  "ruta": "gee/chirps3_productor.html",
+  "url_o_asset": "https://chc.ucsb.edu/data/chirps3",
+  "bytes": 38900,
+  "sha256": "bbb078b4764a3de36032d79786902a0965a0413ff0f07b35ad96d0b1028701ef",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://chc.ucsb.edu/data/chirps3",
+  "fecha_descarga": "2026-10-28T19:59:13.174646+00:00"
+ },
+ {
+  "ruta": "gee/gsmap_v9_anuncio.html",
+  "url_o_asset": "https://www.eorc.jaxa.jp/GPM/en/index.html",
+  "bytes": 18914,
+  "sha256": "4bf844259f98a18bba156ad51627dd43c39e73d9c45a2d80f59d832a842b6a70",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.eorc.jaxa.jp/GPM/en/index.html",
+  "fecha_descarga": "2026-10-28T19:59:17.539153+00:00"
+ },
+ {
+  "ruta": "gee/imerg_transition.html",
+  "url_o_asset": "https://gpm.nasa.gov/data/news/update-imerg-v08-transition-schedule-aug-2026",
+  "bytes": 36964,
+  "sha256": "8f4998b8013a8e4f0770606b6ee4841f831ab7e9513bd2c15fd6c52f320686bf",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://gpm.nasa.gov/data/news/update-imerg-v08-transition-schedule-aug-2026",
+  "fecha_descarga": "2026-10-28T19:59:17.171047+00:00"
+ },
+ {
+  "ruta": "gee/terraclimate_productor.html",
+  "url_o_asset": "https://www.climatologylab.org/terraclimate.html",
+  "bytes": 73157,
+  "sha256": "56ecdc5d0b4d0f27175ab0e83ec4aa953c282d811f34c241858b0334adaa5053",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.climatologylab.org/terraclimate.html",
+  "fecha_descarga": "2026-10-28T19:59:18.467818+00:00"
+ },
+ {
+  "ruta": "igp/lamar.html",
+  "url_o_asset": "https://www.igp.gob.pe/programas-de-investigacion/ciencias-de-la-atmosfera-e-hidrosfera/facilidad/microfisica",
+  "bytes": 5153,
+  "sha256": "911d6c57f6d37e61661089b3358e249e87a645bad89779a42f4e9db23d5109c0",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.igp.gob.pe/programas-de-investigacion/ciencias-de-la-atmosfera-e-hidrosfera/facilidad/microfisica",
+  "fecha_descarga": "2026-10-28T19:59:18.221313+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_intersecta_mantaro.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98",
+  "bytes": 7423071,
+  "sha256": "a2682129e66c38323195e1881edd12d351d94954314ed26273ac4b155358af34",
+  "licencia": "Según fuente de origen; ver INVESTIGACION.md. No se otorga licencia adicional",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98",
+  "bytes": 12105614,
+  "sha256": "6969472240fe017d2e25f802c2a973a6fb2922001fc79d55e241df397b99db32",
+  "licencia": "Según fuente de origen; ver INVESTIGACION.md. No se otorga licencia adicional",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_ids.json",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?f=json&where=1%3D1&returnIdsOnly=true&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+  "bytes": 1988,
+  "sha256": "a2d9f13c61ba89633b8a39a3c5cbb7d8890789a8cdd4685dfb350cd4cb4ab9bd",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?f=json&where=1%3D1&returnIdsOnly=true&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+  "fecha_descarga": "2026-10-28T20:00:08.094203+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000000.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=1939%2C1941%2C1943%2C1988%2C2003%2C2004%2C2005%2C2007%2C2144%2C2145%2C2146%2C2147%2C2148%2C2149%2C2150%2C2152%2C2153%2C2236%2C2238%2C2324%2C2351%2C2352%2C2408%2C2454%2C2455&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 1315584,
+  "sha256": "4b99d2f4caafbe0010c86e39aa0cc43a060f46c0a9ed49b956e211043eb0ec97",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=1939%2C1941%2C1943%2C1988%2C2003%2C2004%2C2005%2C2007%2C2144%2C2145%2C2146%2C2147%2C2148%2C2149%2C2150%2C2152%2C2153%2C2236%2C2238%2C2324%2C2351%2C2352%2C2408%2C2454%2C2455&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:01:24.764355+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000025.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2456%2C2457%2C2458%2C2459%2C2465%2C2466%2C2467%2C2468%2C2469%2C2470%2C2471%2C2472%2C2473%2C2474%2C2475%2C2476%2C2477%2C2478%2C2479%2C2483%2C2484%2C2485%2C2486%2C2487%2C2488&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 559447,
+  "sha256": "36de6d3d9f6a70be43d55b30150af81b736e200b34afcc3b59d3b6ef2f1cdb7b",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2456%2C2457%2C2458%2C2459%2C2465%2C2466%2C2467%2C2468%2C2469%2C2470%2C2471%2C2472%2C2473%2C2474%2C2475%2C2476%2C2477%2C2478%2C2479%2C2483%2C2484%2C2485%2C2486%2C2487%2C2488&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:01:24.161785+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000050.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2494%2C2495%2C2556%2C2557%2C2558%2C2559%2C2560%2C2561%2C2562%2C2563%2C2564%2C2572%2C2586%2C2587%2C2588%2C2589%2C2590%2C2591%2C2592%2C2593%2C2597%2C2605%2C2606%2C2607%2C2608&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 506183,
+  "sha256": "816870b2519d8ff14d022ade26f701262e32f069fbd272cd1c730d1b16afe456",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2494%2C2495%2C2556%2C2557%2C2558%2C2559%2C2560%2C2561%2C2562%2C2563%2C2564%2C2572%2C2586%2C2587%2C2588%2C2589%2C2590%2C2591%2C2592%2C2593%2C2597%2C2605%2C2606%2C2607%2C2608&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:11.494531+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000075.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2609%2C2610%2C2611%2C2612%2C2618%2C2634%2C2635%2C2636%2C2637%2C2638%2C2639%2C2640%2C2641%2C2642%2C2645%2C2646%2C2648%2C2649%2C2650%2C2652%2C2653%2C2658%2C2659%2C2660%2C2661&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 967356,
+  "sha256": "9fa4f1b70a328a70fa6be240af85cb050588c0da9d22d01abb67f178c8c8686f",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2609%2C2610%2C2611%2C2612%2C2618%2C2634%2C2635%2C2636%2C2637%2C2638%2C2639%2C2640%2C2641%2C2642%2C2645%2C2646%2C2648%2C2649%2C2650%2C2652%2C2653%2C2658%2C2659%2C2660%2C2661&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:11.703033+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000100.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2662%2C2663%2C2664%2C2665%2C2666%2C2667%2C2668%2C2669%2C2670%2C2671%2C2672%2C2673%2C2676%2C2677%2C2678%2C2679%2C2680%2C2681%2C2682%2C2683%2C2684%2C2685%2C2688%2C2689%2C2690&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 671299,
+  "sha256": "6d60e21bbc99e6372cf9a9542c01ebefc04571e766aff2f66a5df4f3d59a23b5",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2662%2C2663%2C2664%2C2665%2C2666%2C2667%2C2668%2C2669%2C2670%2C2671%2C2672%2C2673%2C2676%2C2677%2C2678%2C2679%2C2680%2C2681%2C2682%2C2683%2C2684%2C2685%2C2688%2C2689%2C2690&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:14.189461+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000125.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2691%2C2692%2C2693%2C2694%2C2695%2C2696%2C2703%2C2704%2C2705%2C2706%2C2707%2C2708%2C2709%2C2710%2C2711%2C2712%2C2713%2C2714%2C2715%2C2723%2C2724%2C2725%2C2726%2C2727%2C2728&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 762435,
+  "sha256": "1581d751db7954a494a4e55ebb079997ea904b1291ef475983cdb68a0fd88fd3",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2691%2C2692%2C2693%2C2694%2C2695%2C2696%2C2703%2C2704%2C2705%2C2706%2C2707%2C2708%2C2709%2C2710%2C2711%2C2712%2C2713%2C2714%2C2715%2C2723%2C2724%2C2725%2C2726%2C2727%2C2728&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:01:30.563489+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000150.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2729%2C2730%2C2731%2C2737%2C2738%2C2739%2C2740%2C2741%2C2742%2C2743%2C2744%2C2745%2C2754%2C2755%2C2756%2C2757%2C2763%2C2764%2C2765%2C2766%2C2767%2C2768%2C2769%2C2770%2C2771&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 646829,
+  "sha256": "9d5bf4fab1199501a5fe3ed08843c4ab02192bc36a2d4ef45e05273e0795ec2f",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2729%2C2730%2C2731%2C2737%2C2738%2C2739%2C2740%2C2741%2C2742%2C2743%2C2744%2C2745%2C2754%2C2755%2C2756%2C2757%2C2763%2C2764%2C2765%2C2766%2C2767%2C2768%2C2769%2C2770%2C2771&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:01:30.539052+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000175.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2772%2C2773%2C2774%2C2775%2C2786%2C2788%2C2812%2C2813%2C2814%2C2815%2C2816%2C2817%2C2818%2C2819%2C2820%2C2821%2C2822%2C2823%2C2824%2C2825%2C2826%2C2827%2C2828%2C2829%2C2830&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 814135,
+  "sha256": "a23abc8c9f34bd026e5eeec1f85e782caf253e6e89b7d944a6a3c47feb84aabf",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2772%2C2773%2C2774%2C2775%2C2786%2C2788%2C2812%2C2813%2C2814%2C2815%2C2816%2C2817%2C2818%2C2819%2C2820%2C2821%2C2822%2C2823%2C2824%2C2825%2C2826%2C2827%2C2828%2C2829%2C2830&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:14.268161+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000200.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2831%2C2832%2C2833%2C2834%2C2835%2C2836%2C2837%2C2838%2C2839%2C2840%2C2841%2C2843%2C2844%2C2854%2C2855%2C2856%2C2857%2C2858%2C2859%2C2860%2C2861%2C2862%2C2863%2C2864%2C2865&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 836159,
+  "sha256": "f7bf4e9ea71a9b3a214f0b9023f88d0b65e05533a898c3aec6c83d235d59143d",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2831%2C2832%2C2833%2C2834%2C2835%2C2836%2C2837%2C2838%2C2839%2C2840%2C2841%2C2843%2C2844%2C2854%2C2855%2C2856%2C2857%2C2858%2C2859%2C2860%2C2861%2C2862%2C2863%2C2864%2C2865&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:18.143232+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000225.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2866%2C2867%2C2868%2C2869%2C2875%2C2876%2C2877%2C2878%2C2879%2C2886%2C2887%2C2895%2C2896%2C2897%2C2902%2C2903%2C2904%2C2905%2C2910%2C2911%2C2912%2C2913%2C2914%2C2921%2C2922&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 451922,
+  "sha256": "37b670f0fe83d32b188e027ff01fa35a34e59b35182bd3b66f65e13a21871fb6",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2866%2C2867%2C2868%2C2869%2C2875%2C2876%2C2877%2C2878%2C2879%2C2886%2C2887%2C2895%2C2896%2C2897%2C2902%2C2903%2C2904%2C2905%2C2910%2C2911%2C2912%2C2913%2C2914%2C2921%2C2922&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:19.098645+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000250.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2923%2C2924%2C2930%2C2934%2C2935%2C2940%2C2941%2C2942%2C2946%2C2947%2C2956%2C2957%2C2962%2C2963%2C2965%2C2970%2C2972%2C2973%2C2990%2C2991%2C2999%2C3000%2C3001%2C3002%2C3003&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 450580,
+  "sha256": "9ff137996250e441ca88e98d2088f0c8a820650083dba869a52180526242aa78",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=2923%2C2924%2C2930%2C2934%2C2935%2C2940%2C2941%2C2942%2C2946%2C2947%2C2956%2C2957%2C2962%2C2963%2C2965%2C2970%2C2972%2C2973%2C2990%2C2991%2C2999%2C3000%2C3001%2C3002%2C3003&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:18.950291+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000275.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3010%2C3011%2C3012%2C3013%2C3066%2C3067%2C3079%2C3083%2C3084%2C3085%2C3086%2C3087%2C3088%2C3089%2C3090%2C3093%2C3094%2C3133%2C3134%2C3153%2C3173%2C3196%2C3197%2C3198%2C3218&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 1018358,
+  "sha256": "da8a441e6827c0d859cb66efdb1a7400785ca711d5298a180cfc85f4aa4d3828",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3010%2C3011%2C3012%2C3013%2C3066%2C3067%2C3079%2C3083%2C3084%2C3085%2C3086%2C3087%2C3088%2C3089%2C3090%2C3093%2C3094%2C3133%2C3134%2C3153%2C3173%2C3196%2C3197%2C3198%2C3218&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:18.122438+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000300.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3247%2C3248%2C3249%2C3250%2C3252%2C3253%2C3254%2C3263%2C3298%2C3300%2C3301%2C3302%2C3303%2C3310%2C3315%2C3316%2C3317%2C3327%2C3345%2C3346%2C3347%2C3348%2C3349%2C3351%2C3356&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 1115366,
+  "sha256": "23528e2d2b534c91f5fe55a65fef01e5d7b4633c2f94ba0bae8772360a1c4608",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3247%2C3248%2C3249%2C3250%2C3252%2C3253%2C3254%2C3263%2C3298%2C3300%2C3301%2C3302%2C3303%2C3310%2C3315%2C3316%2C3317%2C3327%2C3345%2C3346%2C3347%2C3348%2C3349%2C3351%2C3356&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:21.711228+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000325.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3357%2C3358%2C3359%2C3360%2C3361%2C3362%2C3371%2C3372%2C3373%2C3467%2C3468%2C3469%2C3488%2C3497%2C3498%2C3518%2C3519%2C3547%2C3548%2C3549%2C3570%2C3571%2C3572%2C3581%2C3582&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 785971,
+  "sha256": "e5ee59bd9a0dc23ed50de627d0725802aec4ed2064812bb3e51736cf111f011f",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3357%2C3358%2C3359%2C3360%2C3361%2C3362%2C3371%2C3372%2C3373%2C3467%2C3468%2C3469%2C3488%2C3497%2C3498%2C3518%2C3519%2C3547%2C3548%2C3549%2C3570%2C3571%2C3572%2C3581%2C3582&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:22.132930+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000350.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3583%2C3584%2C3585%2C3586%2C3587%2C3588%2C3589%2C3590%2C3600%2C3601%2C3602%2C3632%2C3633%2C3634%2C3635%2C3644%2C3645%2C3646%2C3647%2C3648%2C3649%2C3677%2C3678%2C3679%2C3680&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 587391,
+  "sha256": "b25f566678bc7c4e3ac574e14a7b0a58771d810e437fced2ed07d22734ba515f",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3583%2C3584%2C3585%2C3586%2C3587%2C3588%2C3589%2C3590%2C3600%2C3601%2C3602%2C3632%2C3633%2C3634%2C3635%2C3644%2C3645%2C3646%2C3647%2C3648%2C3649%2C3677%2C3678%2C3679%2C3680&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:21.745688+00:00"
+ },
+ {
+  "ruta": "limites/distritos_inei_senace_bbox_pages/000375.geojson",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3681%2C3682%2C3709%2C3710%2C3711%2C3712%2C3713%2C3714%2C3715%2C3716%2C3723%2C3724%2C3726&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "bytes": 676990,
+  "sha256": "5fa900bece723a5bdae886ce0db8de30cfee235345b4b240c193599ce2264132",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98/query?objectIds=3681%2C3682%2C3709%2C3710%2C3711%2C3712%2C3713%2C3714%2C3715%2C3716%2C3723%2C3724%2C3726&f=geojson&outFields=%2A&outSR=4326&returnGeometry=true",
+  "fecha_descarga": "2026-10-28T20:00:21.615391+00:00"
+ },
+ {
+  "ruta": "limites/distritos_senace_metadata.json",
+  "url_o_asset": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98?f=pjson",
+  "bytes": 6789,
+  "sha256": "42604db757c086ebef8740906cb562f933cb6556c31a2c8a4e63a1532003fb59",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://geosenace.senace.gob.pe/arcgis/rest/services/EVA_SERVER/Limite_distrital_2025/MapServer/98?f=pjson",
+  "fecha_descarga": "2026-10-28T19:59:14.914984+00:00"
+ },
+ {
+  "ruta": "limites/ign_departamentos_bbox_pages/000000.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/L%C3%8DMITES/MapServer/3/query?where=1%3D1&f=geojson&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&resultOffset=0&resultRecordCount=50&orderByFields=OBJECTID_1+ASC",
+  "bytes": 5498032,
+  "sha256": "8e29348765b0c38681c6556c47af7900c800bd74c14d08baee656895b4059fe9",
+  "licencia": "NO ENCONTRADO; servicio público oficial, no equivale a licencia abierta",
+  "cita_sugerida": "ANA / IGN, IDEP; https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/L%C3%8DMITES/MapServer/3/query?where=1%3D1&f=geojson&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&resultOffset=0&resultRecordCount=50&orderByFields=OBJECTID_1+ASC",
+  "fecha_descarga": "2026-10-28T20:02:45.991868+00:00"
+ },
+ {
+  "ruta": "limites/ign_provincias_bbox_pages/000000.geojson",
+  "url_o_asset": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/L%C3%8DMITES/MapServer/4/query?where=1%3D1&f=geojson&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&resultOffset=0&resultRecordCount=50&orderByFields=OBJECTID+ASC",
+  "bytes": 6707749,
+  "sha256": "ddd1eb9c208ced79a119a1c7eda081cd881dc2e0158129af47261a901c4d7a8b",
+  "licencia": "NO ENCONTRADO; servicio público oficial, no equivale a licencia abierta",
+  "cita_sugerida": "ANA / IGN, IDEP; https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/L%C3%8DMITES/MapServer/4/query?where=1%3D1&f=geojson&geometry=-76.655%2C-13.543%2C-73.919%2C-10.564&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&resultOffset=0&resultRecordCount=50&orderByFields=OBJECTID+ASC",
+  "fecha_descarga": "2026-10-28T20:03:07.461112+00:00"
+ },
+ {
+  "ruta": "pisco/PISCOp_clim2.nc",
+  "url_o_asset": "https://ndownloader.figshare.com/files/64968156",
+  "bytes": 1827367,
+  "sha256": "1773a6245391fb69851e62f0cefc40ae697d196af82f6cbbfb066d2606bde73e",
+  "licencia": "GPL 3.0+, metadatos Figshare",
+  "cita_sugerida": "Gutierrez, L.; Lavado-Casimiro, W. (2026). PISCOp v3.0. https://doi.org/10.6084/m9.figshare.32411886.v1",
+  "fecha_descarga": "2026-10-28T19:59:16.462491+00:00"
+ },
+ {
+  "ruta": "pisco/PISCOp_m.nc",
+  "url_o_asset": "https://ndownloader.figshare.com/files/64968111",
+  "bytes": 56601000,
+  "sha256": "98b3cb4c629f0f7f1134711887146f19901dfda7e065b06ddfda6254b5ae359b",
+  "licencia": "GPL 3.0+, metadatos Figshare",
+  "cita_sugerida": "Gutierrez, L.; Lavado-Casimiro, W. (2026). PISCOp v3.0. https://doi.org/10.6084/m9.figshare.32411886.v1",
+  "fecha_descarga": "2026-10-28T19:59:18.231053+00:00"
+ },
+ {
+  "ruta": "pisco/figshare_metadata.json",
+  "url_o_asset": "https://api.figshare.com/v2/articles/32411886",
+  "bytes": 5123,
+  "sha256": "3c80e86124be5628e231258effa1b4ee6458ca0f5febb5cb038e7841dc1d1bae",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.figshare.com/v2/articles/32411886",
+  "fecha_descarga": "2026-10-28T19:59:07.701507+00:00"
+ },
+ {
+  "ruta": "pisco/iri_v21.html",
+  "url_o_asset": "https://iridl.ldeo.columbia.edu/SOURCES/.SENAMHI/.HSR/.PISCO/.Prec/.v2p1/.stable/",
+  "bytes": 4014,
+  "sha256": "e3fdfb1b906470b2e49b0f679ce314f7ff546d395772521bee9931e64328f54a",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://iridl.ldeo.columbia.edu/SOURCES/.SENAMHI/.HSR/.PISCO/.Prec/.v2p1/.stable/",
+  "fecha_descarga": "2026-10-28T19:59:09.877044+00:00"
+ },
+ {
+  "ruta": "pisco/readme_v3.txt",
+  "url_o_asset": "https://ndownloader.figshare.com/files/64968015",
+  "bytes": 513,
+  "sha256": "29cdb75888c96cbdce0252b78764748ece307e37d5e0f6fa10d43db1d67e79ac",
+  "licencia": "GPL 3.0+, metadatos Figshare",
+  "cita_sugerida": "Gutierrez, L.; Lavado-Casimiro, W. (2026). PISCOp v3.0. https://doi.org/10.6084/m9.figshare.32411886.v1",
+  "fecha_descarga": "2026-10-28T19:59:15.992091+00:00"
+ },
+ {
+  "ruta": "pisco/web_v21.html",
+  "url_o_asset": "https://piscoprec.github.io/webPISCO/en/about/",
+  "bytes": 9904,
+  "sha256": "c808e2d3f5fff546ccd75a3c7672d0da635734e33b7a385cc5cb3b7e63c151d3",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://piscoprec.github.io/webPISCO/en/about/",
+  "fecha_descarga": "2026-10-28T19:59:03.276692+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_01.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1080/02626667.2019.1649411?mailto=info%40mytnature.com",
+  "bytes": 13346,
+  "sha256": "db057aecfc1ce34374395962e12d2cd60ef265a5206ba5ca9048bbcc480e0d7b",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1080/02626667.2019.1649411?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:23.615896+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_02.json",
+  "url_o_asset": "https://api.crossref.org/works/10.3390/rs13040826?mailto=info%40mytnature.com",
+  "bytes": 18520,
+  "sha256": "6dc5d14dd5be6ce4e22607ebf5eae36a458ad870b4396490ba6ca75e0874b2de",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.3390/rs13040826?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:24.545467+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_03.json",
+  "url_o_asset": "https://api.crossref.org/works/10.3390/rs16010011?mailto=info%40mytnature.com",
+  "bytes": 24229,
+  "sha256": "6a94767a846cb3600e78ecb26c40e6a47ccda6a1e587f80f7fd1a15482cfa912",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.3390/rs16010011?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:23.679523+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_04.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1016/j.jhydrol.2009.08.003?mailto=info%40mytnature.com",
+  "bytes": 19446,
+  "sha256": "9d758df50d9949ace5ed66d90fcbf31bfc910c31ec28c45d720ea91af5d0ae74",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1016/j.jhydrol.2009.08.003?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:23.635421+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_05.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1016/j.jhydrol.2012.01.011?mailto=info%40mytnature.com",
+  "bytes": 19234,
+  "sha256": "6d2ddf6f7415573a6cb63fc54291b1a3e9dfb770620b8204306ecd43f7baafb6",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1016/j.jhydrol.2012.01.011?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:27.213932+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_06.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1038/sdata.2015.66?mailto=info%40mytnature.com",
+  "bytes": 40731,
+  "sha256": "8193c8dd4b736f4968c4e551f5e398ad9fe9d7d7c9e63cc32f5d9bd1387f899a",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1038/sdata.2015.66?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:27.286675+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_07.json",
+  "url_o_asset": "https://api.crossref.org/works/10.5194/essd-13-4349-2021?mailto=info%40mytnature.com",
+  "bytes": 62853,
+  "sha256": "11de96bce0735f10193975234b4591913aa8fd3211c404c9eaaca062002cea46",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.5194/essd-13-4349-2021?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:27.258545+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_08.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1016/j.atmosres.2014.11.012?mailto=info%40mytnature.com",
+  "bytes": 30471,
+  "sha256": "d1b4688095428ad4007413e2f6d68c6956f737677e9dbf0c6bdc8ece06ddaa28",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1016/j.atmosres.2014.11.012?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:27.254336+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_09.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1175/JHM-D-16-0277.1?mailto=info%40mytnature.com",
+  "bytes": 26431,
+  "sha256": "a28ed2d9baa9d328674e5c693a14fd838345252d990b6ded6d71cfada22c1a3c",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1175/JHM-D-16-0277.1?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.220577+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_10.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1029/2020JD032947?mailto=info%40mytnature.com",
+  "bytes": 13834,
+  "sha256": "4bd5877b7d970ba9f3e45b5d1bbda2d1c3e2099402b5587e8ed05a5dcd6c9e01",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1029/2020JD032947?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.184037+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_11.json",
+  "url_o_asset": "https://api.crossref.org/works/10.3390/atmos11030248?mailto=info%40mytnature.com",
+  "bytes": 30215,
+  "sha256": "0b2d077c0735e494e2109b5f735868d8b96f73106de3afb97d16a8da67dbc7a6",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.3390/atmos11030248?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.234402+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_12.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1038/sdata.2017.191?mailto=info%40mytnature.com",
+  "bytes": 25028,
+  "sha256": "648cf35d3940fa63efe518b0d247aca6ac5b7ab0ac81e8bf9f3c5e470862df3c",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1038/sdata.2017.191?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.262941+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_13.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1175/BAMS-D-13-00068.1?mailto=info%40mytnature.com",
+  "bytes": 22823,
+  "sha256": "4d4921593e13309eeb15d484c8f313cecc32044f46588e94c93ae6f4b8e15a87",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1175/BAMS-D-13-00068.1?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.231918+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_14.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1007/978-3-030-24568-9_20?mailto=info%40mytnature.com",
+  "bytes": 30981,
+  "sha256": "d71fe841ba157e78801445652ebc64d57308c0977559a564cf38fdd3be13ed5d",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1007/978-3-030-24568-9_20?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.274374+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_15.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1175/JAMC-D-20-0211.1?mailto=info%40mytnature.com",
+  "bytes": 38297,
+  "sha256": "506d9787090360deb5ab118c8f2da7f7de9b8702c72b970139e308bed3063c9d",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1175/JAMC-D-20-0211.1?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.237715+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_16.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1038/s41597-026-07096-4?mailto=info%40mytnature.com",
+  "bytes": 31934,
+  "sha256": "8d604907496fee0a97814be42f5547000cd8cd9911003a9208b4e14edce87971",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1038/s41597-026-07096-4?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:33.267732+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_17.json",
+  "url_o_asset": "https://api.crossref.org/works/10.5194/hess-28-1147-2024?mailto=info%40mytnature.com",
+  "bytes": 46212,
+  "sha256": "a1a258509c592464a2dbb40e83148ea59d10b149a1f848ffec21c1cb3a743e10",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.5194/hess-28-1147-2024?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:39.198798+00:00"
+ },
+ {
+  "ruta": "referencias/crossref_18.json",
+  "url_o_asset": "https://api.crossref.org/works/10.1002/hyp.9740?mailto=info%40mytnature.com",
+  "bytes": 15434,
+  "sha256": "4ac0a9b87eca321b33d54b4b80616966d8be37d0ecdf05fb7fea5a679e0c7171",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.1002/hyp.9740?mailto=info%40mytnature.com",
+  "fecha_descarga": "2026-10-28T19:59:39.141519+00:00"
+ },
+ {
+  "ruta": "referencias/datacite_10.15780_G2JQ0P.json",
+  "url_o_asset": "https://api.datacite.org/dois/10.15780/G2JQ0P",
+  "bytes": 4229,
+  "sha256": "39740baf5cc40a108ed5893e519b24f8424f366783b74961ea82632a332ae5a3",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.datacite.org/dois/10.15780/G2JQ0P",
+  "fecha_descarga": "2026-10-28T19:59:37.000889+00:00"
+ },
+ {
+  "ruta": "referencias/datacite_10.5067_GPM_IMERG_3B-HH_07.json",
+  "url_o_asset": "https://api.datacite.org/dois/10.5067/GPM/IMERG/3B-HH/07",
+  "bytes": 7915,
+  "sha256": "1df0b0e3596b3994aaa9262fab984ea57e3aee86eada9d1bc8bbf510480da2d7",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.datacite.org/dois/10.5067/GPM/IMERG/3B-HH/07",
+  "fecha_descarga": "2026-10-28T19:59:37.029762+00:00"
+ },
+ {
+  "ruta": "referencias/datacite_10.5067_GPM_IMERG_3B-MONTH_07.json",
+  "url_o_asset": "https://api.datacite.org/dois/10.5067/GPM/IMERG/3B-MONTH/07",
+  "bytes": 5372,
+  "sha256": "47cd9eead4b231f73ba695cf922da8fe2aa0bb0e08870fdf49bf580eb6a85729",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.datacite.org/dois/10.5067/GPM/IMERG/3B-MONTH/07",
+  "fecha_descarga": "2026-10-28T19:59:37.002214+00:00"
+ },
+ {
+  "ruta": "referencias/datacite_10.7289_V51V5BWQ.json",
+  "url_o_asset": "https://api.datacite.org/dois/10.7289/V51V5BWQ",
+  "bytes": 6336,
+  "sha256": "ba2ce42f4445caf99d739cb741ace51198c82929a5e8157c62c332ce24cfdf3e",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.datacite.org/dois/10.7289/V51V5BWQ",
+  "fecha_descarga": "2026-10-28T19:59:37.017098+00:00"
+ },
+ {
+  "ruta": "referencias/extra_chirps2018.json",
+  "url_o_asset": "https://api.crossref.org/works/10.3390/rs10020336",
+  "bytes": 13143,
+  "sha256": "28c743867220568e800af6150c3a8403050851b11df9473763de9f8cbfb676b2",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.3390/rs10020336",
+  "fecha_descarga": "2026-10-28T20:00:58.869469+00:00"
+ },
+ {
+  "ruta": "referencias/extra_hess2019.json",
+  "url_o_asset": "https://api.crossref.org/works/10.5194/hess-23-207-2019",
+  "bytes": 55698,
+  "sha256": "5afb3446dae1cb7a09a920d959fdc9e04e7d17cf03e4a5cb6af4d363f7317f0c",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://api.crossref.org/works/10.5194/hess-23-207-2019",
+  "fecha_descarga": "2026-10-28T20:01:04.827965+00:00"
+ },
+ {
+  "ruta": "referencias/mswep.html",
+  "url_o_asset": "https://www.gloh2o.org/mswep/",
+  "bytes": 247667,
+  "sha256": "114ba6e6fb0386c11f533b829d328c4f8b0af23ebe8a0d091dd756318d182d87",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.gloh2o.org/mswep/",
+  "fecha_descarga": "2026-10-28T19:59:20.729081+00:00"
+ },
+ {
+  "ruta": "referencias/validacion_chirps_senamhi.pdf",
+  "url_o_asset": "https://sigrid.cenepred.gob.pe/sigridv3/documento/1917/descargar",
+  "bytes": 2987607,
+  "sha256": "100f1afc7590fcbaf6107eb10178cfac0069b43cb2c2fe779efb3aab764bc757",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://sigrid.cenepred.gob.pe/sigridv3/documento/1917/descargar",
+  "fecha_descarga": "2026-10-28T19:59:22.578761+00:00"
+ },
+ {
+  "ruta": "referencias/visual_hess2024.html",
+  "url_o_asset": "https://hess.copernicus.org/articles/28/1147/2024/",
+  "bytes": 386405,
+  "sha256": "c45e51bd563fbdd847029cc1ab10d8410962874ebfcc3173da90f9de6d8e82be",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://hess.copernicus.org/articles/28/1147/2024/",
+  "fecha_descarga": "2026-10-28T19:59:19.341479+00:00"
+ },
+ {
+  "ruta": "senamhi/descarga.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/",
+  "bytes": 33413,
+  "sha256": "7472fbd283eabfc9f9dfed180140c8d62fb654d110618057ce42477699aa2b38",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/",
+  "fecha_descarga": "2026-10-28T19:59:06.715006+00:00"
+ },
+ {
+  "ruta": "senamhi/disponibilidad_series_publicas.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=disponibilidad ; extracción de histograma público",
+  "bytes": 2918,
+  "sha256": "92a2334858ca2385b8b0d167ae3a33ee06143c55e976d087ead353dd17cfe9db",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/100120.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=100120&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21587,
+  "sha256": "bd67aff0d5db2d5337d221f90cf0fe290cbbc2dbc56bef2ed304228353b7c0be",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=100120&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:53.304437+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/100127.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=100127&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21819,
+  "sha256": "3e55b721aecb9aa77711501d2ffb819b1de6b471b52bb8b6ba05554f7ea5b298",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=100127&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:57.170488+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/110037.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=110037&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21767,
+  "sha256": "61fa2a389bd4e59d85a0ddbb049697d7d1dfb8f2d1d0e8fa67dce81d4dda548d",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=110037&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:28.036313+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111005.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111005&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21757,
+  "sha256": "a45c20bb0ec63704bf08c8489d9e15c2c04a00eda2e6c64bd5259d9470e629d8",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111005&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:40.361858+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111046.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111046&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21797,
+  "sha256": "0f875146e798d6dff834c10042256925edcb3a77240405f225292b2b2ad557f3",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111046&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:46.845797+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111070.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111070&estado=DIFERIDO&tipo_esta=M&cate=PLU&cod_old=155115",
+  "bytes": 19709,
+  "sha256": "8d44ad36ce421ce2851cd4ddfecf090d395580e5274c7af82b09f162a71d585b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111070&estado=DIFERIDO&tipo_esta=M&cate=PLU&cod_old=155115",
+  "fecha_descarga": "2026-10-28T20:00:27.851267+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111076.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111076&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 19179,
+  "sha256": "b67b5b85406a03f7c69f2bceb5be64a0a70118650f28966dde0b197f27d8b975",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111076&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:57.180563+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111097.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111097&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21786,
+  "sha256": "5cb0a8c8b22fde39cf6be4e01c2f21bef2c96e0b516c001166676977513d2e97",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111097&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:40.346922+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111099.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111099&estado=DIFERIDO&tipo_esta=M&cate=PLU&cod_old=155235",
+  "bytes": 19657,
+  "sha256": "c13d4c077fd4fdf85d8475c4d1bb2bb27e9220190e68cc19cb8f4214c17ab558",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111099&estado=DIFERIDO&tipo_esta=M&cate=PLU&cod_old=155235",
+  "fecha_descarga": "2026-10-28T20:01:01.255518+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111174.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111174&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=111174",
+  "bytes": 19535,
+  "sha256": "4bd96f6b0064b0fd849744512d407ad82293363a8afbc02614bcbbf900144e2b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111174&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=111174",
+  "fecha_descarga": "2026-10-28T20:00:28.449148+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111288.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111288&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "bytes": 18936,
+  "sha256": "3d25569ffb19bfb0cc1b9b41237dfc76a1f8a4b0b60eb241bd95ea58b6f278f6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111288&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:34.064492+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111293.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111293&estado=AUTOMATICA&tipo_esta=M&cate=EAMA&cod_old=",
+  "bytes": 17882,
+  "sha256": "cc9bf38256c35b6c48b4e544c9803b65717d858c5b87e17ebfab56e933ba8bef",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111293&estado=AUTOMATICA&tipo_esta=M&cate=EAMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:28.134797+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111294.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111294&estado=AUTOMATICA&tipo_esta=M&cate=EAMA&cod_old=",
+  "bytes": 17837,
+  "sha256": "e6851012165befa9c80604e585ee2af0e7742fc8921163a9dfcd1a758a986ac7",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111294&estado=AUTOMATICA&tipo_esta=M&cate=EAMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:53.258022+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111296.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111296&estado=AUTOMATICA&tipo_esta=M&cate=EAMA&cod_old=",
+  "bytes": 16671,
+  "sha256": "54858d6b01da9849a55fa72b480498ed267dba20cb2699a7ea0e3fd9f1b809a1",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111296&estado=AUTOMATICA&tipo_esta=M&cate=EAMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:46.837181+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/111583.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111583&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21710,
+  "sha256": "3dad5b3c2afc90114a251ae2a6d3cde123e9efd3b5e31a7245918f7de2eda462",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=111583&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:46.844448+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112012.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112012&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21768,
+  "sha256": "7b9289ef91129aae5746e89ab9e9f188a383d8d5a045716a15ee91198c263e52",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112012&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:53.277620+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112028.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112028&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21279,
+  "sha256": "21d266033f623ce1a2cede2fda04c971651ae478b08bc73e68dea4395ba5ee6b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112028&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:57.194485+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112037.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112037&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21736,
+  "sha256": "1b73ee6fde637c8f118c5975af569aacd7c0ad13f0ae2ade15595ec320b6df3e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112037&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:57.168595+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112051.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112051&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21179,
+  "sha256": "316248ad58b050f2b6832269a52e285ece9b186a7be9518c46025e138c817202",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112051&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:27.710622+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112056.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112056&estado=REAL&tipo_esta=M&cate=CP&cod_old=",
+  "bytes": 21627,
+  "sha256": "ab5b9109575d38ce72eebcd26d193e2529ed3080f0538a09a9b744d25814813b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112056&estado=REAL&tipo_esta=M&cate=CP&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:40.349397+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112059.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112059&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21512,
+  "sha256": "c9bddb62fddb73d2eb29f0d04f37e9a06880f8659a9a0926b9f349e2915d3054",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112059&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:46.848418+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112060.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112060&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21779,
+  "sha256": "118fc46b5e77a174d93afd7d007a50d2b60d31d8b86c0c3bd29a20e599343c09",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112060&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:53.293819+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112061.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112061&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 20627,
+  "sha256": "ac553b0d4f47ad348e60fbf2d08cae52d4db22f8a77de61a485d68fa5c2f801b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112061&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:40.342423+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112065.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112065&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21781,
+  "sha256": "4f5571147930f4e2181e934d861a419cb8a9dc2283f3c71ea5fa3ed9de882de6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112065&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:46.841247+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112066.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112066&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=000658",
+  "bytes": 19629,
+  "sha256": "806e956a7c20f227596ef21e5d08c4820503c0de25ede64d3a8622af7f8cdc5a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112066&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=000658",
+  "fecha_descarga": "2026-10-28T20:00:53.284122+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112067.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112067&estado=REAL&tipo_esta=M&cate=MAP&cod_old=",
+  "bytes": 21786,
+  "sha256": "c16257d2a0d8836b13d5d2ad56607c9f95911d45210cfc26aabf73cd6e6d147b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112067&estado=REAL&tipo_esta=M&cate=MAP&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:28.304892+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112068.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112068&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=000660",
+  "bytes": 19581,
+  "sha256": "352a9cad3d753ccdba98942a780a3e2588e16ce334e4134da0b225dab88d7831",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112068&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=000660",
+  "fecha_descarga": "2026-10-28T20:00:40.329075+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112069.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112069&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21638,
+  "sha256": "05d1d09207cf785266eeffab6ee9b5fe8d9e91b7d8e2b1cf717a12120901d767",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112069&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:57.177392+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112083.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112083&estado=REAL&tipo_esta=M&cate=MAP&cod_old=",
+  "bytes": 21719,
+  "sha256": "fe715f8e50c21709d452a38f6b3fc5c84cbcd558d3243f1e6dbde22404bb4a13",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112083&estado=REAL&tipo_esta=M&cate=MAP&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:57.198244+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112142.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112142&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=156126",
+  "bytes": 19571,
+  "sha256": "c3d43843ce1418733ae7bfc97468d7b1d751408c78a8722efe7f9cf519fe49b4",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112142&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=156126",
+  "fecha_descarga": "2026-10-28T20:00:34.104872+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112163.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112163&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21789,
+  "sha256": "dd35f4f7b23d760702f6ea959f76d5100a3936f78265af889884de291a26cda9",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112163&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:34.100155+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112269.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112269&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "bytes": 18857,
+  "sha256": "cead0975cf2bf6cbd25e64fe9160cd52aa08eaff6699ede9232c60c1c5d77515",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112269&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:34.133717+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/112283.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112283&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=112283",
+  "bytes": 15399,
+  "sha256": "45c3a19990e5c7ad5cdb6d4e038d583fd9ccb05d1f05f7fdce7e40a3dd02ec04",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=112283&estado=DIFERIDO&tipo_esta=M&cate=CO&cod_old=112283",
+  "fecha_descarga": "2026-10-28T20:00:34.055941+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/113021.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=113021&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "bytes": 21275,
+  "sha256": "c30f77e376403d79e15b8073dab978d78470942a4b6392839f3df06b21361879",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=113021&estado=REAL&tipo_esta=M&cate=CO&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:46.843163+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/472722EC.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=472722EC&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "bytes": 18842,
+  "sha256": "6280a2a8549e5cee75744fcf09290c307d91b39499bce3be76ebd0151a4656ec",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=472722EC&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:34.073248+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/472D9030.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=472D9030&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "bytes": 18802,
+  "sha256": "2dc8d95173629c1caab4c5e48031cfae875293ebd18ba35dd4368063253dcba8",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=472D9030&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:53.286322+00:00"
+ },
+ {
+  "ruta": "senamhi/fichas/472DF5D6.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=472DF5D6&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "bytes": 18784,
+  "sha256": "7e43d2105a6f974885e606228d18404ff93a43c5d528e0f0150ae428724ec078",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=472DF5D6&estado=AUTOMATICA&tipo_esta=M&cate=EMA&cod_old=",
+  "fecha_descarga": "2026-10-28T20:00:40.342710+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000477.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000477",
+  "bytes": 152965,
+  "sha256": "3f1a1a23521f99aba9877bc8ef9fd6a5fb97d20b72421814378299e713314a9d",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000477",
+  "fecha_descarga": "2026-10-28T20:01:04.566574+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000503.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000503",
+  "bytes": 326086,
+  "sha256": "9db4118cd242ff0bc194a948f9bd5568ae1fb630db20faa8f2642e94c20bdfca",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000503",
+  "fecha_descarga": "2026-10-28T20:01:08.086168+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000508.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000508",
+  "bytes": 173182,
+  "sha256": "059ab2ba3f7fd95939cf8fd63bf3cefdf004e1e7fd48bfb49ac408b3a7971e6f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000508",
+  "fecha_descarga": "2026-10-28T20:01:04.532888+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000549.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000549",
+  "bytes": 337073,
+  "sha256": "b6a315e217c862ff3dd05b7818a86c553cf8de56a8fd6e63baaee821c65b5c17",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000549",
+  "fecha_descarga": "2026-10-28T20:01:08.076067+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000593.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000593",
+  "bytes": 4788,
+  "sha256": "218a2c345de10fb8edb6d9b68f68d8039fa691d5d31700d843ad314a3af1e9c4",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000593",
+  "fecha_descarga": "2026-10-28T20:01:01.039461+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000594.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000594",
+  "bytes": 4788,
+  "sha256": "99f38279cff22f6524ce8e147e93e28006dd9fda654733c28ee701539b92938c",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000594",
+  "fecha_descarga": "2026-10-28T20:01:07.572418+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000604.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000604",
+  "bytes": 147394,
+  "sha256": "457adb8d57994496f3d68955418a8639a1eb13273017c613c90dc4ea5a03a5d1",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000604",
+  "fecha_descarga": "2026-10-28T20:01:04.521604+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000608.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000608",
+  "bytes": 359203,
+  "sha256": "d2414d2dad34fb972fa0aa3fe6cf336ab46ba50bcf21e8cc935c8cc7e9adc07a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000608",
+  "fecha_descarga": "2026-10-28T20:01:08.194612+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000625.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000625",
+  "bytes": 164839,
+  "sha256": "7abfba3e7fbd0e660528fb5491f8bdea80380f79cd2a66a5c85ac325277869bf",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000625",
+  "fecha_descarga": "2026-10-28T20:01:14.117862+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000635.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000635",
+  "bytes": 427551,
+  "sha256": "3d92239fe8bd7edfa90f4e99e60030dcfd37c6e93b5eba6360eaa3ad584ea61b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000635",
+  "fecha_descarga": "2026-10-28T20:01:14.391373+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000648.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000648",
+  "bytes": 4728,
+  "sha256": "eff29e11627d325a771192abd29449acc10bb48b728365fd09550985321029ab",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000648",
+  "fecha_descarga": "2026-10-28T20:01:04.176240+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000649.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000649",
+  "bytes": 4788,
+  "sha256": "f9b865d1dd918dd2575b76223f1097f2c727caa3c37d3e86e33a2032cc73bf03",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000649",
+  "fecha_descarga": "2026-10-28T20:01:07.574526+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000657.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000657",
+  "bytes": 337191,
+  "sha256": "baaa05b717551e98b6b251e59c57d4f63060588f503fa2b425f7ecfda87e9c7a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000657",
+  "fecha_descarga": "2026-10-28T20:01:01.561943+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/000659.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000659",
+  "bytes": 335432,
+  "sha256": "c78ad019f4f5c8ce5e45d12fd8f814e679dd026b204d25144c11e08f00d27802",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000659",
+  "fecha_descarga": "2026-10-28T20:01:08.122584+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/006200.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=006200",
+  "bytes": 353822,
+  "sha256": "02f730873db55b71f46c6179c2d474853f3d8f8bcdac03502345f94c971511df",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=006200",
+  "fecha_descarga": "2026-10-28T20:01:01.650688+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/155115.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155115",
+  "bytes": 334377,
+  "sha256": "7fc15186eec82bb430496584eeb2a598037924fc97654d2691360f07383b74bf",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155115",
+  "fecha_descarga": "2026-10-28T20:01:04.702879+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/155121.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155121",
+  "bytes": 332411,
+  "sha256": "1101ca4b0cf8a67c7d913ce5e218722eea01af1147f684516e4ba2cceed6b0e6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155121",
+  "fecha_descarga": "2026-10-28T20:01:04.662457+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/155231.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155231",
+  "bytes": 365556,
+  "sha256": "662785a065b77984f9b0a3c30f17cee40bd316484c9d7d0a50a4c9ef1d9a6951",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155231",
+  "fecha_descarga": "2026-10-28T20:01:01.698491+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/155481.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155481",
+  "bytes": 4788,
+  "sha256": "a648ab3299be9d6c984806cba6283208a1b4901765020824048dfb3dd80abd5f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155481",
+  "fecha_descarga": "2026-10-28T20:01:13.729837+00:00"
+ },
+ {
+  "ruta": "senamhi/historicos_publicos/156126.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=156126",
+  "bytes": 355822,
+  "sha256": "fb91eb36e4b06333702ef1f99b504e46e01b55138eb17d6908be066cc29e8d13",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=156126",
+  "fecha_descarga": "2026-10-28T20:01:01.542167+00:00"
+ },
+ {
+  "ruta": "senamhi/map_hist_data.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/map_hist_data.php",
+  "bytes": 64474,
+  "sha256": "a8d782d241b3b028a2b7dd40dcb0e24e7e1ef3786f4646da770e508bf24961e8",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/map_hist_data.php",
+  "fecha_descarga": "2026-10-28T19:59:06.794637+00:00"
+ },
+ {
+  "ruta": "senamhi/map_hist_data.js",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/map_hist_data.js",
+  "bytes": 7583,
+  "sha256": "ea370c3c2af35c3e8aeba488c542071783a26646f29e39ea6e09d252b315890e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/site/descarga-datos/map_hist_data.js",
+  "fecha_descarga": "2026-10-28T19:59:06.341173+00:00"
+ },
+ {
+  "ruta": "senamhi/mapa_estaciones.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/",
+  "bytes": 126704,
+  "sha256": "86da852f2cb85e658c2cc96f4be5cceafbb992ede2ab778321794f595f4db425",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/",
+  "fecha_descarga": "2026-10-28T19:59:07.713720+00:00"
+ },
+ {
+  "ruta": "senamhi/mapa_estaciones.js",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/js/mapa-estaciones-v.1.0.0.js",
+  "bytes": 6875,
+  "sha256": "20d7025ec876e2165a4d0635d74a670160b3a136d208fdf64a56e1e9abb35c64",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/js/mapa-estaciones-v.1.0.0.js",
+  "fecha_descarga": "2026-10-28T19:59:06.624374+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000477_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000477 ; extracción de histograma público",
+  "bytes": 484973,
+  "sha256": "5f440f6497ba05e3ad79e072b982d6beb0da0b45ec04cfd285d05efaa3ae7c2b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000503_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000503 ; extracción de histograma público",
+  "bytes": 1046610,
+  "sha256": "cf9bae6bd3f8e6bbf3bbeeafe04510dbf8ec49e58a89b50303549036da69fb1f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000508_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000508 ; extracción de histograma público",
+  "bytes": 546861,
+  "sha256": "9f279512e023bb28f5643d9f4c9981d219c9bccb07bbcf6f5c03c357f135c686",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000549_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000549 ; extracción de histograma público",
+  "bytes": 1062360,
+  "sha256": "3d796e96e27dc26b52e7c4e98a3893ebba4ca6a39264a2b6c890479d80c3497b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000604_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000604 ; extracción de histograma público",
+  "bytes": 456640,
+  "sha256": "b53d42eaf07cba315225246defd2f4d02ba059ca3e87d5f5d80f6fb74449958e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000608_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000608 ; extracción de histograma público",
+  "bytes": 1090939,
+  "sha256": "cc3a45adfaa37284fad7070de86b69ef6e7665f6bad8296edd1e853cd3403bdb",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000625_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000625 ; extracción de histograma público",
+  "bytes": 548100,
+  "sha256": "314abc58c0fb0fa411f2c0a5316ba51a685529bc6a086de5ccf5cafbb22f9bfd",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000635_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000635 ; extracción de histograma público",
+  "bytes": 1382934,
+  "sha256": "c59b14490abfa128adb0a0b1f111e510f0a29510932fba4586ee00f391d4382a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000657_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000657 ; extracción de histograma público",
+  "bytes": 1110211,
+  "sha256": "4303847f6b87cc86148ebdaf107be319555e5ef0d02434f26abbef5315f2cc05",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/000659_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=000659 ; extracción de histograma público",
+  "bytes": 1074243,
+  "sha256": "87e38dee5e9e73daf9312efe85653acb14a235fafd55d02ba47b2da157904fa6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/006200_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=006200 ; extracción de histograma público",
+  "bytes": 1062850,
+  "sha256": "162fd22d5d7645937ef185346b1a4e20708135a2fcf9a5ce65e260a368be89a8",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/155115_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155115 ; extracción de histograma público",
+  "bytes": 983214,
+  "sha256": "3becaa4a22882e53503ac8b06a2a7790558afbf868159af440f52e06f02e061e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/155121_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155121 ; extracción de histograma público",
+  "bytes": 988427,
+  "sha256": "ebdeb3ddc73d3f23271f77c6f991ba8124cae0804b66305cac16c85619833bf6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/155231_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=155231 ; extracción de histograma público",
+  "bytes": 1107488,
+  "sha256": "2e3b5c034bb7b667155b31f9a7d2b95e81f41e4cdceb563c21b4fae599837893",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/series_publicas_verificadas/156126_precipitacion_indice.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/descarga/?cod=156126 ; extracción de histograma público",
+  "bytes": 1079767,
+  "sha256": "e13b75cb64952aba2d7b269400743166dd85636833170f87d2cdc8c626b37a2d",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "M&T Nature Intelligence SAC, elaboración a partir de la fuente indicada",
+  "fecha_descarga": "2026-10-28T20:03:20.088290+00:00"
+ },
+ {
+  "ruta": "senamhi/terminos.html",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=terminos-condiciones",
+  "bytes": 72645,
+  "sha256": "cb257c7538e5b335288eb5b5e9fad9fa74f268eff0139d380937366c1f8b92bf",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro, atribución obligatoria, no comercializar; ver informe",
+  "cita_sugerida": "https://www.senamhi.gob.pe/?p=terminos-condiciones",
+  "fecha_descarga": "2026-10-28T19:59:06.543682+00:00"
+ },
+ {
+  "ruta": "senamhi/tutorial_descarga.pdf",
+  "url_o_asset": "https://www.senamhi.gob.pe/mapas/descarga-datos/pdf/tutorial-para-la-descarga-de-datos.pdf",
+  "bytes": 536258,
+  "sha256": "0925c75db2b075ed8a2049917414b76b1e50302b50adb7ec6e4586c498cc5c03",
+  "licencia": "NO ENCONTRADO; evidencia de fuente pública",
+  "cita_sugerida": "https://www.senamhi.gob.pe/mapas/descarga-datos/pdf/tutorial-para-la-descarga-de-datos.pdf",
+  "fecha_descarga": "2026-10-28T19:59:07.201270+00:00"
+ },
+ {
+  "ruta": "fotos/mantaro_concepcion.jpg",
+  "url_o_asset": "https://upload.wikimedia.org/wikipedia/commons/9/94/Valle_del_Mantaro_visto_desde_Concepci%C3%B3n_01.jpg",
+  "bytes": 5693459,
+  "sha256": "d4049f2a03ef9a4cb928fbd3e7cbbcff62a0f7e75651bdbb6e0d9e27381b56aa",
+  "licencia": "CC BY-SA 4.0",
+  "cita_sugerida": "Valle del Mantaro visto desde Concepción 01 — Guillermo Carlos Gómez, Wikimedia Commons, CC BY-SA 4.0.",
+  "fecha_descarga": "2026-10-28T21:09:42.247532+00:00"
+ },
+ {
+  "ruta": "fotos/mantaro_amanecer.jpg",
+  "url_o_asset": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Amanecer_en_el_Valle_del_Mantaro_01.jpg",
+  "bytes": 2207659,
+  "sha256": "da86f5823bd60ab2ec2a46afa625af4d66aa775a094bd75d5b235245fdea34c6",
+  "licencia": "CC BY-SA 4.0",
+  "cita_sugerida": "Amanecer en el Valle del Mantaro 01 — QM Keen, Wikimedia Commons, CC BY-SA 4.0.",
+  "fecha_descarga": "2026-10-28T21:09:42.247532+00:00"
+ },
+ {
+  "ruta": "fotos/mantaro_andes.jpg",
+  "url_o_asset": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Valle_del_Mantaro_en_los_Andes_Centrales.jpg",
+  "bytes": 310750,
+  "sha256": "4b6feac7f1954260afc02afb9ca6bfc6801b06f1c89e5f1d990b42a6ed9bfd33",
+  "licencia": "Public Domain Mark 1.0",
+  "cita_sugerida": "Valle del Mantaro en los Andes Centrales — MI PERÚ, vía Wikimedia Commons/Flickr, Public Domain Mark 1.0.",
+  "fecha_descarga": "2026-10-28T21:09:42.247532+00:00"
+ },
+ {
+  "ruta": "igp/IGP_EstacionEMA_data_2018_2025.csv",
+  "url_o_asset": "https://www.datosabiertos.gob.pe/sites/default/files/IGP_EstacionEMA_data_2018_2025.csv",
+  "bytes": 5259481,
+  "sha256": "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410",
+  "licencia": "ODC-By (Open Data Commons Attribution)",
+  "cita_sugerida": "Instituto Geofísico del Perú (IGP), LAMAR. Estación Meteorológica Automática para variables atmosféricas de LAMAR - Junín, Perú. Plataforma Nacional de Datos Abiertos, actualización 2026-05-29. ODC-By.",
+  "fecha_descarga": "2026-10-28T21:09:42.247532+00:00"
+ },
+ {
+  "ruta": "igp/IGP_EstacionEMA_2018-2025_DiccionarioDatos.xlsx",
+  "url_o_asset": "https://www.datosabiertos.gob.pe/sites/default/files/IGP_EstacionEMA_2018-2025_DiccionarioDatos.xlsx",
+  "bytes": 56997,
+  "sha256": "46da5c60e917ba431e8d0c880b5bd635e75e246225f4bc32b7545df10e4925f3",
+  "licencia": "ODC-By (Open Data Commons Attribution)",
+  "cita_sugerida": "IGP, LAMAR. Diccionario de datos EMA LAMAR 2018-2025. ODC-By.",
+  "fecha_descarga": "2026-10-28T21:09:42.247532+00:00"
+ },
+ {
+  "ruta": "igp/IGP_EstacionEMA_2018-2025_Metadatos.docx",
+  "url_o_asset": "https://www.datosabiertos.gob.pe/sites/default/files/IGP_EstacionEMA_2018-2025_Metadatos.docx",
+  "bytes": 145280,
+  "sha256": "e1222ddf15937a7cbecba49040d9706d335248c109a3a52659a2e93c2a73d44e",
+  "licencia": "ODC-By (Open Data Commons Attribution)",
+  "cita_sugerida": "IGP, LAMAR. Metadatos EMA LAMAR 2018-2025. ODC-By.",
+  "fecha_descarga": "2026-10-28T21:09:42.247532+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/110037_201701.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=110037, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1229,
+  "sha256": "63e06ae287628342d334ead6034db45fb7fed1f4b1e2c6de89a61883eedec97f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202001.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "c30f35005580cb17ad902e8ca341501c8d7482e31ae4ad85e4c21b04c51c425f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202002.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1180,
+  "sha256": "80e2d018a03119b19a8fce1fd0825af17aaf1d0afac830cfd70253b4f7b61b04",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202003.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 817,
+  "sha256": "4d7cfd729dd25d211b54bd3d52075551db10c0daa60c5b5c78d1a5448b8ba15c",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202004.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1134,
+  "sha256": "c1616866dea8aa510afd857e2f39062de4b2377d589847efee6b6b7dfbbe2fc3",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202005.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1161,
+  "sha256": "4b8a3abf4a55671b6e953d9d601204d9f5a21407cec53aa05d7744f37612d8f6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202006.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1148,
+  "sha256": "ffe87fce48cdba50a5142d32bd93c45b4b0875df138fb9cb2ba78d6505b69ee8",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202007.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 352,
+  "sha256": "d1aa7c005b31283fda96f4a3f65d573a31cc0395b9df87868277d0236586be5f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202008.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1232,
+  "sha256": "547d1a740b1672c31620cbee1e0f52f93e9382dc9bd95684edeae6fb2b384020",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202009.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1196,
+  "sha256": "513734c9431c4499e4e063cb78fcd2b709d2dadc8f9ff53e253eef37940362cf",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202010.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1223,
+  "sha256": "445030ccca7bac6859d40f474135094ca42730bcd46f50a5df005419dbcb139f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202011.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1194,
+  "sha256": "5d92325b5947017ed03d288bca6d535a5c0cc4057937170082b5478ec6332ad7",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202012.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1224,
+  "sha256": "eebd221ab5f47e1a7a67a06dcf927524adef782d3caa60d9ae01db28ecd88611",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202101.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "7c5323e5c16a3b69048f3bbd04ae9c0037fbf475d381296a6cb4ea5ebb19b4e4",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202102.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1138,
+  "sha256": "92c1e3841391a7c50ebfd99e62eccf0d65b518566e3ee74ffeb7ca21dda1c99a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202103.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1228,
+  "sha256": "f2a1e16ea3f341fcb57fd4f93f781f14875a59e955186dd1189cbcc157ee085e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202104.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "86f6912c7bd75dee1d40fcdd2511cd15da539017533f3c0640ad259aa5d55d1a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202105.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1224,
+  "sha256": "255a5ada4fbd910ccd402f4ebf8cf9fbde85bfb42ab38066ff5aa3cd237479f6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202106.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1199,
+  "sha256": "149f7734f016ac5516e188de8a328bc5824a5994edab61f4c5fbc3dbdea55887",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202107.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1239,
+  "sha256": "5a61a7ad9521e30c06ac278c3b369d258271fa656940084c6ac6eb1769ec0072",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202108.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1229,
+  "sha256": "caa501fe9589fff35fb10527bb738d77c1c2ba812d095f2ff91e4c6861a0dae6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202109.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "fa661dccbde9d4be062151ac61f283c141f4294e86962b3ea8078c2f9ebab12e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202110.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1224,
+  "sha256": "d179b0dacf22fa471e32e15b06fa106c58e45fdbefb278e080398e0f4ab573af",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202111.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1197,
+  "sha256": "e16db7cd2a19e8bfa712190ad85445d08bfdb6cb24d94281e3fa1d0647d648bb",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202112.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "24d2f0e1842e9169ef6f8a052b792b64b230e935a113b866cfa7fcc03d11c26f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202201.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1225,
+  "sha256": "f1d9bd6fe630aab9ffce5c0086f6e610f870a44c4e6d0faf6ff7e2004321b559",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202202.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1142,
+  "sha256": "cc212784e5a3089beac4e4f0d8c63a354eb5e880f6fef854ae90f2c63e5c2156",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202203.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1227,
+  "sha256": "5ad898b98bcef93f5cd82600726bab246ecc234573b1f4dc8110ca070e14efdc",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202204.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1197,
+  "sha256": "4171c38a4071afccc69d12a547b12d2f7115e22faa8b4b51255c7051409a8106",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202205.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "9de492d87090ccaca2e9f87a84f8b4778c9f2320efa6e401566271205a6ff5d3",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202206.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1208,
+  "sha256": "98aecae36ef39b5db1def408cbd4dd78a0b75763c09e631d77404b43f7c32470",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202207.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1239,
+  "sha256": "85e22c03c322c71bcaeae595c047ec49b132c62303bed9c4a0bda45a7b356a2f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202208.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1229,
+  "sha256": "83f8bce4e7db718ecabb13d2d0833104bd0b6e059b34c9bef7896a3fc786cd97",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202209.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1197,
+  "sha256": "fa7bdee4d07c06c832a1b684d76b65c1f0cbb1b9bcd63442d9f09c9030033a3b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202210.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1224,
+  "sha256": "8f64edf37ee5126f238074bd21ff041d5e0c0c16dcff6b2a138b9be3d981b865",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202211.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1196,
+  "sha256": "2926156df60ebc3189cb49959a51bfd78cce65b2aa0050ccf03b16849e368f16",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202212.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1227,
+  "sha256": "ec41bbebdd3d2281ce41f148527ddaf82420d5494e8926f3ed75351df692948f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202301.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "42ef083183d49b233e818fd1ab8a47f93527622cfd2f79236ae6d28ef69c0697",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202302.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1139,
+  "sha256": "5230979a4c43ebad9c66bad5847db61390e79257a6ab708d4c1cf25254bbdf1d",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202303.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1223,
+  "sha256": "9f7343c10b389833ea2450507a7257d86962ac518d8e7a676f407f92dd21a4b5",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202304.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "e8827ee0338a0b3a194747177e0e013d6892b544578fff6ec755bd515b243b73",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202305.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1228,
+  "sha256": "57e2f220605f3bf237bcd04fb21c3e2fe146e35bdd181c5ebdd0934664fc2e09",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202306.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1215,
+  "sha256": "2e087b7824c53470b9391186ddff9dc5887389d90d4c27daf0f09ac7bd2337af",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202307.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1247,
+  "sha256": "f6ffaa5a54150104faacffbc463db6450e8a806898706f3438d9b22ce2a7defc",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202308.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1233,
+  "sha256": "66390fc99d1c615fa4941ee887d2efb4be0a90932f79c1f7d11745e911cb8808",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202309.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1196,
+  "sha256": "7fef10ceee7a9f332e4bac7030b05a7e5acdbb26af8b8021495a52fa3e4e032a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202310.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "316d2de6dccb84d55b7176aadfd9f8fe97c189cb8d64f0be8428a1b80070b36e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202311.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1196,
+  "sha256": "9f617e2163dcb3622627366062efb7bc67303baf60d9dfc89244afa659700d56",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202312.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1228,
+  "sha256": "24ded6f93a4a75883788728fd4b632ad6a893fa08657ca7d2e47422bcbe795a3",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202401.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1227,
+  "sha256": "3bb0d0c81296a3b802668583bdec2f346c243f65562343df0c95dec1af687805",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202402.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1177,
+  "sha256": "3c4edf8fcfd4afb47ff6c7c90623706444a46253ffd0a2c8e9682a0102a83da1",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202403.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1227,
+  "sha256": "d3fc084c403c8805911b7129adadd3115d528e4f159887b01a657adfc5938955",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202404.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "3646598a1186a91b3e4d75cc73b2a3174549466ddde8054f81093ce1ab70b3f0",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202405.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1227,
+  "sha256": "eaf42bf565ec7a6549223398384b6ba7d5c9b97be02b091c29325427970d22c1",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202406.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1211,
+  "sha256": "98f52d4bbfffded42d5ff5111b3936b41b5b44e002a4cc576a1f98ca459e51fd",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202407.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1237,
+  "sha256": "c258092dbbe60ef8ad89ec3bf01b55dde6024ad597a1bea50f4215c63ad4705b",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202408.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1231,
+  "sha256": "bb851f1c60544f077c6f251e6863d194aab3a9734b732cff419f006ef78963dd",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202409.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "58760d906edfb9a9f0949ae46c194227190f04bdb72c4854cb49ae1725f06035",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202410.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1224,
+  "sha256": "09b3651e51a6f9ed10c874d9dbf4a72a50533cba31d80d9b719fcdf26f3caf69",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202411.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "7469994d45e1e3f9130d414ca2e7e1d62aa860fb3a6a2fa556af35242c6760dc",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202412.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1218,
+  "sha256": "5b548fffebf50e09dcdc18cc9db45511fbb1e431636e824ec77d03c6e10cd2b6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202501.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1218,
+  "sha256": "587252660cf51b303cf996734dbc2c80e565ec7ab4d0a31f49c4765e469270f6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202502.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1141,
+  "sha256": "2533f2d7b7d8c580d2957f07715dc10a0d8d5155a179494b4ab51ae5540de4af",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202503.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1229,
+  "sha256": "f0a1b5e32f70e4e22a6225d53470243bdad900241f138450378650ccece955fa",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202504.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1194,
+  "sha256": "8e929b808e76189d2179cb9fc285db4b67849e9184295743e0cae77614d4e307",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202505.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1222,
+  "sha256": "eb132a7d101f3f2fdd54399b75e977f9162e2d633f9a865e516d3c4c48cbdfb9",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202506.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 380,
+  "sha256": "7dbaeacb18f3a230e0249b8f32d16dafaa143d0ef345a4be151da1dd2cf8ce31",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202509.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1194,
+  "sha256": "4e3e0dbbf557dcbe061b14e43d78c06b5d0cc77d58f5a92f68d8e4bb4f8ec6c5",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202510.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "c7962b638dfeede18ee6786f8e221aeb5a99e525e7d52e20a0e0de605c4a416e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202511.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1192,
+  "sha256": "dab2a6282a8aef056836a3c04551350f13de23f1c9f620d5407db0f3b7f30dab",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202512.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "35b5f36af5e43f248fb8f735ec3e03096c4e98f967a28f9cf1db6f0a1eda2c5c",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202601.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1217,
+  "sha256": "2579ec957172c758a1fe471ee6524291b2c38e447a3a94a5d3970bb94a6b1609",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202602.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1138,
+  "sha256": "2bfccace1e15a0f2430f5a7350432bf339c2908c26a964fb3542c65df4a6665a",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202603.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1230,
+  "sha256": "4f63bdcbb678863479904af7e92759ebffabd0cee3f2578a18b4c8c7cee11110",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202604.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "4759c0c80005437ec5fce62082e176749b2092575b80a44bb63587b48c32cee6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202605.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1226,
+  "sha256": "7f8dd27827d55b7e985ac23659f45ca121e1d4950926bc128fee2d473d37dd46",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202606.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1209,
+  "sha256": "32daa3954e250ea04b9aa53f0ecb5c8cc26ab071547c4dfd8a9f5a2368eef466",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202607.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1233,
+  "sha256": "cd4e346c7b7c1fec3ee0d32e8f98eb1de4e1465c899296238488e0a310ee87b6",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202608.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1230,
+  "sha256": "6f555908b3bfc07c3b2952c2fe7841139c01dafcfa6e9904b674594d24ba2fbc",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202609.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1195,
+  "sha256": "1932519cf95461f7b778651f722126c395ff8e5794fee44cc3fc94f6e0f936c9",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_202610.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha cod=112056, pestaña Tabla; descarga manual de Fernando Tapia tras CAPTCHA)",
+  "bytes": 1135,
+  "sha256": "da28129431f2589da712860c357ba9f7644dd10593d1edb4e0cb1d43d2db632e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T21:59:35.280667+00:00"
+ },
+ {
+  "ruta": "senamhi/series_historicas/qc00000503.txt",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/ (descarga con login de Fernando Tapia)",
+  "bytes": 380803,
+  "sha256": "8656b270b19c73b55628ccd1623fd39d2ad67ebdff2184d94c04ff5b31964b00",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T23:01:03.196754+00:00"
+ },
+ {
+  "ruta": "senamhi/series_historicas/qc00000635.txt",
+  "url_o_asset": "https://www.senamhi.gob.pe/site/descarga-datos/ (descarga con login de Fernando Tapia)",
+  "bytes": 495105,
+  "sha256": "038ce5830fa5e14a93692846dc9648e6465235c5bbcbc64e4c4183f3eb3cd3d1",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T23:01:03.196754+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/110037_201701_202610_tabla.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha 110037, pestaña Tabla; lectura de la tabla en pantalla, sesión de Fernando Tapia)",
+  "bytes": 125861,
+  "sha256": "87097da1783a3f7d33e43e51f1c735f578fe60739599267ac7e3033a602e2485",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T23:01:03.196754+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/111005_201701_202610_tabla.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha 111005, pestaña Tabla; lectura de la tabla en pantalla, sesión de Fernando Tapia)",
+  "bytes": 127848,
+  "sha256": "9c289b74a0d08b9d6f677f20ca0249b3ca805e40d049e0c21ec205b4922ffd7f",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T23:01:03.196754+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/111046_201701_202610_tabla.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha 111046, pestaña Tabla; lectura de la tabla en pantalla, sesión de Fernando Tapia)",
+  "bytes": 126486,
+  "sha256": "6cd17b99f26b7bcc2ee6da7129162bd2539432a61fec567bf9cb51299f98b66e",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T23:01:03.196754+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/112056_201701_201912_tabla.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha 112056, pestaña Tabla; lectura de la tabla en pantalla, sesión de Fernando Tapia)",
+  "bytes": 39137,
+  "sha256": "206d03b3c767b0bdeb4da18f2bdb5197a5e515f440f1c4b5157a6aeb97c8423c",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T23:01:03.196754+00:00"
+ },
+ {
+  "ruta": "senamhi/series_recientes/472D9030_201506_202610_tabla.csv",
+  "url_o_asset": "https://www.senamhi.gob.pe/?p=estaciones (ficha 472D9030, pestaña Tabla; lectura de la tabla en pantalla, sesión de Fernando Tapia)",
+  "bytes": 3810131,
+  "sha256": "f82791eb4123e719b714f4d0a8484ca93392c4f6e31f6881564a9adeb6ea9277",
+  "licencia": "Términos SENAMHI: uso con o sin fines de lucro con atribución; prohibido comercializar o redistribuir como dato oficial. Datos sin control de calidad.",
+  "cita_sugerida": "Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.",
+  "fecha_descarga": "2026-10-28T23:01:03.196754+00:00"
+ },
+ {
+  "ruta": "productos/chirps_v2/chirps_v2_mensual_1981_2026_mantaro.nc",
+  "url_o_asset": "https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_monthly/cogs/chirps-v2.0.AAAA.MM.cog (ventana leída por HTTP, recorte local)",
+  "bytes": 7565589,
+  "sha256": "251c28ab3e69ab9fcdad5c38a22558bbdef38b16dbdea5ebb84391fe2b1544cb",
+  "licencia": "Dominio público (CHIRPS, derechos renunciados por Pete Peterson, CHC-UCSB)",
+  "cita_sugerida": "Funk, C. et al. (2015). The climate hazards infrared precipitation with stations, a new environmental record for monitoring extremes. Scientific Data 2, 150066. doi:10.1038/sdata.2015.66",
+  "fecha_descarga": "2026-11-09T20:58:22.547029+00:00"
+ },
+ {
+  "ruta": "productos/chirps_v2/chirps_v2_diario_2001_2025_mantaro.nc",
+  "url_o_asset": "https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/cogs/p05/AAAA/chirps-v2.0.AAAA.MM.DD.cog (ventana leída por HTTP, recorte local)",
+  "bytes": 41995338,
+  "sha256": "c7b982511e5af6a15821d55a62a0b111b9cfb4b615c35662e8ab678258cb9220",
+  "licencia": "Dominio público (CHIRPS, derechos renunciados por Pete Peterson, CHC-UCSB)",
+  "cita_sugerida": "Funk, C. et al. (2015). The climate hazards infrared precipitation with stations, a new environmental record for monitoring extremes. Scientific Data 2, 150066. doi:10.1038/sdata.2015.66",
+  "fecha_descarga": "2026-11-09T21:35:09.623066+00:00"
+ },
+ {
+  "ruta": "productos/chirps_v3/chirps_v3_mensual_1981_2026_mantaro.nc",
+  "url_o_asset": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/cogs/chirps-v3.0.AAAA.MM.cog (ventana leída por HTTP, recorte local)",
+  "bytes": 7614643,
+  "sha256": "d3c4e62f57d3d7906d0754ffb7f4698f94f7cbdd59238bb2c896c03f67b83a42",
+  "licencia": "Dominio público (CHIRPS, CHC-UCSB)",
+  "cita_sugerida": "Funk, C. et al. (2026). The Climate Hazards Center Infrared Precipitation with Stations, version 3. Scientific Data. doi:10.1038/s41597-026-07096-4",
+  "fecha_descarga": "2026-11-09T23:03:35.313870+00:00"
+ },
+ {
+  "ruta": "productos/chirps_v3_sat/chirps_v3_sat_diario_2017_2025_mantaro.nc",
+  "url_o_asset": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/AAAA/chirps-v3.0.sat.AAAA.MM.DD.tif (ventana leída por HTTP, recorte local)",
+  "bytes": 34212890,
+  "sha256": "28e3179230765d2e145cc8f1bd4628d56620654a04a0b42ebbe7ef1a1eee8eb3",
+  "licencia": "Dominio público (CHIRPS, CHC-UCSB)",
+  "cita_sugerida": "Funk, C. et al. (2026). The Climate Hazards Center Infrared Precipitation with Stations, version 3. Scientific Data. doi:10.1038/s41597-026-07096-4",
+  "fecha_descarga": "2026-11-09T23:43:53.469331+00:00"
+ },
+ {
+  "ruta": "productos/chirps_v3_rnl/chirps_v3_rnl_diario_2017_2025_mantaro.nc",
+  "url_o_asset": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/AAAA/chirps-v3.0.rnl.AAAA.MM.DD.tif (ventana leída por HTTP, recorte local)",
+  "bytes": 42389273,
+  "sha256": "7ed25906e023107a323ffe5661ce9e2ad24d2ccb9cc196610b8a59b8e792adea",
+  "licencia": "Dominio público (CHIRPS, CHC-UCSB)",
+  "cita_sugerida": "Funk, C. et al. (2026). The Climate Hazards Center Infrared Precipitation with Stations, version 3. Scientific Data. doi:10.1038/s41597-026-07096-4",
+  "fecha_descarga": "2026-11-10T00:51:25.860133+00:00"
+ }
+]

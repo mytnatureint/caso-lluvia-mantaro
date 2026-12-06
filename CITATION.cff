@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si usas este código o sus resultados, cítalo con estos metadatos."
+type: software
+title: "Lluvia satelital frente a estaciones en la cuenca del Mantaro, 2017–2025"
+version: 1.0.0
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/mytnatureint/caso-lluvia-mantaro"
+url: "https://github.com/mytnatureint/caso-lluvia-mantaro"
+authors:
+  - given-names: Debra
+    family-names: Moya
+  - given-names: Fernando
+    family-names: Tapia
+keywords:
+  - "CHIRPS"
+  - "lluvia satelital"
+  - "estaciones"
+  - "Mantaro"
+  - "Perú"
+  - "corrección de sesgo"

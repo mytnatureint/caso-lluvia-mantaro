@@ -1,0 +1,135 @@
+{
+ "series": {
+  "472D9030": {
+   "filas_horarias": 88382,
+   "horas_duplicadas": 0,
+   "desde": "2015-06-11",
+   "hasta": "2026-10-28",
+   "dias": 4158,
+   "dias_sin_dato": 556,
+   "negativos": 0,
+   "max_mm_dia": 37.14782608695653,
+   "meses_validos": 111,
+   "meses_validos_2017_2025": 88
+  },
+  "110037": {
+   "dias_en_tabla_y_mensual": 31,
+   "dias_con_valor_distinto": 0,
+   "valores_SD": 516,
+   "desde": "2017-01-01",
+   "hasta": "2026-10-28",
+   "dias": 3588,
+   "dias_sin_dato": 614,
+   "negativos": 0,
+   "max_mm_dia": 60.0,
+   "meses_validos": 92,
+   "meses_validos_2017_2025": 84
+  },
+  "111046": {
+   "dias_en_tabla_y_mensual": 0,
+   "dias_con_valor_distinto": 0,
+   "valores_SD": 115,
+   "desde": "2017-01-01",
+   "hasta": "2026-10-28",
+   "dias": 3588,
+   "dias_sin_dato": 224,
+   "negativos": 0,
+   "max_mm_dia": 47.0,
+   "meses_validos": 103,
+   "meses_validos_2017_2025": 101
+  },
+  "111005": {
+   "dias_en_tabla_y_mensual": 0,
+   "dias_con_valor_distinto": 0,
+   "valores_SD": 141,
+   "desde": "2017-01-01",
+   "hasta": "2026-10-28",
+   "dias": 3588,
+   "dias_sin_dato": 195,
+   "negativos": 0,
+   "max_mm_dia": 48.9,
+   "meses_validos": 103,
+   "meses_validos_2017_2025": 96
+  },
+  "112056": {
+   "dias_en_tabla_y_mensual": 0,
+   "dias_con_valor_distinto": 0,
+   "valores_SD": 141,
+   "desde": "2017-01-01",
+   "hasta": "2026-10-28",
+   "dias": 3588,
+   "dias_sin_dato": 298,
+   "negativos": 0,
+   "max_mm_dia": 53.5,
+   "meses_validos": 102,
+   "meses_validos_2017_2025": 94
+  },
+  "H000503": {
+   "archivo": "qc00000503.txt",
+   "filas": 17591,
+   "fechas_invalidas": 0,
+   "fechas_duplicadas": 0,
+   "valores_menos_99_9": 2035,
+   "otros_negativos": 0,
+   "desde": "1965-01-01",
+   "hasta": "2013-02-28",
+   "dias": 17591,
+   "dias_sin_dato": 2035,
+   "max_mm_dia": 48.8,
+   "meses_validos": 489,
+   "meses_validos_2017_2025": 0
+  },
+  "H000635": {
+   "archivo": "qc00000635.txt",
+   "filas": 23073,
+   "fechas_invalidas": 0,
+   "fechas_duplicadas": 0,
+   "valores_menos_99_9": 1010,
+   "otros_negativos": 0,
+   "desde": "1950-07-01",
+   "hasta": "2013-08-31",
+   "dias": 23073,
+   "dias_sin_dato": 1010,
+   "max_mm_dia": 46.7,
+   "meses_validos": 724,
+   "meses_validos_2017_2025": 0
+  },
+  "IGP": {
+   "filas_horarias": 70128,
+   "horas_duplicadas": 0,
+   "rr_nulo": 700,
+   "rr_codigo_desborde": 1,
+   "valores_rr_distintos_de_cero_mas_frecuentes": {
+    "0.254": 1805,
+    "0.508": 587,
+    "0.762": 382,
+    "1.016": 270,
+    "1.270": 217,
+    "1.524": 145
+   },
+   "desde": "2017-12-31",
+   "hasta": "2025-12-31",
+   "dias": 2923,
+   "dias_sin_dato": 54,
+   "max_mm_dia": 36.321999999999996,
+   "meses_validos": 91,
+   "meses_validos_2017_2025": 91
+  }
+ },
+ "historicas_presentes": {
+  "000503": "qc00000503.txt",
+  "000635": "qc00000635.txt"
+ },
+ "historicas_faltantes": {
+  "155121": "Yantac",
+  "155115": "Carhuacayán",
+  "156126": "Huancalpi",
+  "000625": "Acostambo",
+  "000659": "Acobamba",
+  "155231": "Ingenio",
+  "000657": "Lircay",
+  "000477": "Santa Ana",
+  "000608": "Viques",
+  "006200": "Salcabamba"
+ }
+}

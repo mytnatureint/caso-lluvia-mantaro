@@ -1,0 +1,782 @@
+{
+ "estaciones": {
+  "472D9030": {
+   "nombre": "Marcapomacocha",
+   "lat": -11.40443,
+   "lon": -76.32508,
+   "alt": 4443.0,
+   "estado": "aceptada",
+   "nota": "",
+   "en_revision": false,
+   "anios_en_revision": "",
+   "meses_validos": 88,
+   "anual_est_mm": 958.1560000000001,
+   "anual_pisco_mm": 961.777,
+   "pbias_pisco_pct": 0.7581,
+   "r_mensual": 0.9043,
+   "kge_pisco": 0.8918,
+   "clim_est": [
+    151.88,
+    145.4,
+    178.66,
+    81.29,
+    42.9,
+    11.39,
+    8.74,
+    11.0,
+    48.2,
+    68.66,
+    86.62,
+    123.41
+   ],
+   "clim_pisco": [
+    169.44,
+    137.23,
+    160.31,
+    78.8,
+    26.48,
+    5.53,
+    7.32,
+    13.75,
+    50.38,
+    52.9,
+    107.0,
+    152.63
+   ],
+   "anual_chirps_mm": 680.369,
+   "clim_chirps": [
+    74.68,
+    126.98,
+    124.29,
+    49.18,
+    15.33,
+    11.92,
+    9.72,
+    23.78,
+    31.66,
+    49.51,
+    63.92,
+    99.42
+   ],
+   "pbias_chirps_pct": -28.932,
+   "r_chirps": 0.7763,
+   "kge_chirps": 0.4999,
+   "pod_chirps": 0.504,
+   "far_chirps": 0.3325,
+   "r_diario_chirps": 0.2727,
+   "anual_v3_mm": 912.7579999999999,
+   "pbias_v3_pct": -4.549,
+   "r_v3": 0.8216,
+   "kge_v3": 0.7778,
+   "pod_v2": 0.504,
+   "far_v2": 0.3325,
+   "csi_v2": 0.4028,
+   "r_dia_v2": 0.2727,
+   "kge_dia_v2": 0.1707,
+   "pod_v3_sat": 0.6806,
+   "far_v3_sat": 0.3348,
+   "csi_v3_sat": 0.5069,
+   "r_dia_v3_sat": 0.4137,
+   "kge_dia_v3_sat": 0.4074,
+   "pod_v3_rnl": 0.8171,
+   "far_v3_rnl": 0.3838,
+   "csi_v3_rnl": 0.5415,
+   "r_dia_v3_rnl": 0.4334,
+   "kge_dia_v3_rnl": 0.3512
+  },
+  "110037": {
+   "nombre": "Cerro de Pasco",
+   "lat": -10.69341,
+   "lon": -76.26421,
+   "alt": 4357.0,
+   "estado": "aceptada con nota",
+   "nota": "años 2019, 2020, 2021, 2022 en revisión por lecturas enteras y salto de doble masa (o sin meses para probarlo); lecturas enteras sin salto de doble masa en 2018; casi no registra lluvias menores que 1 mm (mediana 8 días al año)",
+   "en_revision": false,
+   "anios_en_revision": "2019 2020 2021 2022",
+   "meses_validos": 55,
+   "anual_est_mm": 1026.545,
+   "anual_pisco_mm": 1007.936,
+   "pbias_pisco_pct": -1.962,
+   "r_mensual": 0.9223,
+   "kge_pisco": 0.8917,
+   "clim_est": [
+    140.16,
+    167.68,
+    154.22,
+    89.22,
+    58.0,
+    13.62,
+    7.94,
+    15.75,
+    34.95,
+    90.02,
+    127.58,
+    127.4
+   ],
+   "clim_pisco": [
+    151.19,
+    158.78,
+    140.9,
+    89.09,
+    39.98,
+    10.21,
+    10.94,
+    23.53,
+    32.3,
+    114.21,
+    124.22,
+    112.58
+   ],
+   "anual_chirps_mm": 1083.216,
+   "clim_chirps": [
+    129.54,
+    173.98,
+    200.16,
+    88.29,
+    53.9,
+    12.74,
+    14.94,
+    26.93,
+    35.53,
+    99.91,
+    118.67,
+    128.63
+   ],
+   "pbias_chirps_pct": 5.9387,
+   "r_chirps": 0.8249,
+   "kge_chirps": 0.8123,
+   "pod_chirps": 0.4673,
+   "far_chirps": 0.3397,
+   "r_diario_chirps": 0.233,
+   "anual_v3_mm": 1063.383,
+   "pbias_v3_pct": 3.8232,
+   "r_v3": 0.7688,
+   "kge_v3": 0.7552,
+   "pod_v2": 0.4673,
+   "far_v2": 0.3397,
+   "csi_v2": 0.3767,
+   "r_dia_v2": 0.233,
+   "kge_dia_v2": 0.2305,
+   "pod_v3_sat": 0.5956,
+   "far_v3_sat": 0.3168,
+   "csi_v3_sat": 0.4667,
+   "r_dia_v3_sat": 0.3011,
+   "kge_dia_v3_sat": 0.2882,
+   "pod_v3_rnl": 0.7735,
+   "far_v3_rnl": 0.3622,
+   "csi_v3_rnl": 0.5374,
+   "r_dia_v3_rnl": 0.3443,
+   "kge_dia_v3_rnl": 0.3029
+  },
+  "111046": {
+   "nombre": "La Oroya",
+   "lat": -11.57177,
+   "lon": -75.95762,
+   "alt": 3842.0,
+   "estado": "aceptada",
+   "nota": "",
+   "en_revision": false,
+   "anios_en_revision": "",
+   "meses_validos": 101,
+   "anual_est_mm": 733.212,
+   "anual_pisco_mm": 718.029,
+   "pbias_pisco_pct": -1.8561,
+   "r_mensual": 0.9506,
+   "kge_pisco": 0.9301,
+   "clim_est": [
+    115.21,
+    118.28,
+    121.52,
+    52.5,
+    42.25,
+    11.9,
+    8.16,
+    11.12,
+    31.81,
+    52.73,
+    66.02,
+    101.71
+   ],
+   "clim_pisco": [
+    117.91,
+    114.82,
+    117.62,
+    50.8,
+    32.46,
+    11.13,
+    6.85,
+    14.68,
+    31.51,
+    60.67,
+    63.87,
+    95.7
+   ],
+   "anual_chirps_mm": 655.4720000000001,
+   "clim_chirps": [
+    69.56,
+    98.46,
+    97.33,
+    50.66,
+    19.81,
+    17.66,
+    14.88,
+    24.86,
+    40.24,
+    65.53,
+    64.54,
+    91.96
+   ],
+   "pbias_chirps_pct": -10.652,
+   "r_chirps": 0.6956,
+   "kge_chirps": 0.5487,
+   "pod_chirps": 0.4889,
+   "far_chirps": 0.4179,
+   "r_diario_chirps": 0.237,
+   "anual_v3_mm": 564.7280000000001,
+   "pbias_v3_pct": -22.6495,
+   "r_v3": 0.7026,
+   "kge_v3": 0.4845,
+   "pod_v2": 0.4889,
+   "far_v2": 0.4179,
+   "csi_v2": 0.3619,
+   "r_dia_v2": 0.237,
+   "kge_dia_v2": 0.2162,
+   "pod_v3_sat": 0.5444,
+   "far_v3_sat": 0.3951,
+   "csi_v3_sat": 0.4016,
+   "r_dia_v3_sat": 0.3016,
+   "kge_dia_v3_sat": 0.229,
+   "pod_v3_rnl": 0.7032,
+   "far_v3_rnl": 0.4503,
+   "csi_v3_rnl": 0.4461,
+   "r_dia_v3_rnl": 0.3213,
+   "kge_dia_v3_rnl": 0.1335
+  },
+  "111005": {
+   "nombre": "Jauja",
+   "lat": -11.78663,
+   "lon": -75.48687,
+   "alt": 3363.0,
+   "estado": "aceptada",
+   "nota": "",
+   "en_revision": false,
+   "anios_en_revision": "",
+   "meses_validos": 96,
+   "anual_est_mm": 717.7829999999999,
+   "anual_pisco_mm": 763.4750000000001,
+   "pbias_pisco_pct": 6.2192,
+   "r_mensual": 0.9716,
+   "kge_pisco": 0.9148,
+   "clim_est": [
+    139.17,
+    136.6,
+    130.15,
+    45.02,
+    24.65,
+    2.82,
+    2.5,
+    2.9,
+    25.9,
+    44.68,
+    74.3,
+    89.1
+   ],
+   "clim_pisco": [
+    145.71,
+    149.34,
+    133.49,
+    54.85,
+    16.48,
+    3.62,
+    2.4,
+    4.69,
+    24.45,
+    46.72,
+    78.1,
+    103.65
+   ],
+   "anual_chirps_mm": 718.7490000000001,
+   "clim_chirps": [
+    110.03,
+    127.79,
+    130.11,
+    53.98,
+    9.8,
+    9.24,
+    3.1,
+    13.68,
+    28.77,
+    62.39,
+    71.81,
+    98.06
+   ],
+   "pbias_chirps_pct": -0.7496,
+   "r_chirps": 0.9017,
+   "kge_chirps": 0.8106,
+   "pod_chirps": 0.4705,
+   "far_chirps": 0.4503,
+   "r_diario_chirps": 0.2183,
+   "anual_v3_mm": 600.7,
+   "pbias_v3_pct": -16.9569,
+   "r_v3": 0.8755,
+   "kge_v3": 0.6513,
+   "pod_v2": 0.4705,
+   "far_v2": 0.4503,
+   "csi_v2": 0.3396,
+   "r_dia_v2": 0.2183,
+   "kge_dia_v2": 0.2173,
+   "pod_v3_sat": 0.5856,
+   "far_v3_sat": 0.3938,
+   "csi_v3_sat": 0.4242,
+   "r_dia_v3_sat": 0.2976,
+   "kge_dia_v3_sat": 0.2523,
+   "pod_v3_rnl": 0.757,
+   "far_v3_rnl": 0.439,
+   "csi_v3_rnl": 0.4754,
+   "r_dia_v3_rnl": 0.3493,
+   "kge_dia_v3_rnl": 0.1897
+  },
+  "112056": {
+   "nombre": "Huayao",
+   "lat": -12.0402,
+   "lon": -75.32049,
+   "alt": 3321.0,
+   "estado": "aceptada",
+   "nota": "",
+   "en_revision": false,
+   "anios_en_revision": "",
+   "meses_validos": 94,
+   "anual_est_mm": 695.913,
+   "anual_pisco_mm": 717.4910000000001,
+   "pbias_pisco_pct": 3.4879,
+   "r_mensual": 0.9596,
+   "kge_pisco": 0.9409,
+   "clim_est": [
+    123.11,
+    113.24,
+    121.8,
+    56.05,
+    20.67,
+    6.8,
+    3.11,
+    11.78,
+    32.89,
+    44.55,
+    61.62,
+    100.28
+   ],
+   "clim_pisco": [
+    134.71,
+    135.9,
+    112.4,
+    58.14,
+    19.25,
+    5.71,
+    3.01,
+    14.55,
+    33.52,
+    49.69,
+    58.25,
+    92.37
+   ],
+   "anual_chirps_mm": 825.159,
+   "clim_chirps": [
+    127.55,
+    131.2,
+    144.16,
+    72.4,
+    23.43,
+    4.51,
+    7.52,
+    27.67,
+    49.77,
+    66.15,
+    66.54,
+    104.26
+   ],
+   "pbias_chirps_pct": 18.5751,
+   "r_chirps": 0.8818,
+   "kge_chirps": 0.7683,
+   "pod_chirps": 0.4581,
+   "far_chirps": 0.5119,
+   "r_diario_chirps": 0.1498,
+   "anual_v3_mm": 731.6520000000002,
+   "pbias_v3_pct": 5.0359,
+   "r_v3": 0.8904,
+   "kge_v3": 0.8406,
+   "pod_v2": 0.4581,
+   "far_v2": 0.5119,
+   "csi_v2": 0.3095,
+   "r_dia_v2": 0.1498,
+   "kge_dia_v2": 0.1258,
+   "pod_v3_sat": 0.6861,
+   "far_v3_sat": 0.4315,
+   "csi_v3_sat": 0.4512,
+   "r_dia_v3_sat": 0.314,
+   "kge_dia_v3_sat": 0.2989,
+   "pod_v3_rnl": 0.8064,
+   "far_v3_rnl": 0.4973,
+   "csi_v3_rnl": 0.4485,
+   "r_dia_v3_rnl": 0.3433,
+   "kge_dia_v3_rnl": 0.2363
+  }
+ },
+ "historicas": {
+  "H000503": {
+   "nombre": "Jauja",
+   "meses": 145,
+   "pbias_pisco_pct": 9.3044,
+   "r_mensual": 0.9797,
+   "kge_pisco": 0.8396,
+   "pbias_chirps_pct": 1.607,
+   "kge_chirps": 0.9419,
+   "r_chirps": 0.9474
+  },
+  "H000635": {
+   "nombre": "Huayao",
+   "meses": 150,
+   "pbias_pisco_pct": 6.0581,
+   "r_mensual": 0.9802,
+   "kge_pisco": 0.9078,
+   "pbias_chirps_pct": 8.3585,
+   "kge_chirps": 0.8719,
+   "r_chirps": 0.9061
+  }
+ },
+ "razon_frente_a_huayao": {
+  "Marcapomacocha": 1.3768330236681885,
+  "Cerro de Pasco": 1.4751053651821422,
+  "La Oroya": 1.053597216893491,
+  "Jauja": 1.031426342085864,
+  "Huayao": 1.0
+ },
+ "huayao_igp": {
+  "meses": 81,
+  "r": 0.9770781360058018,
+  "razon_igp_huayao": 0.9078748912491499,
+  "razon_por_anio": {
+   "2018": 1.0176478149100256,
+   "2019": 0.955734466971877,
+   "2020": 1.054185039526477,
+   "2021": 1.0289152593944928,
+   "2022": 0.8810978588877711,
+   "2023": 0.7135150528885272,
+   "2024": 0.817550859582913,
+   "2025": 0.9197822836512162
+  },
+  "razon_hasta_2021": 1.0026849070778197,
+  "razon_desde_2022": 0.831413519540846,
+  "razon_por_clase": {
+   "2018–2021 · 0,05–1": 1.21,
+   "2018–2021 · 1–5": 1.016,
+   "2018–2021 · 5–10": 1.012,
+   "2018–2021 · 10–20": 0.983,
+   "2018–2021 · > 20": 0.871,
+   "2022–2025 · 0,05–1": 0.932,
+   "2022–2025 · 1–5": 0.885,
+   "2022–2025 · 5–10": 0.826,
+   "2022–2025 · 10–20": 0.792,
+   "2022–2025 · > 20": 0.766
+  },
+  "eventos_perdidos": 4,
+  "meses_resolucion_025": [
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05"
+  ],
+  "causa": "sin causa identificada"
+ },
+ "cerro_de_pasco": {
+  "estado": "aceptada con nota",
+  "anios_en_revision": [
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "razon_vecinas_en_revision": 2.3605340058280317,
+  "razon_vecinas_sin_marca": 1.1896447211110996,
+  "frac_enteros_max_en_revision": 0.8387,
+  "frac_enteros_min_en_revision": 0.7333,
+  "frac_enteros_otras": [
+   0.0784,
+   0.3443
+  ],
+  "meses_fuera_de_revision": 55,
+  "dias_menor1mm_mediana": 8.0,
+  "variacion_maxima_pares": 0.25998097454339386,
+  "pbias_pisco_antes": -15.546969331809304,
+  "meses_antes": 84,
+  "pbias_pisco_despues": -1.962
+ },
+ "productos": {
+  "leidos": [
+   "PISCOp v3",
+   "CHIRPS v2 diario",
+   "CHIRPS v2",
+   "CHIRPS v3",
+   "CHIRPS v3 RNL",
+   "CHIRPS v3 SAT"
+  ],
+  "pendientes": [
+   "PERSIANN-CDR",
+   "TerraClimate",
+   "PISCOp v3 diario",
+   "IMERG Final",
+   "ERA5-Land"
+  ]
+ },
+ "pixeles": {
+  "PISCOp v3": {
+   "tamano_pixel_grados": 0.09999999999999432,
+   "tamano_pixel_km": [
+    10.9,
+    11.1
+   ],
+   "pixeles_en_cuenca": 284,
+   "pixeles_con_estacion": 15,
+   "frac_pixeles_con_estacion": 0.0528169014084507,
+   "frac_cuenca_mas_de_1200": 0.11619718309859155,
+   "estaciones_en_pixeles_de_mas_de_1200": 0,
+   "max_en_pixel_con_estacion": 1080.6378173828125,
+   "estacion_max": "Cerro De Pasco",
+   "media_cuenca_mm": 975.7554931640625,
+   "max_cuenca_mm": 6450.37353515625
+  },
+  "CHIRPS v2": {
+   "tamano_pixel_grados": 0.05000000074505806,
+   "tamano_pixel_km": [
+    5.4,
+    5.6
+   ],
+   "pixeles_en_cuenca": 1147,
+   "pixeles_con_estacion": 15,
+   "frac_pixeles_con_estacion": 0.013077593722755012,
+   "frac_cuenca_mas_de_1200": 0.07672188317349608,
+   "estaciones_en_pixeles_de_mas_de_1200": 0,
+   "max_en_pixel_con_estacion": 1093.872802734375,
+   "estacion_max": "Cerro De Pasco",
+   "media_cuenca_mm": 883.6857299804688,
+   "max_cuenca_mm": 1859.9991455078125
+  },
+  "CHIRPS v3": {
+   "tamano_pixel_grados": 0.05000000074505806,
+   "tamano_pixel_km": [
+    5.4,
+    5.6
+   ],
+   "pixeles_en_cuenca": 1147,
+   "pixeles_con_estacion": 15,
+   "frac_pixeles_con_estacion": 0.013077593722755012,
+   "frac_cuenca_mas_de_1200": 0.06800348735832606,
+   "estaciones_en_pixeles_de_mas_de_1200": 0,
+   "max_en_pixel_con_estacion": 1086.759033203125,
+   "estacion_max": "Cerro De Pasco",
+   "media_cuenca_mm": 865.318603515625,
+   "max_cuenca_mm": 2194.6875
+  }
+ },
+ "coincidencia": {
+  "PISCOp v3 · 2018–2021": {
+   "razon_huayao": 1.0259,
+   "razon_igp": 1.0232,
+   "kge_huayao": 0.9424,
+   "kge_igp": 0.9538
+  },
+  "PISCOp v3 · 2022–2025": {
+   "razon_huayao": 1.0177,
+   "razon_igp": 1.2241,
+   "kge_huayao": 0.926,
+   "kge_igp": 0.6589
+  },
+  "CHIRPS v2 diario · 2018–2021": {
+   "razon_huayao": 1.2479,
+   "razon_igp": 1.2446,
+   "kge_huayao": 0.707,
+   "kge_igp": 0.7241
+  },
+  "CHIRPS v2 diario · 2022–2025": {
+   "razon_huayao": 1.1876,
+   "razon_igp": 1.4284,
+   "kge_huayao": 0.7869,
+   "kge_igp": 0.5031
+  },
+  "CHIRPS v2 · 2018–2021": {
+   "razon_huayao": 1.2506,
+   "razon_igp": 1.2473,
+   "kge_huayao": 0.7039,
+   "kge_igp": 0.7218
+  },
+  "CHIRPS v2 · 2022–2025": {
+   "razon_huayao": 1.1902,
+   "razon_igp": 1.4315,
+   "kge_huayao": 0.785,
+   "kge_igp": 0.5027
+  },
+  "CHIRPS v3 · 2018–2021": {
+   "razon_huayao": 1.1183,
+   "razon_igp": 1.1153,
+   "kge_huayao": 0.8196,
+   "kge_igp": 0.8565
+  },
+  "CHIRPS v3 · 2022–2025": {
+   "razon_huayao": 1.0407,
+   "razon_igp": 1.2517,
+   "kge_huayao": 0.8263,
+   "kge_igp": 0.6653
+  },
+  "CHIRPS v3 RNL · 2018–2021": {
+   "razon_huayao": 1.1183,
+   "razon_igp": 1.1153,
+   "kge_huayao": 0.8196,
+   "kge_igp": 0.8565
+  },
+  "CHIRPS v3 RNL · 2022–2025": {
+   "razon_huayao": 1.0253,
+   "razon_igp": 1.238,
+   "kge_huayao": 0.8272,
+   "kge_igp": 0.6771
+  },
+  "CHIRPS v3 SAT · 2018–2021": {
+   "razon_huayao": 1.1183,
+   "razon_igp": 1.1153,
+   "kge_huayao": 0.8196,
+   "kge_igp": 0.8565
+  },
+  "CHIRPS v3 SAT · 2022–2025": {
+   "razon_huayao": 1.0385,
+   "razon_igp": 1.249,
+   "kge_huayao": 0.8263,
+   "kge_igp": 0.6681
+  }
+ },
+ "correccion": {
+  "sin estación (LOO) · CHIRPS v2 · crudo": {
+   "estaciones": 5,
+   "kge_mediana": 0.7683,
+   "kge_min": 0.4999,
+   "abs_pbias_medio": 12.9695
+  },
+  "sin estación (LOO) · CHIRPS v2 · red": {
+   "estaciones": 5,
+   "kge_mediana": 0.6347,
+   "kge_min": 0.5196,
+   "abs_pbias_medio": 18.6859
+  },
+  "sin estación (LOO) · CHIRPS v2 · idw": {
+   "estaciones": 5,
+   "kge_mediana": 0.676,
+   "kge_min": 0.532,
+   "abs_pbias_medio": 16.5417
+  },
+  "con estación (temporal) · CHIRPS v2 · crudo": {
+   "estaciones": 5,
+   "kge_mediana": 0.746,
+   "kge_min": 0.4767,
+   "abs_pbias_medio": 14.4682
+  },
+  "con estación (temporal) · CHIRPS v2 · local_2017_2020": {
+   "estaciones": 5,
+   "kge_mediana": 0.7695,
+   "kge_min": 0.5296,
+   "abs_pbias_medio": 9.4613
+  },
+  "con estación (histórica) · CHIRPS v2 · crudo": {
+   "estaciones": 2,
+   "kge_mediana": 0.7894,
+   "kge_min": 0.7683,
+   "abs_pbias_medio": 9.6624
+  },
+  "con estación (histórica) · CHIRPS v2 · local_historico": {
+   "estaciones": 2,
+   "kge_mediana": 0.7875,
+   "kge_min": 0.7844,
+   "abs_pbias_medio": 5.6391
+  },
+  "sin estación (LOO) · CHIRPS v3 · crudo": {
+   "estaciones": 5,
+   "kge_mediana": 0.7552,
+   "kge_min": 0.4845,
+   "abs_pbias_medio": 10.6029
+  },
+  "sin estación (LOO) · CHIRPS v3 · red": {
+   "estaciones": 5,
+   "kge_mediana": 0.7478,
+   "kge_min": 0.5498,
+   "abs_pbias_medio": 14.2617
+  },
+  "sin estación (LOO) · CHIRPS v3 · idw": {
+   "estaciones": 5,
+   "kge_mediana": 0.6586,
+   "kge_min": 0.5761,
+   "abs_pbias_medio": 18.27
+  },
+  "con estación (temporal) · CHIRPS v3 · crudo": {
+   "estaciones": 5,
+   "kge_mediana": 0.7276,
+   "kge_min": 0.435,
+   "abs_pbias_medio": 12.8507
+  },
+  "con estación (temporal) · CHIRPS v3 · local_2017_2020": {
+   "estaciones": 5,
+   "kge_mediana": 0.7379,
+   "kge_min": 0.5208,
+   "abs_pbias_medio": 10.6413
+  },
+  "con estación (histórica) · CHIRPS v3 · crudo": {
+   "estaciones": 2,
+   "kge_mediana": 0.7459,
+   "kge_min": 0.6513,
+   "abs_pbias_medio": 10.9964
+  },
+  "con estación (histórica) · CHIRPS v3 · local_historico": {
+   "estaciones": 2,
+   "kge_mediana": 0.7301,
+   "kge_min": 0.6762,
+   "abs_pbias_medio": 9.5572
+  },
+  "sin estación (LOO) · PISCOp v3 · crudo": {
+   "estaciones": 5,
+   "kge_mediana": 0.9148,
+   "kge_min": 0.8917,
+   "abs_pbias_medio": 2.8566
+  },
+  "sin estación (LOO) · PISCOp v3 · red": {
+   "estaciones": 5,
+   "kge_mediana": 0.9,
+   "kge_min": 0.8588,
+   "abs_pbias_medio": 3.3151
+  },
+  "sin estación (LOO) · PISCOp v3 · idw": {
+   "estaciones": 5,
+   "kge_mediana": 0.8888,
+   "kge_min": 0.8678,
+   "abs_pbias_medio": 2.6202
+  },
+  "con estación (temporal) · PISCOp v3 · crudo": {
+   "estaciones": 5,
+   "kge_mediana": 0.9063,
+   "kge_min": 0.8465,
+   "abs_pbias_medio": 3.5041
+  },
+  "con estación (temporal) · PISCOp v3 · local_2017_2020": {
+   "estaciones": 5,
+   "kge_mediana": 0.8814,
+   "kge_min": 0.762,
+   "abs_pbias_medio": 6.6705
+  },
+  "con estación (histórica) · PISCOp v3 · crudo": {
+   "estaciones": 2,
+   "kge_mediana": 0.9278,
+   "kge_min": 0.9148,
+   "abs_pbias_medio": 4.8536
+  },
+  "con estación (histórica) · PISCOp v3 · local_historico": {
+   "estaciones": 2,
+   "kge_mediana": 0.9128,
+   "kge_min": 0.9022,
+   "abs_pbias_medio": 3.4096
+  }
+ }
+}

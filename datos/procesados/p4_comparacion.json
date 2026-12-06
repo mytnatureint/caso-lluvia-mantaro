@@ -1,0 +1,194 @@
+{
+ "productos_con_error": {},
+ "productos_leidos": {
+  "PISCOp v3": {
+   "frecuencia": "mensual",
+   "unidad": "mm",
+   "archivos": [
+    "pisco/PISCOp_m.nc"
+   ]
+  },
+  "CHIRPS v2 diario": {
+   "frecuencia": "diario",
+   "unidad": "mm/day",
+   "archivos": [
+    "productos/chirps_v2/chirps_v2_diario_2001_2025_mantaro.nc"
+   ]
+  },
+  "CHIRPS v2": {
+   "frecuencia": "mensual",
+   "unidad": "mm/month",
+   "archivos": [
+    "productos/chirps_v2/chirps_v2_mensual_1981_2026_mantaro.nc"
+   ]
+  },
+  "CHIRPS v3": {
+   "frecuencia": "mensual",
+   "unidad": "mm/month",
+   "archivos": [
+    "productos/chirps_v3/chirps_v3_mensual_1981_2026_mantaro.nc"
+   ]
+  },
+  "CHIRPS v3 RNL": {
+   "frecuencia": "diario",
+   "unidad": "mm/day",
+   "archivos": [
+    "productos/chirps_v3_rnl/chirps_v3_rnl_diario_2017_2025_mantaro.nc"
+   ]
+  },
+  "CHIRPS v3 SAT": {
+   "frecuencia": "diario",
+   "unidad": "mm/day",
+   "archivos": [
+    "productos/chirps_v3_sat/chirps_v3_sat_diario_2017_2025_mantaro.nc"
+   ]
+  }
+ },
+ "productos_pendientes": [
+  "PERSIANN-CDR",
+  "TerraClimate",
+  "PISCOp v3 diario",
+  "IMERG Final",
+  "ERA5-Land"
+ ],
+ "carpeta_productos": "datos/crudos/productos",
+ "filas_con_metricas": 55,
+ "filas": 63,
+ "piscop_con_meses_en_revision": {
+  "110037": {
+   "n": 84,
+   "r": 0.9005414837114969,
+   "pbias_pct": -15.546969331809304,
+   "alfa": 0.7005917188111911,
+   "beta": 0.8445303066819069,
+   "kge": 0.6482783190544414
+  }
+ },
+ "coincidencia_huayao_igp": [
+  {
+   "producto": "PISCOp v3",
+   "periodo": "2018–2021",
+   "meses": 37,
+   "razon_huayao": 1.025919320136799,
+   "razon_igp": 1.023172197860934,
+   "kge_huayao": 0.9424396413874238,
+   "kge_igp": 0.9538164289605016
+  },
+  {
+   "producto": "PISCOp v3",
+   "periodo": "2022–2025",
+   "meses": 44,
+   "razon_huayao": 1.0177011505434648,
+   "razon_igp": 1.2240613444745252,
+   "kge_huayao": 0.9259556168086897,
+   "kge_igp": 0.6589181299735236
+  },
+  {
+   "producto": "CHIRPS v2 diario",
+   "periodo": "2018–2021",
+   "meses": 37,
+   "razon_huayao": 1.247914016054335,
+   "razon_igp": 1.2445724546619539,
+   "kge_huayao": 0.7070459287388113,
+   "kge_igp": 0.724108113602927
+  },
+  {
+   "producto": "CHIRPS v2 diario",
+   "periodo": "2022–2025",
+   "meses": 44,
+   "razon_huayao": 1.1875736820859661,
+   "razon_igp": 1.428379084744511,
+   "kge_huayao": 0.7868548956990777,
+   "kge_igp": 0.5030944076408597
+  },
+  {
+   "producto": "CHIRPS v2",
+   "periodo": "2018–2021",
+   "meses": 37,
+   "razon_huayao": 1.2506258600099263,
+   "razon_igp": 1.2472770370651083,
+   "kge_huayao": 0.7038768477026375,
+   "kge_igp": 0.7217984653067284
+  },
+  {
+   "producto": "CHIRPS v2",
+   "periodo": "2022–2025",
+   "meses": 44,
+   "razon_huayao": 1.1901938795445106,
+   "razon_igp": 1.4315305820403348,
+   "kge_huayao": 0.7850394290541551,
+   "kge_igp": 0.5027025453942592
+  },
+  {
+   "producto": "CHIRPS v3",
+   "periodo": "2018–2021",
+   "meses": 37,
+   "razon_huayao": 1.1183047651857323,
+   "razon_igp": 1.115310260772619,
+   "kge_huayao": 0.8195817365048541,
+   "kge_igp": 0.8565392901575749
+  },
+  {
+   "producto": "CHIRPS v3",
+   "periodo": "2022–2025",
+   "meses": 44,
+   "razon_huayao": 1.0406620164615372,
+   "razon_igp": 1.2516780061938975,
+   "kge_huayao": 0.8263058954361446,
+   "kge_igp": 0.6653485177746528
+  },
+  {
+   "producto": "CHIRPS v3 RNL",
+   "periodo": "2018–2021",
+   "meses": 37,
+   "razon_huayao": 1.118304752641263,
+   "razon_igp": 1.1153102482617403,
+   "kge_huayao": 0.8195817266445848,
+   "kge_igp": 0.8565392877979745
+  },
+  {
+   "producto": "CHIRPS v3 RNL",
+   "periodo": "2022–2025",
+   "meses": 42,
+   "razon_huayao": 1.0252914805212405,
+   "razon_igp": 1.2379513205631034,
+   "kge_huayao": 0.8271573279285548,
+   "kge_igp": 0.67713081321814
+  },
+  {
+   "producto": "CHIRPS v3 SAT",
+   "periodo": "2018–2021",
+   "meses": 37,
+   "razon_huayao": 1.1183047600066807,
+   "razon_igp": 1.1153102556074355,
+   "kge_huayao": 0.8195817301107121,
+   "kge_igp": 0.8565392879312286
+  },
+  {
+   "producto": "CHIRPS v3 SAT",
+   "periodo": "2022–2025",
+   "meses": 44,
+   "razon_huayao": 1.0384504053270733,
+   "razon_igp": 1.2490179446451206,
+   "kge_huayao": 0.8263109300685298,
+   "kge_igp": 0.6681310442988726
+  }
+ ],
+ "capas_mapa": {
+  "PISCOp v3": {
+   "archivo": "pisco_anual_2017_2025.nc",
+   "min_mm": 3.2481822967529297,
+   "max_mm": 6450.37353515625
+  },
+  "CHIRPS v2": {
+   "archivo": "chirps_v2_anual_2017_2025.nc",
+   "min_mm": 9.12942886352539,
+   "max_mm": 3472.876220703125
+  },
+  "CHIRPS v3": {
+   "archivo": "chirps_v3_anual_2017_2025.nc",
+   "min_mm": 12.801278114318848,
+   "max_mm": 3582.7109375
+  }
+ }
+}

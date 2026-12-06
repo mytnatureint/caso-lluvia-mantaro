@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+const EN = new URLSearchParams(location.search).get("lang") === "en";
+if (EN) document.documentElement.lang = "en";
+/* Tema del sitio (igual que el Explorador del Rímac): data-theme de la página del sitio, o prefers-color-scheme */
+(function () {
+  var doc = document.documentElement;
+  function sitio() { try { var t = window.top; return (t !== window && t.document) ? t : null; } catch (e) { return null; } }
+  if (window.self !== window.top) doc.classList.add("incrustada");
+  function tema() {
+    var s = sitio(), a = s && s.document.documentElement.getAttribute("data-theme");
+    if (a === "dark" || a === "light") return a;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function aplicar() {
+    var t = tema();
+    if (doc.getAttribute("data-theme") === t) return;
+    doc.setAttribute("data-theme", t);
+    window.dispatchEvent(new Event("temacambio"));
+  }
+  aplicar();
+  var s = sitio();
+  if (s) new s.MutationObserver(aplicar).observe(s.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", aplicar);
+})();
+</script>
+<style>body { margin: 0 } img { max-width: 100% } [hidden] { display: none !important }</style>
+<title>Lluvia satelital en el Mantaro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Disposición tipo app Shiny: barra superior, panel lateral de controles y pestañas de salida */
+:root {
+  --bg: #f5f4f0; --surf: #ffffff; --ink: #132019; --ink6: #56615a; --line: #d9d7cf; --grid: #e6e4dd;
+  --signal: #0f8a5f; --senamhi: #006c66; --v2: #0075d2; --v3: #8d1767; --pisco: #c66b00; --igp: #757d74;
+  --agua: #628fbc; --alerta: #af2b25; --ok: #0f8a5f; --warn: #b07800;
+  --nav: #0a3835; --nav-ink: #e9f5f3; --accent: #006f4c; --accent-ink: #ffffff; --map-land: #f5f4f0; --map-boundary: #969a92; --map-highlight: #0f8a5f; --map-label: #132019; --map-halo: #ffffff; --ub-fondo: #ffffff; --ub-borde: #e7e6e0;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5 }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1320px; margin: 0 auto }
+header.nav { background: var(--nav); color: var(--nav-ink) }
+header.nav .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-block: 14px }
+header.nav .marca { font-weight: 700; letter-spacing: .04em; font-size: 13px; text-transform: uppercase; opacity: .85 }
+header.nav h1 { font-size: 19px; font-weight: 600; margin: 0; text-wrap: balance }
+header.nav .tag { font-family: var(--mono); font-size: 12px; opacity: .75; margin-left: auto }
+.cifras { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 14px 4px }
+.cifra b { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--senamhi); font-variant-numeric: tabular-nums }
+.cifra span { color: var(--ink6); font-size: 13px; margin-left: 6px }
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; padding-block: 14px 32px }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr) } }
+aside.panel { background: var(--surf); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 18px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px) }
+@media (max-width: 860px) { aside.panel { position: static } }
+.ctl label.t, .ctl .t { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6); margin-bottom: 6px }
+.ctl select { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink) }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden }
+.seg input { position: absolute; opacity: 0; pointer-events: none }
+.seg label { flex: 1; text-align: center; padding: 7px 4px; cursor: pointer; font-size: 13.5px; border-right: 1px solid var(--line); user-select: none }
+.seg label:last-of-type { border-right: 0 }
+.seg input:checked + label { background: var(--accent); color: var(--accent-ink); font-weight: 600 }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; cursor: pointer }
+.chk input { margin-top: 3px; accent-color: var(--accent) }
+.ayuda { font-size: 12.5px; color: var(--ink6); margin: 6px 0 0 }
+.panel .pie { font-size: 12px; color: var(--ink6); border-top: 1px solid var(--line); padding-top: 12px }
+main { min-width: 0 }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto }
+.tabs button { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 14px; color: var(--ink6); cursor: pointer; white-space: nowrap }
+.tabs button:hover { color: var(--accent) }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600 }
+.tabs button:focus-visible { outline: 2px solid var(--accent) }
+.vista { background: var(--surf); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 6px 6px; padding: 18px; display: flex; flex-direction: column; gap: 16px; transition: opacity .18s }
+.vista.recalc { opacity: .45 }
+@media (prefers-reduced-motion: reduce) { .vista { transition: none } }
+h2 { font-size: 17px; font-weight: 600; margin: 0; text-wrap: balance }
+.lead { color: var(--ink6); margin: 0; max-width: 68ch }
+.fila { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px }
+@media (max-width: 1050px) { .fila { grid-template-columns: minmax(0, 1fr) } }
+.mapa-caja { position: relative }
+canvas#mapa { width: 100%; max-width: 700px; display: block; cursor: crosshair; border-radius: 4px }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; padding: 5px 8px; border-radius: 4px; white-space: nowrap; transform: translate(12px, -110%) }
+.ley { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink6); max-width: 360px }
+.ley .barra { height: 10px; border-radius: 2px }
+.ley .ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-variant-numeric: tabular-nums }
+.simb { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink6) }
+.simb i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px }
+.kpi { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px }
+.kpi .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6) }
+.kpi .v { font-family: var(--mono); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums }
+.pill { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor }
+.pill.ok { color: var(--ok) } .pill.warn { color: var(--warn) } .pill.bad { color: var(--alerta) }
+.nota { font-size: 13px; color: var(--ink6); border-left: 3px solid var(--warn); padding-left: 10px; margin: 0 }
+svg text { fill: var(--ink6); font-family: var(--mono); font-size: 11px }
+svg .eje { stroke: var(--grid) }
+.tabla-caja { overflow-x: auto }
+table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 720px }
+th, td { padding: 7px 8px; text-align: center; font-variant-numeric: tabular-nums }
+th { font-weight: 600; font-size: 12px; color: var(--ink6); border-bottom: 1px solid var(--line) }
+th.g { border-bottom: 0; text-transform: uppercase; letter-spacing: .05em; font-size: 11px }
+td { font-family: var(--mono); border-bottom: 1px solid var(--surf) }
+td.n { font-family: var(--sans); text-align: left; white-space: nowrap; color: var(--ink) }
+tr.sel td.n { font-weight: 700 }
+tr.sel td.n::before { content: "▸ "; color: var(--senamhi) }
+tbody tr { cursor: pointer }
+.col-sel { box-shadow: inset 0 0 0 2px var(--ink) }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px }
+.card { border: 1px solid var(--line); border-radius: 5px; padding: 12px 14px; font-size: 13.5px }
+.card b { display: block; margin-bottom: 4px }
+.fuentes { font-size: 12.5px; color: var(--ink6); display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 18px }
+footer { color: var(--ink6); font-size: 12px; padding-block: 0 28px }
+/* mapa de ubicación del Perú (Natural Earth, dominio público); misma especificación en los cuatro casos */
+.ubic { width: 90px; height: auto; pointer-events: none; flex: none; overflow: visible; z-index: 2; padding: 5px; box-sizing: border-box; background: var(--ub-fondo); border: 1px solid var(--ub-borde); border-radius: 4px }
+.ubic .pais { fill: var(--map-land); stroke: var(--map-boundary); stroke-width: 1px; vector-effect: non-scaling-stroke }
+.ubic .rec { fill: none; stroke: var(--map-highlight); stroke-width: 1.75px; vector-effect: non-scaling-stroke }
+.mapa-caja { container-type: inline-size }
+.mapa-caja .ubic { position: absolute; right: 10px; bottom: 10px }
+@container (max-width: 830px) { .mapa-caja .ubic { position: static; display: block; margin: 8px 0 0 auto } }
+@media (max-width: 520px) { .ubic, .mapa-caja .ubic { display: none !important } }
+/* dentro del sitio (iframe) la franja del título sobra: la página ya lo muestra */
+.incrustada header.nav { display: none }
+</style>
+
+<header class="nav"><div class="wrap">
+  <span class="marca">M&amp;T · Caso 3</span>
+  <h1>Lluvia satelital frente a estaciones en la cuenca del Mantaro</h1>
+  <span class="tag">2017–2025 · CHIRPS v2 y v3</span>
+</div></header>
+
+<div class="wrap">
+  <div class="cifras" id="cifras"></div>
+  <div class="app">
+    <aside class="panel" aria-label="Controles">
+      <div class="ctl">
+        <span class="t">Producto satelital</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="prod" id="p-v3" value="CHIRPS v3" checked><label for="p-v3">CHIRPS v3</label>
+          <input type="radio" name="prod" id="p-v2" value="CHIRPS v2"><label for="p-v2">CHIRPS v2</label>
+        </div>
+        <p class="ayuda">Versión 3 publicada en 2026; la 2 es la más usada en estudios del Perú.</p>
+      </div>
+      <div class="ctl">
+        <label class="t" for="est">Estación SENAMHI</label>
+        <select id="est"></select>
+        <p class="ayuda">También puedes hacer clic en una estación del mapa o en una fila del tablero.</p>
+      </div>
+      <div class="ctl">
+        <span class="t">Capa del mapa</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="capa" id="c-anual" value="anual" checked><label for="c-anual">Lluvia anual</label>
+          <input type="radio" name="capa" id="c-dif" value="dif"><label for="c-dif">v3 − v2</label>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="t">Medida de la corrección</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="med" id="m-ses" value="sesgo" checked><label for="m-ses">Sesgo</label>
+          <input type="radio" name="med" id="m-kge" value="kge"><label for="m-kge">KGE</label>
+        </div>
+      </div>
+      <label class="chk"><input type="checkbox" id="pisco"> Mostrar PISCOp v3 en el ciclo anual (interpolación de estaciones, no satelital)</label>
+      <div class="pie">Datos: CHIRPS (dominio público), SENAMHI, IGP y ANA. Las series de SENAMHI no se incluyen; la app solo muestra promedios y métricas.</div>
+    </aside>
+
+    <main>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-mapa" aria-selected="true" data-v="mapa">Mapa</button>
+        <button role="tab" id="t-est" aria-selected="false" data-v="est">Estación</button>
+        <button role="tab" id="t-tab" aria-selected="false" data-v="tab">Tablero</button>
+        <button role="tab" id="t-cor" aria-selected="false" data-v="cor">Corrección</button>
+        <button role="tab" id="t-met" aria-selected="false" data-v="met">Método y fuentes</button>
+      </div>
+
+      <section class="vista" id="v-mapa" role="tabpanel">
+        <h2 id="mapa-tit"></h2>
+        <p class="lead" id="mapa-lead"></p>
+        <div class="mapa-caja"><canvas id="mapa" aria-label="Mapa de lluvia de la cuenca del Mantaro"></canvas><div class="tip" id="tip" hidden></div><svg class="ubic" viewBox="0 0 100 146.56" role="img" aria-label="Ubicación del ámbito en el Perú"><title>Ubicación del ámbito en el Perú</title><path class="pais" d="M89.9,33.6L89.8,34.1L89.2,34.4L88.6,34.0L87.7,34.1L86.4,32.9L83.3,33.1L81.9,34.5L75.0,35.7L71.0,38.0L68.3,40.2L66.8,40.7L66.1,44.8L64.0,48.5L64.8,50.5L64.8,51.4L64.0,52.2L61.9,53.2L59.9,55.0L59.5,56.4L60.2,58.2L58.3,58.8L58.3,59.8L58.0,60.2L60.2,62.0L59.8,63.2L60.8,64.3L61.6,66.5L63.0,67.6L63.5,69.0L66.1,71.7L66.1,72.7L64.2,75.0L67.4,75.0L70.8,75.8L71.3,76.2L71.7,77.9L72.4,78.5L72.4,79.8L79.8,79.5L85.3,75.2L84.9,76.1L85.1,77.4L84.6,78.3L84.5,87.8L85.4,87.3L86.5,88.2L87.3,88.3L89.9,87.2L92.9,87.4L100.0,99.8L99.4,100.6L99.4,101.3L97.7,102.8L97.6,107.7L96.9,109.2L98.5,113.1L97.5,113.9L97.4,114.8L95.7,116.5L95.3,117.7L94.7,118.1L94.6,119.5L96.1,121.7L94.2,124.9L95.8,129.0L96.5,129.6L98.2,129.9L98.8,130.5L97.3,131.6L97.3,132.9L95.9,133.9L94.0,136.5L92.6,137.4L92.4,137.8L93.4,138.9L93.5,139.8L92.1,141.0L90.8,141.4L91.2,143.7L90.2,145.4L88.2,146.4L86.3,146.6L79.0,141.3L78.5,139.2L77.5,138.1L72.9,135.8L70.1,133.5L67.5,132.7L62.7,130.2L60.1,129.4L56.8,127.1L55.0,126.5L49.3,123.1L45.9,119.0L42.7,116.8L40.8,113.6L39.9,112.8L39.8,111.4L39.2,110.7L40.1,110.2L40.7,107.9L40.4,106.7L38.2,103.6L35.6,98.5L33.1,96.2L32.5,93.1L31.8,92.0L29.3,90.1L28.5,86.4L24.9,80.5L22.9,74.7L21.1,71.5L20.3,68.7L18.4,65.4L15.5,62.4L13.6,58.1L10.6,53.9L9.7,52.9L4.1,50.0L1.5,48.2L1.4,46.7L1.9,46.2L2.7,46.6L3.2,46.4L3.6,44.8L3.1,43.5L1.3,41.0L1.8,39.9L0.0,37.1L0.8,33.6L4.3,29.5L8.0,26.8L8.4,27.1L9.1,30.7L8.2,31.7L7.1,31.5L6.7,31.8L6.7,33.0L7.8,33.4L6.8,35.1L7.5,35.4L9.5,34.1L12.2,35.5L13.4,35.3L14.4,36.0L14.5,37.1L15.9,39.1L18.2,39.5L19.1,38.6L19.2,37.4L21.0,36.2L21.2,35.4L21.0,34.3L23.1,29.9L23.6,26.9L24.1,26.9L24.6,27.6L25.1,27.4L24.9,26.5L27.5,23.5L36.8,20.2L41.5,16.7L45.6,11.9L46.9,7.1L47.3,7.4L48.1,7.3L48.0,4.4L45.1,0.6L47.4,0.8L48.3,0.0L49.0,0.1L50.5,1.2L51.7,1.3L52.0,2.1L53.1,2.6L54.7,4.3L55.3,6.5L56.0,7.4L57.6,7.9L59.1,9.2L60.6,9.7L61.8,11.3L62.0,13.2L64.3,14.3L64.9,16.3L64.7,17.9L66.4,18.8L68.9,18.5L70.7,19.1L72.1,18.9L73.9,18.3L75.8,16.9L78.6,18.4L80.2,18.2L82.0,17.3L88.9,21.0L89.0,21.7L83.8,29.9L85.4,30.6L86.9,30.2Z"/><rect class="rec" x="37.01" y="84.26" width="21.62" height="23.84"/></svg></div>
+        <div class="ley" id="ley"></div>
+        <div class="simb">
+          <span><i style="background:var(--senamhi);border-radius:50%"></i>SENAMHI con serie reciente</span>
+          <span><i style="background:var(--surf);border:1.5px solid var(--ink);border-radius:50%"></i>SENAMHI solo histórica</span>
+          <span><i style="background:var(--igp);transform:rotate(45deg) scale(.8)"></i>IGP Huancayo</span>
+          <span><i style="background:var(--agua);height:2px;vertical-align:3px"></i>Ríos (ANA)</span>
+        </div>
+      </section>
+
+      <section class="vista" id="v-est" role="tabpanel" hidden>
+        <h2 id="est-tit"></h2>
+        <p class="nota" id="est-nota" hidden></p>
+        <div class="kpis" id="kpis"></div>
+        <div class="fila">
+          <div><b style="font-size:13.5px">Ciclo anual, mm por mes</b><div id="clim"></div><div class="simb" id="clim-ley"></div></div>
+          <div><b style="font-size:13.5px">Días de lluvia (≥ 1 mm) en diario</b><div id="diario"></div>
+            <p class="ayuda">Detectados: días con lluvia en la estación que el satélite también marca. Falsas alarmas: días que el satélite marca y la estación no. SAT y RNL son las dos formas en que v3 reparte la lluvia entre los días.</p></div>
+        </div>
+      </section>
+
+      <section class="vista" id="v-tab" role="tabpanel" hidden>
+        <h2>Tablero de las cinco estaciones</h2>
+        <p class="lead">Cuanto más oscura la celda, mejor el valor. La columna del producto elegido queda enmarcada.</p>
+        <div class="tabla-caja"><table id="tablero"></table></div>
+      </section>
+
+      <section class="vista" id="v-cor" role="tabpanel" hidden>
+        <h2 id="cor-tit"></h2>
+        <p class="lead">Un factor por mes del año (estación ÷ satélite) multiplica la lluvia del producto. Siempre se evalúa con meses o estaciones que no entraron en el cálculo del factor.</p>
+        <div id="cor"></div>
+        <div class="cards" id="cor-cards"></div>
+      </section>
+
+      <section class="vista" id="v-met" role="tabpanel" hidden>
+        <h2>Método y fuentes</h2>
+        <div class="cards">
+          <div class="card"><b>Comparación</b>Cada estación se compara con el píxel de CHIRPS que la contiene, en los mismos meses o días. KGE resume ajuste, sesgo y variabilidad (1 es perfecto). El sesgo es la diferencia del total en porcentaje.</div>
+          <div class="card"><b>Control de calidad</b>Las series de SENAMHI pasaron por revisión de lecturas, doble masa y faltantes antes de comparar. En Cerro de Pasco, los años 2019–2022 quedan en revisión.</div>
+          <div class="card"><b>Concordancia, no validación</b>CHIRPS incorpora estaciones en su cálculo, probablemente algunas de SENAMHI. La estación automática del IGP en Huancayo sirve como contraste instrumental.</div>
+        </div>
+        <ul class="fuentes">
+          <li>CHIRPS v2.0: Funk et al. 2015, Scientific Data 2, 150066, doi:10.1038/sdata.2015.66. Dominio público.</li>
+          <li>CHIRPS v3.0: Funk et al. 2026, Scientific Data, doi:10.1038/s41597-026-07096-4. Dominio público. Climate Hazards Center, UC Santa Barbara.</li>
+          <li data-en="SENAMHI data. Mandatory attribution (in Spanish): «Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.» The series are not redistributed.">Datos SENAMHI: «Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.» Las series no se redistribuyen.</li>
+          <li>IGP, Laboratorio de Microfísica Atmosférica y Radiación (LAMAR), EMA del Observatorio de Huancayo, datosabiertos.gob.pe. Open Data Commons Attribution License.</li>
+          <li>PISCOp v3: Gutierrez y Lavado-Casimiro 2026, doi:10.6084/m9.figshare.32411886.v1. GPL 3.0+.</li>
+          <li>ANA: cuenca 4996 y red de ríos.</li>
+          <li>Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<footer><div class="wrap">Elaboración: M&amp;T. Mapas &amp; Teledetección · Modelos &amp; Tendencias.</div></footer>
+
+<script type="application/json" id="datos">__DATOS__</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById("datos").textContent);
+// ---------- versión en inglés (?lang=en) ----------
+const I18N = {
+  "Lluvia satelital en el Mantaro": "Satellite rainfall in the Mantaro",
+  "M&T · Caso 3": "M&T · Case 3",
+  "Lluvia satelital frente a estaciones en la cuenca del Mantaro": "Satellite rainfall versus stations in the Mantaro basin",
+  "2017–2025 · CHIRPS v2 y v3": "2017–2025 · CHIRPS v2 and v3",
+  "Controles": "Controls",
+  "Producto satelital": "Satellite product",
+  "Versión 3 publicada en 2026; la 2 es la más usada en estudios del Perú.": "Version 3 was released in 2026; version 2 is the most widely used in studies of Peru.",
+  "Estación SENAMHI": "SENAMHI station",
+  "También puedes hacer clic en una estación del mapa o en una fila del tablero.": "You can also click a station on the map or a row in the dashboard.",
+  "Capa del mapa": "Map layer",
+  "Lluvia anual": "Annual rainfall",
+  "Medida de la corrección": "Correction metric",
+  "Sesgo": "Bias",
+  "Mostrar PISCOp v3 en el ciclo anual (interpolación de estaciones, no satelital)": "Show PISCOp v3 in the annual cycle (station interpolation, not satellite)",
+  "Datos: CHIRPS (dominio público), SENAMHI, IGP y ANA. Las series de SENAMHI no se incluyen; la app solo muestra promedios y métricas.": "Data: CHIRPS (public domain), SENAMHI, IGP and ANA. The SENAMHI series are not included; the app only shows averages and metrics.",
+  "Mapa": "Map",
+  "Estación": "Station",
+  "Tablero": "Dashboard",
+  "Corrección": "Correction",
+  "Método y fuentes": "Method and sources",
+  "Mapa de lluvia de la cuenca del Mantaro": "Rainfall map of the Mantaro basin",
+  "Ubicación del ámbito en el Perú": "Location of the study area in Peru",
+  "SENAMHI con serie reciente": "SENAMHI with recent series",
+  "SENAMHI solo histórica": "SENAMHI historical only",
+  "Ríos (ANA)": "Rivers (ANA)",
+  "Ciclo anual, mm por mes": "Annual cycle, mm per month",
+  "Días de lluvia (≥ 1 mm) en diario": "Rain days (≥ 1 mm), daily data",
+  "Detectados: días con lluvia en la estación que el satélite también marca. Falsas alarmas: días que el satélite marca y la estación no. SAT y RNL son las dos formas en que v3 reparte la lluvia entre los días.": "Detected: rain days at the station that the satellite also flags. False alarms: days the satellite flags and the station does not. SAT and RNL are the two ways v3 distributes rainfall across the days.",
+  "Tablero de las cinco estaciones": "Dashboard of the five stations",
+  "Cuanto más oscura la celda, mejor el valor. La columna del producto elegido queda enmarcada.": "The darker the cell, the better the value. The column of the selected product is outlined.",
+  "Un factor por mes del año (estación ÷ satélite) multiplica la lluvia del producto. Siempre se evalúa con meses o estaciones que no entraron en el cálculo del factor.": "One factor per calendar month (station ÷ satellite) multiplies the product's rainfall. It is always evaluated with months or stations left out of the factor calculation.",
+  "Comparación": "Comparison",
+  "Cada estación se compara con el píxel de CHIRPS que la contiene, en los mismos meses o días. KGE resume ajuste, sesgo y variabilidad (1 es perfecto). El sesgo es la diferencia del total en porcentaje.": "Each station is compared with the CHIRPS pixel that contains it, over the same months or days. KGE summarises fit, bias and variability (1 is perfect). Bias is the difference in the total, as a percentage.",
+  "Control de calidad": "Quality control",
+  "Las series de SENAMHI pasaron por revisión de lecturas, doble masa y faltantes antes de comparar. En Cerro de Pasco, los años 2019–2022 quedan en revisión.": "The SENAMHI series went through checks of readings, double mass and missing data before comparison. At Cerro de Pasco, the years 2019–2022 remain under review.",
+  "Concordancia, no validación": "Agreement, not validation",
+  "CHIRPS incorpora estaciones en su cálculo, probablemente algunas de SENAMHI. La estación automática del IGP en Huancayo sirve como contraste instrumental.": "CHIRPS incorporates stations in its calculation, probably including some from SENAMHI. The IGP automatic station at Huancayo serves as an instrumental cross-check.",
+  "CHIRPS v2.0: Funk et al. 2015, Scientific Data 2, 150066, doi:10.1038/sdata.2015.66. Dominio público.": "CHIRPS v2.0: Funk et al. 2015, Scientific Data 2, 150066, doi:10.1038/sdata.2015.66. Public domain.",
+  "CHIRPS v3.0: Funk et al. 2026, Scientific Data, doi:10.1038/s41597-026-07096-4. Dominio público. Climate Hazards Center, UC Santa Barbara.": "CHIRPS v3.0: Funk et al. 2026, Scientific Data, doi:10.1038/s41597-026-07096-4. Public domain. Climate Hazards Center, UC Santa Barbara.",
+  "IGP, Laboratorio de Microfísica Atmosférica y Radiación (LAMAR), EMA del Observatorio de Huancayo, datosabiertos.gob.pe. Open Data Commons Attribution License.": "IGP, Laboratorio de Microfísica Atmosférica y Radiación (LAMAR), automatic weather station (EMA) at the Huancayo Observatory, datosabiertos.gob.pe. Open Data Commons Attribution License.",
+  "PISCOp v3: Gutierrez y Lavado-Casimiro 2026, doi:10.6084/m9.figshare.32411886.v1. GPL 3.0+.": "PISCOp v3: Gutierrez and Lavado-Casimiro 2026, doi:10.6084/m9.figshare.32411886.v1. GPL 3.0+.",
+  "ANA: cuenca 4996 y red de ríos.": "ANA: basin 4996 and river network.",
+  "Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).": "Outline of Peru in the location map: Natural Earth (public domain).",
+  "Elaboración: M&T. Mapas & Teledetección · Modelos & Tendencias.": "Prepared by: M&T.",
+  // textos que arma el JS
+  "estaciones SENAMHI, una por píxel": "SENAMHI stations, one per pixel",
+  "de lado por píxel": "on each side of a pixel",
+  "de la cuenca con más de 1 200 mm y sin estaciones": "of the basin with more than 1,200 mm and no stations",
+  "Diferencia de lluvia anual, CHIRPS v3 menos v2, mm": "Annual rainfall difference, CHIRPS v3 minus v2, mm",
+  "Dónde cambia la lluvia entre versiones": "Where rainfall changes between versions",
+  "Tonos verdes: v3 da más lluvia que v2; tonos ocres: menos. Pasa el cursor sobre un píxel para ver los dos valores.": "Green tones: v3 gives more rainfall than v2; ochre tones: less. Hover over a pixel to see both values.",
+  "bueno": "good", "aceptable": "acceptable", "débil": "weak",
+  "subestima": "underestimates", "sobrestima": "overestimates",
+  "Años 2019–2022 en revisión; se comparan los meses aceptados.": "Years 2019–2022 under review; only accepted months are compared.",
+  "Lluvia anual estación": "Station annual rainfall",
+  "KGE mensual": "Monthly KGE",
+  "Correlación r": "Correlation r",
+  "Meses comparados": "Months compared",
+  "Días de lluvia detectados y falsas alarmas": "Detected rain days and false alarms",
+  "detect.": "detected",
+  "f. alarma": "false alarms",
+  "Mensual · KGE": "Monthly · KGE",
+  "Mensual · sesgo": "Monthly · bias",
+  "Diario · detectados": "Daily · detected",
+  "Diario · falsas alarmas": "Daily · false alarms",
+  "Sin corregir": "Uncorrected",
+  "Factor común de las vecinas": "Common factor from neighbours",
+  "Factor de las vecinas por distancia": "Neighbours' factor by distance",
+  "Factor de la propia estación, 2017–2020": "On-site station factor, 2017–2020",
+  "Factor de la serie histórica, 2001–2014": "Historical series factor, 2001–2014",
+  "Sin estación en el sitio · 5 estaciones, 2017–2025": "No on-site station · 5 stations, 2017–2025",
+  "Con estación propia · evaluado en 2021–2025": "With on-site station · evaluated in 2021–2025",
+  "Con serie histórica · Jauja y Huayao, 2017–2025": "With historical series · Jauja and Huayao, 2017–2025",
+  "Resultado de la corrección": "Correction result",
+  "KGE mediano (más alto es mejor)": "Median KGE (higher is better)",
+  "Sesgo medio sin signo (más bajo es mejor)": "Mean absolute bias (lower is better)",
+  "Sin estación en el sitio": "No on-site station",
+  "Con estación propia": "With on-site station",
+  "Con serie histórica": "With historical series",
+};
+const T = s => EN ? (I18N[s] ?? s) : s;
+if (EN) {
+  document.title = T(document.title);
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest("script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodos = []; while (tw.nextNode()) nodos.push(tw.currentNode);
+  nodos.forEach(n => { const t = n.nodeValue.trim(); if (t && I18N[t] != null) n.nodeValue = n.nodeValue.replace(t, () => I18N[t]); });
+  ["aria-label", "title", "alt", "placeholder"].forEach(a => document.querySelectorAll(`[${a}]`).forEach(el => { const v = el.getAttribute(a).trim(); if (I18N[v] != null) el.setAttribute(a, I18N[v]); }));
+  document.querySelectorAll("[data-en]").forEach(el => el.innerHTML = el.dataset.en);
+}
+const plural = (n, uno, varios) => n === 1 ? uno : varios;
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MESES = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const SEQ = ["#d0faf6", "#b1e7e2", "#8ad4cd", "#56bfb6", "#04a69d", "#008a82", "#006c66", "#02524d", "#0a3835"];
+const DIV = ["#8a4a00", "#c66b00", "#e8a55c", "#f4dcbd", "#f5f4f0", "#c6e5e1", "#56bfb6", "#008a82", "#02524d"];
+const COLOR = { "CHIRPS v2": "--v2", "CHIRPS v3": "--v3", "PISCOp v3": "--pisco", "CHIRPS v3 SAT": "--v3", "CHIRPS v3 RNL": "--v3" };
+
+// formato de marca: coma decimal, espacio fino para miles, signo menos tipográfico (en inglés: punto decimal y coma de miles)
+function fmt(v, d = 0, signo = false) {
+  if (v == null || !isFinite(v)) return EN ? "n/a" : "s/d";
+  const neg = v < 0, a = Math.abs(v).toFixed(d).split(".");
+  a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : " ");
+  return (neg ? "−" : signo && v > 0 ? "+" : "") + a.join(EN ? "." : ",");
+}
+const pct = (v, signo = true) => fmt(v, 0, signo) + (EN ? "%" : " %");
+
+const st = { prod: "CHIRPS v3", est: "112056", capa: "anual", med: "sesgo", pisco: false, vista: "mapa" };
+const E = id => D.estaciones.find(e => e.id === id);
+
+function lerp(stops, t) {
+  t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  const i = Math.min(Math.floor(t), stops.length - 2), f = t - i;
+  const h = s => [1, 3, 5].map(k => parseInt(s.slice(k, k + 2), 16));
+  const a = h(stops[i]), b = h(stops[i + 1]);
+  return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(",")})`;
+}
+
+// ---------- cifras de cabecera ----------
+function cifras() {
+  const p = D.pixeles[st.prod];
+  $("#cifras").innerHTML = [
+    [fmt(p.pixeles), EN ? `${st.prod} ${plural(p.pixeles, "pixel", "pixels")} in the basin` : `${plural(p.pixeles, "píxel", "píxeles")} de ${st.prod} en la cuenca`],
+    ["15", T("estaciones SENAMHI, una por píxel")],
+    [fmt(p.km, 1) + " km", T("de lado por píxel")],
+    [pct(100 * p.frac1200, false), T("de la cuenca con más de 1 200 mm y sin estaciones")],
+  ].map(([b, s]) => `<div class="cifra"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+
+// ---------- mapa ----------
+const cv = $("#mapa"), tip = $("#tip");
+let geo = null;
+function mapa() {
+  const g = D.grillas[st.prod], g2 = D.grillas["CHIRPS v2"], g3 = D.grillas["CHIRPS v3"];
+  const mismaGrilla = g2.nx === g3.nx && g2.ny === g3.ny && g2.lon0 === g3.lon0 && g2.lat0 === g3.lat0;
+  const dif = st.capa === "dif" && mismaGrilla;
+  const W = cv.clientWidth, kx = Math.cos(12 * Math.PI / 180);
+  const lonMin = g.lon0 - g.d / 2, latMax = g.lat0 + g.d / 2;
+  const s = W / (g.nx * g.d * kx), H = Math.round(g.ny * g.d * s);
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const X = lon => (lon - lonMin) * kx * s, Y = lat => (latMax - lat) * s;
+  c.fillStyle = css("--bg"); c.fillRect(0, 0, W, H);
+  const pw = g.d * kx * s, ph = g.d * s;
+  for (let i = 0; i < g.ny; i++) for (let j = 0; j < g.nx; j++) {
+    const k = i * g.nx + j;
+    let v = g.v[k]; if (v < 0) continue;
+    if (dif) { if (g2.v[k] < 0 || g3.v[k] < 0) continue; c.fillStyle = lerp(DIV, (g3.v[k] - g2.v[k] + 400) / 800); }
+    else c.fillStyle = lerp(SEQ, (v - 400) / 1000);
+    c.fillRect(j * pw, i * ph, pw + 0.6, ph + 0.6);
+  }
+  const linea = (pts, col, w) => { c.beginPath(); pts.forEach(([x, y], n) => n ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))); c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
+  D.rios.forEach(r => linea(r, css("--agua"), 0.9));
+  D.cuenca.forEach(r => linea(r, css("--ink"), 1.4));
+  c.lineWidth = 1.3;
+  D.historicas.forEach(h => { c.beginPath(); c.arc(X(h.lon), Y(h.lat), 4, 0, 7); c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = "#132019"; c.stroke(); });
+  const ix = X(D.igp.lon), iy = Y(D.igp.lat);
+  c.save(); c.translate(ix + 7, iy + 7); c.rotate(Math.PI / 4); c.fillStyle = css("--igp"); c.fillRect(-4.5, -4.5, 9, 9); c.restore();
+  const pts = [];
+  D.estaciones.forEach(e => {
+    const x = X(e.lon), y = Y(e.lat), sel = e.id === st.est;
+    if (sel) { // píxel de la estación
+      const j = Math.round((e.lon - g.lon0) / g.d), i = Math.round((g.lat0 - e.lat) / g.d);
+      c.strokeStyle = "#132019"; c.lineWidth = 2; c.strokeRect(j * pw, i * ph, pw, ph);
+      c.strokeStyle = "#ffffff"; c.lineWidth = 1; c.strokeRect(j * pw - 2, i * ph - 2, pw + 4, ph + 4);
+    }
+    c.beginPath(); c.arc(x, y, sel ? 7.5 : 6, 0, 7); c.fillStyle = css("--senamhi"); c.fill();
+    c.lineWidth = 2; c.strokeStyle = "#ffffff"; c.stroke();
+    c.font = `${sel ? 700 : 500} 12px ${css("--sans")}`; c.lineWidth = 4; c.lineJoin = "round"; c.strokeStyle = css("--map-halo");  // un solo halo de 2 px
+    const izq = ["472D9030", "111046", "112056"].includes(e.id), tx = izq ? x - 11 : x + 11;
+    c.textAlign = izq ? "right" : "left"; c.strokeText(e.nombre, tx, y + 4); c.fillStyle = css("--map-label"); c.fillText(e.nombre, tx, y + 4);
+    pts.push({ id: e.id, x, y });
+  });
+  geo = { g, s, kx, lonMin, latMax, pw, ph, pts, dif };
+  // leyenda
+  const stops = dif ? DIV : SEQ, n = stops.length;
+  const grad = `linear-gradient(to right, ${stops.map((x, k) => `${x} ${(100 * k / (n - 1)).toFixed(0)}%`).join(",")})`;
+  const ticks = dif ? [-400, -200, 0, 200, 400].map(v => fmt(v, 0, true)) : [400, 650, 900, 1150, 1400].map(v => fmt(v));
+  $("#ley").innerHTML = `<span>${dif ? T("Diferencia de lluvia anual, CHIRPS v3 menos v2, mm") : EN ? `${st.prod} mean annual rainfall, 2017–2025, mm` : `Lluvia media anual ${st.prod}, 2017–2025, mm`}</span>
+    <div class="barra" style="background:${grad}"></div><div class="ticks">${ticks.map(t => `<span>${t}</span>`).join("")}</div>`;
+  const p = D.pixeles[st.prod];
+  $("#mapa-tit").textContent = dif ? T("Dónde cambia la lluvia entre versiones") : EN ? `One rainfall value every ${fmt(p.km, 1)} km` : `Un dato de lluvia cada ${fmt(p.km, 1)} km`;
+  $("#mapa-lead").textContent = dif
+    ? T("Tonos verdes: v3 da más lluvia que v2; tonos ocres: menos. Pasa el cursor sobre un píxel para ver los dos valores.")
+    : EN ? `${st.prod} covers the basin with ${fmt(p.pixeles)} ${plural(p.pixeles, "pixel", "pixels")}. In the eastern strip, where the satellite gives more than 1,200 mm per year, there are no stations. Hover to read each pixel.`
+    : `${st.prod} cubre la cuenca con ${fmt(p.pixeles)} ${plural(p.pixeles, "píxel", "píxeles")}. En la franja oriental, donde el satélite da más de 1 200 mm al año, no hay ninguna estación. Pasa el cursor para leer cada píxel.`;
+}
+cv.addEventListener("mousemove", ev => {
+  if (!geo) return;
+  const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  const cerca = geo.pts.find(p => Math.hypot(p.x - mx, p.y - my) < 10);
+  cv.style.cursor = cerca ? "pointer" : "crosshair";
+  const j = Math.floor(mx / geo.pw), i = Math.floor(my / geo.ph), k = i * geo.g.nx + j;
+  let txt = "";
+  if (cerca) txt = `${E(cerca.id).nombre} · ${fmt(E(cerca.id).alt)} m · ${EN ? "click to view" : "clic para ver"}`;
+  else if (j >= 0 && i >= 0 && j < geo.g.nx && i < geo.g.ny && geo.g.v[k] >= 0) {
+    const v2 = D.grillas["CHIRPS v2"].v[k], v3 = D.grillas["CHIRPS v3"].v[k];
+    txt = geo.dif ? `v3 ${fmt(v3)} · v2 ${fmt(v2)} · ${fmt(v3 - v2, 0, true)} mm` : `${fmt(geo.g.v[k])} ${EN ? "mm/year" : "mm/año"}`;
+    txt += ` · ${fmt(geo.g.lat0 - i * geo.g.d, 2)}°, ${fmt(geo.g.lon0 + j * geo.g.d, 2)}°`;
+  }
+  tip.hidden = !txt; tip.textContent = txt; tip.style.left = mx + "px"; tip.style.top = my + "px";
+});
+cv.addEventListener("mouseleave", () => tip.hidden = true);
+cv.addEventListener("click", ev => {
+  const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  const p = geo && geo.pts.find(p => Math.hypot(p.x - mx, p.y - my) < 12);
+  if (p) { set({ est: p.id }); verVista("est"); }
+});
+
+// ---------- estación ----------
+function calif(kge) { return kge >= 0.75 ? ["ok", T("bueno")] : kge >= 0.5 ? ["warn", T("aceptable")] : ["bad", T("débil")]; }
+function estacion() {
+  const e = E(st.est), m = e.mensual[st.prod];
+  $("#est-tit").textContent = `${e.nombre} · ${fmt(e.alt)} m · ${st.prod}`;
+  $("#est-nota").hidden = !e.nota; $("#est-nota").textContent = T(e.nota);
+  const [cl, ct] = calif(m.kge);
+  $("#kpis").innerHTML = [
+    [T("Lluvia anual estación"), fmt(e.anual["Estación"]) + " mm", ""],
+    [EN ? `${st.prod} annual rainfall` : `Lluvia anual ${st.prod}`, fmt(e.anual[st.prod]) + " mm", ""],
+    [T("Sesgo"), pct(m.sesgo), Math.abs(m.sesgo) <= 10 ? `<span class="pill ok">${EN ? "±10%" : "±10 %"}</span>` : `<span class="pill ${Math.abs(m.sesgo) <= 20 ? "warn" : "bad"}">${T(m.sesgo < 0 ? "subestima" : "sobrestima")}</span>`],
+    [T("KGE mensual"), fmt(m.kge, 2), `<span class="pill ${cl}">${ct}</span>`],
+    [T("Correlación r"), fmt(m.r, 2), ""],
+    [T("Meses comparados"), fmt(e.meses), ""],
+  ].map(([k, v, p]) => `<div class="kpi"><span class="k">${k}</span><span class="v">${v}</span>${p}</div>`).join("");
+  // ciclo anual
+  const series = [st.prod].concat(st.pisco ? ["PISCOp v3"] : []);
+  const vmax = Math.max(...e.clim["Estación"], ...series.flatMap(s => e.clim[s]));
+  const top = Math.ceil(vmax / 50) * 50, W = 520, H = 250, L = 38, B = 22, TM = 8, R = 8;
+  const x = i => L + (i + 0.5) * (W - L - R) / 12, y = v => TM + (H - TM - B) * (1 - v / top), bw = (W - L - R) / 12 * 0.62;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${EN ? "Annual rainfall cycle at" : "Ciclo anual de lluvia en"} ${e.nombre}">`;
+  for (let v = 0; v <= top; v += 50) s += `<line class="eje" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  e.clim["Estación"].forEach((v, i) => s += `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}" fill="var(--senamhi)" opacity=".35"><title>${MESES[i]}: ${fmt(v)} mm</title></rect>`);
+  MESES.forEach((m, i) => s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${m}</text>`);
+  series.forEach(sr => {
+    const col = `var(${COLOR[sr]})`, v = e.clim[sr];
+    s += `<polyline fill="none" stroke="${col}" stroke-width="2.4" points="${v.map((a, i) => `${x(i)},${y(a)}`).join(" ")}"/>`;
+    v.forEach((a, i) => s += `<circle cx="${x(i)}" cy="${y(a)}" r="3.2" fill="${col}"><title>${sr} ${MESES[i]}: ${fmt(a)} mm</title></circle>`);
+  });
+  $("#clim").innerHTML = s + "</svg>";
+  $("#clim-ley").innerHTML = `<span><i style="background:var(--senamhi);opacity:.35"></i>${T("Estación")}</span>` +
+    series.map(sr => `<span><i style="background:var(${COLOR[sr]});height:3px;vertical-align:3px"></i>${sr}</span>`).join("");
+  // diario
+  const ks = ["CHIRPS v2", "CHIRPS v3 SAT", "CHIRPS v3 RNL"], W2 = 380, rowH = 52, H2 = ks.length * rowH + 26, L2 = 104;
+  const xx = v => L2 + (W2 - L2 - 40) * v;
+  let d = `<svg viewBox="0 0 ${W2} ${H2}" width="100%" role="img" aria-label="${T("Días de lluvia detectados y falsas alarmas")}">`;
+  [0, .25, .5, .75, 1].forEach(t => d += `<line class="eje" x1="${xx(t)}" x2="${xx(t)}" y1="4" y2="${H2 - 20}"/><text x="${xx(t)}" y="${H2 - 6}" text-anchor="middle">${fmt(100 * t)}</text>`);
+  ks.forEach((k, n) => {
+    const v = e.diario[k], y0 = 8 + n * rowH, act = k === "CHIRPS v2" ? st.prod === "CHIRPS v2" : st.prod === "CHIRPS v3";
+    const col = `var(${k === "CHIRPS v2" ? "--v2" : "--v3"})`;
+    d += `<text x="${L2 - 8}" y="${y0 + 15}" text-anchor="end" style="font-weight:${act ? 700 : 400};fill:var(--ink)">${k.replace("CHIRPS ", "")}</text>`;
+    d += `<rect x="${L2}" y="${y0 + 4}" width="${xx(v.pod) - L2}" height="15" fill="${col}" opacity="${act ? 1 : .45}"/><text x="${xx(v.pod) + 5}" y="${y0 + 16}">${fmt(100 * v.pod)} ${T("detect.")}</text>`;
+    d += `<rect x="${L2}" y="${y0 + 23}" width="${xx(v.far) - L2}" height="11" fill="var(--alerta)" opacity="${act ? .7 : .3}"/><text x="${xx(v.far) + 5}" y="${y0 + 33}">${fmt(100 * v.far)} ${T("f. alarma")}</text>`;
+  });
+  $("#diario").innerHTML = d + "</svg>";
+}
+
+// ---------- tablero ----------
+const COLS = [
+  ["Mensual · KGE", "v2", e => e.mensual["CHIRPS v2"].kge, v => (v + 0.2) / 1.2, v => fmt(v, 2), "CHIRPS v2"],
+  ["Mensual · KGE", "v3", e => e.mensual["CHIRPS v3"].kge, v => (v + 0.2) / 1.2, v => fmt(v, 2), "CHIRPS v3"],
+  ["Mensual · sesgo", "v2", e => e.mensual["CHIRPS v2"].sesgo, v => 1 - Math.min(Math.abs(v), 40) / 40, v => pct(v), "CHIRPS v2"],
+  ["Mensual · sesgo", "v3", e => e.mensual["CHIRPS v3"].sesgo, v => 1 - Math.min(Math.abs(v), 40) / 40, v => pct(v), "CHIRPS v3"],
+  ["Diario · detectados", "v2", e => e.diario["CHIRPS v2"].pod, v => v, v => pct(100 * v, false), "CHIRPS v2"],
+  ["Diario · detectados", "v3 SAT", e => e.diario["CHIRPS v3 SAT"].pod, v => v, v => pct(100 * v, false), "CHIRPS v3"],
+  ["Diario · detectados", "v3 RNL", e => e.diario["CHIRPS v3 RNL"].pod, v => v, v => pct(100 * v, false), "CHIRPS v3"],
+  ["Diario · falsas alarmas", "v2", e => e.diario["CHIRPS v2"].far, v => 1 - v, v => pct(100 * v, false), "CHIRPS v2"],
+  ["Diario · falsas alarmas", "v3 SAT", e => e.diario["CHIRPS v3 SAT"].far, v => 1 - v, v => pct(100 * v, false), "CHIRPS v3"],
+  ["Diario · falsas alarmas", "v3 RNL", e => e.diario["CHIRPS v3 RNL"].far, v => 1 - v, v => pct(100 * v, false), "CHIRPS v3"],
+];
+function tablero() {
+  const grupos = []; COLS.forEach(c => { const g = grupos[grupos.length - 1]; g && g[0] === c[0] ? g[1]++ : grupos.push([c[0], 1]); });
+  let h = `<thead><tr><th class="g"></th>${grupos.map(([g, n]) => `<th class="g" colspan="${n}">${T(g)}</th>`).join("")}</tr>`;
+  h += `<tr><th style="text-align:left">${T("Estación")}</th>${COLS.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>`;
+  D.estaciones.forEach(e => {
+    h += `<tr data-id="${e.id}" class="${e.id === st.est ? "sel" : ""}"><td class="n">${e.nombre}</td>`;
+    COLS.forEach(c => {
+      const v = c[2](e), q = Math.max(0, Math.min(1, c[3](v)));
+      h += `<td class="${c[5] === st.prod ? "col-sel" : ""}" style="background:${lerp(SEQ.slice(0, 8), q)};color:${q > 0.55 ? "#ffffff" : "#132019"}">${c[4](v)}</td>`;
+    });
+    h += "</tr>";
+  });
+  $("#tablero").innerHTML = h + "</tbody>";
+  $("#tablero").querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => set({ est: tr.dataset.id }));
+}
+
+// ---------- corrección ----------
+const ESC = [
+  ["sin estación (LOO)", "crudo", "Sin corregir"],
+  ["sin estación (LOO)", "red", "Factor común de las vecinas"],
+  ["sin estación (LOO)", "idw", "Factor de las vecinas por distancia"],
+  ["con estación (temporal)", "crudo", "Sin corregir"],
+  ["con estación (temporal)", "local_2017_2020", "Factor de la propia estación, 2017–2020"],
+  ["con estación (histórica)", "crudo", "Sin corregir"],
+  ["con estación (histórica)", "local_historico", "Factor de la serie histórica, 2001–2014"],
+];
+const GRUPO = { "sin estación (LOO)": "Sin estación en el sitio · 5 estaciones, 2017–2025", "con estación (temporal)": "Con estación propia · evaluado en 2021–2025", "con estación (histórica)": "Con serie histórica · Jauja y Huayao, 2017–2025" };
+function correccion() {
+  const med = st.med, fila = (es, me) => D.correccion.find(r => r.escenario === es && r.producto === st.prod && r.metodo === me);
+  $("#cor-tit").textContent = EN ? `Correcting ${st.prod} with stations` : `Corregir ${st.prod} con estaciones`;
+  const vals = ESC.map(([es, me]) => fila(es, me)[med]), top = med === "kge" ? 1 : Math.ceil(Math.max(...vals) / 5) * 5;
+  const W = 640, L = 250, R = 56, rowH = 26, gap = 22;
+  let y = 6, s = "", prev = null;
+  const x = v => L + (W - L - R) * v / top;
+  ESC.forEach(([es, me, et], n) => {
+    if (es !== prev) { y += prev ? gap : 0; s += `<text x="0" y="${y + 12}" style="font-family:var(--sans);font-weight:600;fill:var(--ink);font-size:12px">${T(GRUPO[es])}</text>`; y += 20; prev = es; }
+    const v = fila(es, me)[med], base = me === "crudo";
+    s += `<text x="${L - 8}" y="${y + 13}" text-anchor="end" style="font-family:var(--sans);font-size:12px">${T(et)}</text>`;
+    s += `<rect x="${L}" y="${y + 2}" width="${Math.max(1, x(v) - L)}" height="15" fill="var(${COLOR[st.prod]})" opacity="${base ? .35 : 1}"><title>${T(et)}: ${med === "kge" ? fmt(v, 2) : pct(v, false)}</title></rect>`;
+    s += `<text x="${x(v) + 6}" y="${y + 14}" style="fill:var(--ink)">${med === "kge" ? fmt(v, 2) : pct(v, false)}</text>`;
+    y += rowH;
+  });
+  const H = y + 26;
+  const ticks = med === "kge" ? [0, .25, .5, .75, 1] : Array.from({ length: top / 5 + 1 }, (_, i) => i * 5);
+  let ej = ticks.map(t => `<line class="eje" x1="${x(t)}" x2="${x(t)}" y1="26" y2="${H - 20}"/><text x="${x(t)}" y="${H - 6}" text-anchor="middle">${med === "kge" ? fmt(t, 2) : fmt(t)}</text>`).join("");
+  $("#cor").innerHTML = `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:520px" role="img" aria-label="${T("Resultado de la corrección")}">${ej}${s}
+    <text x="${W - R}" y="${H - 6}" text-anchor="end" style="font-family:var(--sans)">${T(med === "kge" ? "KGE mediano (más alto es mejor)" : "Sesgo medio sin signo (más bajo es mejor)")}</text></svg></div>`;
+  const r = (es, me) => fila(es, me).sesgo;
+  $("#cor-cards").innerHTML = [
+    ["Sin estación en el sitio", EN ? `With the neighbouring stations' factor, the bias goes from ${pct(r("sin estación (LOO)", "crudo"), false)} to ${pct(r("sin estación (LOO)", "red"), false)}. The error changes sign from one site to another, so one station's factor does not work for another.` : `Con el factor de las vecinas, el sesgo pasa de ${pct(r("sin estación (LOO)", "crudo"), false)} a ${pct(r("sin estación (LOO)", "red"), false)}. El error cambia de signo de un sitio a otro, así que el factor de una estación no sirve para otra.`],
+    ["Con estación propia", EN ? `Four years of the on-site station lower the bias from ${pct(r("con estación (temporal)", "crudo"), false)} to ${pct(r("con estación (temporal)", "local_2017_2020"), false)} in the following years.` : `Cuatro años de la estación del sitio bajan el sesgo de ${pct(r("con estación (temporal)", "crudo"), false)} a ${pct(r("con estación (temporal)", "local_2017_2020"), false)} en los años siguientes.`],
+    ["Con serie histórica", EN ? `A factor calculated with 2001–2014 still works a decade later: ${pct(r("con estación (histórica)", "crudo"), false)} uncorrected, ${pct(r("con estación (histórica)", "local_historico"), false)} corrected.` : `Un factor calculado con 2001–2014 sigue sirviendo una década después: ${pct(r("con estación (histórica)", "crudo"), false)} sin corregir, ${pct(r("con estación (histórica)", "local_historico"), false)} corregido.`],
+  ].map(([t, x]) => `<div class="card"><b>${T(t)}</b>${x}</div>`).join("");
+}
+
+// ---------- reactividad ----------
+const render = { mapa, est: estacion, tab: tablero, cor: correccion, met: () => {} };
+function verVista(v) {
+  st.vista = v;
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll(".vista").forEach(s => s.hidden = s.id !== "v-" + v);
+  render[v]();
+}
+function set(cambio) {
+  Object.assign(st, cambio);
+  $("#est").value = st.est;
+  const vista = $("#v-" + st.vista);
+  vista.classList.add("recalc");
+  setTimeout(() => { cifras(); render[st.vista](); vista.classList.remove("recalc"); }, 120);
+}
+$("#est").innerHTML = D.estaciones.map(e => `<option value="${e.id}">${e.nombre} (${fmt(e.alt)} m)</option>`).join("");
+$("#est").value = st.est;
+$("#est").onchange = ev => set({ est: ev.target.value });
+document.querySelectorAll("input[name=prod]").forEach(i => i.onchange = () => set({ prod: i.value }));
+document.querySelectorAll("input[name=capa]").forEach(i => i.onchange = () => { if (st.vista !== "mapa") verVista("mapa"); set({ capa: i.value }); });
+document.querySelectorAll("input[name=med]").forEach(i => i.onchange = () => { if (st.vista !== "cor") verVista("cor"); set({ med: i.value }); });
+$("#pisco").onchange = ev => { if (st.vista !== "est") verVista("est"); set({ pisco: ev.target.checked }); };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => verVista(b.dataset.v));
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => st.vista === "mapa" && mapa(), 150); });
+window.addEventListener("temacambio", () => render[st.vista]());
+cifras(); mapa();
+})();
+</script>

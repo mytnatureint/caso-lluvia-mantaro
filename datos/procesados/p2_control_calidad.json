@@ -1,0 +1,111 @@
+{
+ "reglas": {
+  "umbral_lecturas_enteras": 0.5,
+  "umbral_salto_doble_masa": 0.5,
+  "meses_minimos": 36
+ },
+ "variacion_entre_periodos_pares_sin_marca": {
+  "Marcapomacocha / La Oroya": 0.20633321013064987,
+  "Marcapomacocha / Jauja": 0.11707794077956457,
+  "Marcapomacocha / Huayao": 0.11136258980550084,
+  "La Oroya / Jauja": 0.14793871937951142,
+  "La Oroya / Huayao": 0.25998097454339386,
+  "Jauja / Huayao": 0.18633764869286074
+ },
+ "variacion_maxima_pares": 0.25998097454339386,
+ "frac_enteros_rango_estaciones_sin_marca": [
+  0.0784313725490196,
+  0.3442622950819672
+ ],
+ "valores_negativos": 0,
+ "valores_mayores_100mm": 0,
+ "estaciones": {
+  "110037 Cerro de Pasco": {
+   "anios_lecturas_enteras": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "anios_en_revision": [
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "razon_vecinas_anios_sin_marca": 1.1896447211110996,
+   "meses_comunes_sin_marca": 33,
+   "por_anio": {
+    "2018": {
+     "meses_comunes": 7,
+     "razon_vecinas": 0.865785384337016,
+     "diferencia": -0.2722319790328719,
+     "resultado": "sin salto"
+    },
+    "2019": {
+     "meses_comunes": 10,
+     "razon_vecinas": 2.349501189556361,
+     "diferencia": 0.9749603792315265,
+     "resultado": "en revisión"
+    },
+    "2020": {
+     "meses_comunes": 4,
+     "resultado": "en revisión por precaución (sin prueba)"
+    },
+    "2021": {
+     "meses_comunes": 1,
+     "resultado": "en revisión por precaución (sin prueba)"
+    },
+    "2022": {
+     "meses_comunes": 10,
+     "razon_vecinas": 2.4613489727670483,
+     "diferencia": 1.068978182383903,
+     "resultado": "en revisión"
+    }
+   },
+   "razon_vecinas_anios_en_revision": 2.3605340058280317,
+   "meses_validos_2017_2025": 84,
+   "meses_validos_fuera_de_revision": 55,
+   "dias_menor1mm_mediana": 8.0,
+   "estado": "aceptada con nota",
+   "nota": "años 2019, 2020, 2021, 2022 en revisión por lecturas enteras y salto de doble masa (o sin meses para probarlo); lecturas enteras sin salto de doble masa en 2018; casi no registra lluvias menores que 1 mm (mediana 8 días al año)"
+  },
+  "472D9030 Marcapomacocha": {
+   "anios_lecturas_enteras": [],
+   "anios_en_revision": [],
+   "meses_validos_2017_2025": 88,
+   "meses_validos_fuera_de_revision": 88,
+   "dias_menor1mm_mediana": 51.42265193370166,
+   "estado": "aceptada",
+   "nota": ""
+  },
+  "111046 La Oroya": {
+   "anios_lecturas_enteras": [],
+   "anios_en_revision": [],
+   "meses_validos_2017_2025": 101,
+   "meses_validos_fuera_de_revision": 101,
+   "dias_menor1mm_mediana": 27.120165745856355,
+   "estado": "aceptada",
+   "nota": ""
+  },
+  "111005 Jauja": {
+   "anios_lecturas_enteras": [],
+   "anios_en_revision": [],
+   "meses_validos_2017_2025": 96,
+   "meses_validos_fuera_de_revision": 96,
+   "dias_menor1mm_mediana": 39.35562421449518,
+   "estado": "aceptada",
+   "nota": ""
+  },
+  "112056 Huayao": {
+   "anios_lecturas_enteras": [],
+   "anios_en_revision": [],
+   "meses_validos_2017_2025": 94,
+   "meses_validos_fuera_de_revision": 94,
+   "dias_menor1mm_mediana": 46.0,
+   "estado": "aceptada",
+   "nota": ""
+  }
+ }
+}

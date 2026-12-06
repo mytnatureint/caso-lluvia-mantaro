@@ -1,0 +1,16 @@
+# Datos crudos: se regeneran con scripts/descarga (pesan cientos de MB)
+datos/crudos/
+# Series de estaciones SENAMHI y derivados: no se redistribuyen
+datos/procesados/lluvia_*.csv
+datos/procesados/cc_anual.csv
+datos/procesados/cc_doble_masa.csv
+datos/procesados/igp_anual.csv
+datos/procesados/igp_huayao_mensual.csv
+datos/procesados/coincidencia_huayao_igp_anual.csv
+# Salidas locales
+salidas/
+*.part
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

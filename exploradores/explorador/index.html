@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+const EN = new URLSearchParams(location.search).get("lang") === "en";
+if (EN) document.documentElement.lang = "en";
+/* Tema del sitio (igual que el Explorador del Rímac): data-theme de la página del sitio, o prefers-color-scheme */
+(function () {
+  var doc = document.documentElement;
+  function sitio() { try { var t = window.top; return (t !== window && t.document) ? t : null; } catch (e) { return null; } }
+  if (window.self !== window.top) doc.classList.add("incrustada");
+  function tema() {
+    var s = sitio(), a = s && s.document.documentElement.getAttribute("data-theme");
+    if (a === "dark" || a === "light") return a;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function aplicar() {
+    var t = tema();
+    if (doc.getAttribute("data-theme") === t) return;
+    doc.setAttribute("data-theme", t);
+    window.dispatchEvent(new Event("temacambio"));
+  }
+  aplicar();
+  var s = sitio();
+  if (s) new s.MutationObserver(aplicar).observe(s.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", aplicar);
+})();
+</script>
+<style>body { margin: 0 } img { max-width: 100% } [hidden] { display: none !important }</style>
+<title>Lluvia satelital en el Mantaro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Disposición tipo app Shiny: barra superior, panel lateral de controles y pestañas de salida */
+:root {
+  --bg: #f5f4f0; --surf: #ffffff; --ink: #132019; --ink6: #56615a; --line: #d9d7cf; --grid: #e6e4dd;
+  --signal: #0f8a5f; --senamhi: #006c66; --v2: #0075d2; --v3: #8d1767; --pisco: #c66b00; --igp: #757d74;
+  --agua: #628fbc; --alerta: #af2b25; --ok: #0f8a5f; --warn: #b07800;
+  --nav: #0a3835; --nav-ink: #e9f5f3; --accent: #006f4c; --accent-ink: #ffffff; --map-land: #f5f4f0; --map-boundary: #969a92; --map-highlight: #0f8a5f; --map-label: #132019; --map-halo: #ffffff; --ub-fondo: #ffffff; --ub-borde: #e7e6e0;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5 }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1320px; margin: 0 auto }
+header.nav { background: var(--nav); color: var(--nav-ink) }
+header.nav .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-block: 14px }
+header.nav .marca { font-weight: 700; letter-spacing: .04em; font-size: 13px; text-transform: uppercase; opacity: .85 }
+header.nav h1 { font-size: 19px; font-weight: 600; margin: 0; text-wrap: balance }
+header.nav .tag { font-family: var(--mono); font-size: 12px; opacity: .75; margin-left: auto }
+.cifras { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 14px 4px }
+.cifra b { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--senamhi); font-variant-numeric: tabular-nums }
+.cifra span { color: var(--ink6); font-size: 13px; margin-left: 6px }
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; padding-block: 14px 32px }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr) } }
+aside.panel { background: var(--surf); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 18px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px) }
+@media (max-width: 860px) { aside.panel { position: static } }
+.ctl label.t, .ctl .t { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6); margin-bottom: 6px }
+.ctl select { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink) }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden }
+.seg input { position: absolute; opacity: 0; pointer-events: none }
+.seg label { flex: 1; text-align: center; padding: 7px 4px; cursor: pointer; font-size: 13.5px; border-right: 1px solid var(--line); user-select: none }
+.seg label:last-of-type { border-right: 0 }
+.seg input:checked + label { background: var(--accent); color: var(--accent-ink); font-weight: 600 }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; cursor: pointer }
+.chk input { margin-top: 3px; accent-color: var(--accent) }
+.ayuda { font-size: 12.5px; color: var(--ink6); margin: 6px 0 0 }
+.panel .pie { font-size: 12px; color: var(--ink6); border-top: 1px solid var(--line); padding-top: 12px }
+main { min-width: 0 }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto }
+.tabs button { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 14px; color: var(--ink6); cursor: pointer; white-space: nowrap }
+.tabs button:hover { color: var(--accent) }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600 }
+.tabs button:focus-visible { outline: 2px solid var(--accent) }
+.vista { background: var(--surf); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 6px 6px; padding: 18px; display: flex; flex-direction: column; gap: 16px; transition: opacity .18s }
+.vista.recalc { opacity: .45 }
+@media (prefers-reduced-motion: reduce) { .vista { transition: none } }
+h2 { font-size: 17px; font-weight: 600; margin: 0; text-wrap: balance }
+.lead { color: var(--ink6); margin: 0; max-width: 68ch }
+.fila { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px }
+@media (max-width: 1050px) { .fila { grid-template-columns: minmax(0, 1fr) } }
+.mapa-caja { position: relative }
+canvas#mapa { width: 100%; max-width: 700px; display: block; cursor: crosshair; border-radius: 4px }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; padding: 5px 8px; border-radius: 4px; white-space: nowrap; transform: translate(12px, -110%) }
+.ley { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink6); max-width: 360px }
+.ley .barra { height: 10px; border-radius: 2px }
+.ley .ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-variant-numeric: tabular-nums }
+.simb { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink6) }
+.simb i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px }
+.kpi { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px }
+.kpi .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6) }
+.kpi .v { font-family: var(--mono); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums }
+.pill { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor }
+.pill.ok { color: var(--ok) } .pill.warn { color: var(--warn) } .pill.bad { color: var(--alerta) }
+.nota { font-size: 13px; color: var(--ink6); border-left: 3px solid var(--warn); padding-left: 10px; margin: 0 }
+svg text { fill: var(--ink6); font-family: var(--mono); font-size: 11px }
+svg .eje { stroke: var(--grid) }
+.tabla-caja { overflow-x: auto }
+table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 720px }
+th, td { padding: 7px 8px; text-align: center; font-variant-numeric: tabular-nums }
+th { font-weight: 600; font-size: 12px; color: var(--ink6); border-bottom: 1px solid var(--line) }
+th.g { border-bottom: 0; text-transform: uppercase; letter-spacing: .05em; font-size: 11px }
+td { font-family: var(--mono); border-bottom: 1px solid var(--surf) }
+td.n { font-family: var(--sans); text-align: left; white-space: nowrap; color: var(--ink) }
+tr.sel td.n { font-weight: 700 }
+tr.sel td.n::before { content: "▸ "; color: var(--senamhi) }
+tbody tr { cursor: pointer }
+.col-sel { box-shadow: inset 0 0 0 2px var(--ink) }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px }
+.card { border: 1px solid var(--line); border-radius: 5px; padding: 12px 14px; font-size: 13.5px }
+.card b { display: block; margin-bottom: 4px }
+.fuentes { font-size: 12.5px; color: var(--ink6); display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 18px }
+footer { color: var(--ink6); font-size: 12px; padding-block: 0 28px }
+/* mapa de ubicación del Perú (Natural Earth, dominio público); misma especificación en los cuatro casos */
+.ubic { width: 90px; height: auto; pointer-events: none; flex: none; overflow: visible; z-index: 2; padding: 5px; box-sizing: border-box; background: var(--ub-fondo); border: 1px solid var(--ub-borde); border-radius: 4px }
+.ubic .pais { fill: var(--map-land); stroke: var(--map-boundary); stroke-width: 1px; vector-effect: non-scaling-stroke }
+.ubic .rec { fill: none; stroke: var(--map-highlight); stroke-width: 1.75px; vector-effect: non-scaling-stroke }
+.mapa-caja { container-type: inline-size }
+.mapa-caja .ubic { position: absolute; right: 10px; bottom: 10px }
+@container (max-width: 830px) { .mapa-caja .ubic { position: static; display: block; margin: 8px 0 0 auto } }
+@media (max-width: 520px) { .ubic, .mapa-caja .ubic { display: none !important } }
+/* dentro del sitio (iframe) la franja del título sobra: la página ya lo muestra */
+.incrustada header.nav { display: none }
+</style>
+
+<header class="nav"><div class="wrap">
+  <span class="marca">M&amp;T · Caso 3</span>
+  <h1>Lluvia satelital frente a estaciones en la cuenca del Mantaro</h1>
+  <span class="tag">2017–2025 · CHIRPS v2 y v3</span>
+</div></header>
+
+<div class="wrap">
+  <div class="cifras" id="cifras"></div>
+  <div class="app">
+    <aside class="panel" aria-label="Controles">
+      <div class="ctl">
+        <span class="t">Producto satelital</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="prod" id="p-v3" value="CHIRPS v3" checked><label for="p-v3">CHIRPS v3</label>
+          <input type="radio" name="prod" id="p-v2" value="CHIRPS v2"><label for="p-v2">CHIRPS v2</label>
+        </div>
+        <p class="ayuda">Versión 3 publicada en 2026; la 2 es la más usada en estudios del Perú.</p>
+      </div>
+      <div class="ctl">
+        <label class="t" for="est">Estación SENAMHI</label>
+        <select id="est"></select>
+        <p class="ayuda">También puedes hacer clic en una estación del mapa o en una fila del tablero.</p>
+      </div>
+      <div class="ctl">
+        <span class="t">Capa del mapa</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="capa" id="c-anual" value="anual" checked><label for="c-anual">Lluvia anual</label>
+          <input type="radio" name="capa" id="c-dif" value="dif"><label for="c-dif">v3 − v2</label>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="t">Medida de la corrección</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="med" id="m-ses" value="sesgo" checked><label for="m-ses">Sesgo</label>
+          <input type="radio" name="med" id="m-kge" value="kge"><label for="m-kge">KGE</label>
+        </div>
+      </div>
+      <label class="chk"><input type="checkbox" id="pisco"> Mostrar PISCOp v3 en el ciclo anual (interpolación de estaciones, no satelital)</label>
+      <div class="pie">Datos: CHIRPS (dominio público), SENAMHI, IGP y ANA. Las series de SENAMHI no se incluyen; la app solo muestra promedios y métricas.</div>
+    </aside>
+
+    <main>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-mapa" aria-selected="true" data-v="mapa">Mapa</button>
+        <button role="tab" id="t-est" aria-selected="false" data-v="est">Estación</button>
+        <button role="tab" id="t-tab" aria-selected="false" data-v="tab">Tablero</button>
+        <button role="tab" id="t-cor" aria-selected="false" data-v="cor">Corrección</button>
+        <button role="tab" id="t-met" aria-selected="false" data-v="met">Método y fuentes</button>
+      </div>
+
+      <section class="vista" id="v-mapa" role="tabpanel">
+        <h2 id="mapa-tit"></h2>
+        <p class="lead" id="mapa-lead"></p>
+        <div class="mapa-caja"><canvas id="mapa" aria-label="Mapa de lluvia de la cuenca del Mantaro"></canvas><div class="tip" id="tip" hidden></div><svg class="ubic" viewBox="0 0 100 146.56" role="img" aria-label="Ubicación del ámbito en el Perú"><title>Ubicación del ámbito en el Perú</title><path class="pais" d="M89.9,33.6L89.8,34.1L89.2,34.4L88.6,34.0L87.7,34.1L86.4,32.9L83.3,33.1L81.9,34.5L75.0,35.7L71.0,38.0L68.3,40.2L66.8,40.7L66.1,44.8L64.0,48.5L64.8,50.5L64.8,51.4L64.0,52.2L61.9,53.2L59.9,55.0L59.5,56.4L60.2,58.2L58.3,58.8L58.3,59.8L58.0,60.2L60.2,62.0L59.8,63.2L60.8,64.3L61.6,66.5L63.0,67.6L63.5,69.0L66.1,71.7L66.1,72.7L64.2,75.0L67.4,75.0L70.8,75.8L71.3,76.2L71.7,77.9L72.4,78.5L72.4,79.8L79.8,79.5L85.3,75.2L84.9,76.1L85.1,77.4L84.6,78.3L84.5,87.8L85.4,87.3L86.5,88.2L87.3,88.3L89.9,87.2L92.9,87.4L100.0,99.8L99.4,100.6L99.4,101.3L97.7,102.8L97.6,107.7L96.9,109.2L98.5,113.1L97.5,113.9L97.4,114.8L95.7,116.5L95.3,117.7L94.7,118.1L94.6,119.5L96.1,121.7L94.2,124.9L95.8,129.0L96.5,129.6L98.2,129.9L98.8,130.5L97.3,131.6L97.3,132.9L95.9,133.9L94.0,136.5L92.6,137.4L92.4,137.8L93.4,138.9L93.5,139.8L92.1,141.0L90.8,141.4L91.2,143.7L90.2,145.4L88.2,146.4L86.3,146.6L79.0,141.3L78.5,139.2L77.5,138.1L72.9,135.8L70.1,133.5L67.5,132.7L62.7,130.2L60.1,129.4L56.8,127.1L55.0,126.5L49.3,123.1L45.9,119.0L42.7,116.8L40.8,113.6L39.9,112.8L39.8,111.4L39.2,110.7L40.1,110.2L40.7,107.9L40.4,106.7L38.2,103.6L35.6,98.5L33.1,96.2L32.5,93.1L31.8,92.0L29.3,90.1L28.5,86.4L24.9,80.5L22.9,74.7L21.1,71.5L20.3,68.7L18.4,65.4L15.5,62.4L13.6,58.1L10.6,53.9L9.7,52.9L4.1,50.0L1.5,48.2L1.4,46.7L1.9,46.2L2.7,46.6L3.2,46.4L3.6,44.8L3.1,43.5L1.3,41.0L1.8,39.9L0.0,37.1L0.8,33.6L4.3,29.5L8.0,26.8L8.4,27.1L9.1,30.7L8.2,31.7L7.1,31.5L6.7,31.8L6.7,33.0L7.8,33.4L6.8,35.1L7.5,35.4L9.5,34.1L12.2,35.5L13.4,35.3L14.4,36.0L14.5,37.1L15.9,39.1L18.2,39.5L19.1,38.6L19.2,37.4L21.0,36.2L21.2,35.4L21.0,34.3L23.1,29.9L23.6,26.9L24.1,26.9L24.6,27.6L25.1,27.4L24.9,26.5L27.5,23.5L36.8,20.2L41.5,16.7L45.6,11.9L46.9,7.1L47.3,7.4L48.1,7.3L48.0,4.4L45.1,0.6L47.4,0.8L48.3,0.0L49.0,0.1L50.5,1.2L51.7,1.3L52.0,2.1L53.1,2.6L54.7,4.3L55.3,6.5L56.0,7.4L57.6,7.9L59.1,9.2L60.6,9.7L61.8,11.3L62.0,13.2L64.3,14.3L64.9,16.3L64.7,17.9L66.4,18.8L68.9,18.5L70.7,19.1L72.1,18.9L73.9,18.3L75.8,16.9L78.6,18.4L80.2,18.2L82.0,17.3L88.9,21.0L89.0,21.7L83.8,29.9L85.4,30.6L86.9,30.2Z"/><rect class="rec" x="37.01" y="84.26" width="21.62" height="23.84"/></svg></div>
+        <div class="ley" id="ley"></div>
+        <div class="simb">
+          <span><i style="background:var(--senamhi);border-radius:50%"></i>SENAMHI con serie reciente</span>
+          <span><i style="background:var(--surf);border:1.5px solid var(--ink);border-radius:50%"></i>SENAMHI solo histórica</span>
+          <span><i style="background:var(--igp);transform:rotate(45deg) scale(.8)"></i>IGP Huancayo</span>
+          <span><i style="background:var(--agua);height:2px;vertical-align:3px"></i>Ríos (ANA)</span>
+        </div>
+      </section>
+
+      <section class="vista" id="v-est" role="tabpanel" hidden>
+        <h2 id="est-tit"></h2>
+        <p class="nota" id="est-nota" hidden></p>
+        <div class="kpis" id="kpis"></div>
+        <div class="fila">
+          <div><b style="font-size:13.5px">Ciclo anual, mm por mes</b><div id="clim"></div><div class="simb" id="clim-ley"></div></div>
+          <div><b style="font-size:13.5px">Días de lluvia (≥ 1 mm) en diario</b><div id="diario"></div>
+            <p class="ayuda">Detectados: días con lluvia en la estación que el satélite también marca. Falsas alarmas: días que el satélite marca y la estación no. SAT y RNL son las dos formas en que v3 reparte la lluvia entre los días.</p></div>
+        </div>
+      </section>
+
+      <section class="vista" id="v-tab" role="tabpanel" hidden>
+        <h2>Tablero de las cinco estaciones</h2>
+        <p class="lead">Cuanto más oscura la celda, mejor el valor. La columna del producto elegido queda enmarcada.</p>
+        <div class="tabla-caja"><table id="tablero"></table></div>
+      </section>
+
+      <section class="vista" id="v-cor" role="tabpanel" hidden>
+        <h2 id="cor-tit"></h2>
+        <p class="lead">Un factor por mes del año (estación ÷ satélite) multiplica la lluvia del producto. Siempre se evalúa con meses o estaciones que no entraron en el cálculo del factor.</p>
+        <div id="cor"></div>
+        <div class="cards" id="cor-cards"></div>
+      </section>
+
+      <section class="vista" id="v-met" role="tabpanel" hidden>
+        <h2>Método y fuentes</h2>
+        <div class="cards">
+          <div class="card"><b>Comparación</b>Cada estación se compara con el píxel de CHIRPS que la contiene, en los mismos meses o días. KGE resume ajuste, sesgo y variabilidad (1 es perfecto). El sesgo es la diferencia del total en porcentaje.</div>
+          <div class="card"><b>Control de calidad</b>Las series de SENAMHI pasaron por revisión de lecturas, doble masa y faltantes antes de comparar. En Cerro de Pasco, los años 2019–2022 quedan en revisión.</div>
+          <div class="card"><b>Concordancia, no validación</b>CHIRPS incorpora estaciones en su cálculo, probablemente algunas de SENAMHI. La estación automática del IGP en Huancayo sirve como contraste instrumental.</div>
+        </div>
+        <ul class="fuentes">
+          <li>CHIRPS v2.0: Funk et al. 2015, Scientific Data 2, 150066, doi:10.1038/sdata.2015.66. Dominio público.</li>
+          <li>CHIRPS v3.0: Funk et al. 2026, Scientific Data, doi:10.1038/s41597-026-07096-4. Dominio público. Climate Hazards Center, UC Santa Barbara.</li>
+          <li data-en="SENAMHI data. Mandatory attribution (in Spanish): «Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.» The series are not redistributed.">Datos SENAMHI: «Información recopilada y trabajada por el Servicio Nacional de Meteorología e Hidrología del Perú. El uso que se le da a esta información es de mi (nuestra) entera responsabilidad.» Las series no se redistribuyen.</li>
+          <li>IGP, Laboratorio de Microfísica Atmosférica y Radiación (LAMAR), EMA del Observatorio de Huancayo, datosabiertos.gob.pe. Open Data Commons Attribution License.</li>
+          <li>PISCOp v3: Gutierrez y Lavado-Casimiro 2026, doi:10.6084/m9.figshare.32411886.v1. GPL 3.0+.</li>
+          <li>ANA: cuenca 4996 y red de ríos.</li>
+          <li>Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<footer><div class="wrap">Elaboración: M&amp;T. Mapas &amp; Teledetección · Modelos &amp; Tendencias.</div></footer>
+
+<script type="application/json" id="datos">{"cuenca":[[[-76.0499,-10.7485],[-76.0807,-10.7442],[-76.0832,-10.7337],[-76.0904,-10.7321],[-76.0968,-10.7449],[-76.1235,-10.7425],[-76.1491,-10.7612],[-76.1695,-10.7379],[-76.1761,-10.751],[-76.1862,-10.7548],[-76.2049,-10.7264],[-76.2253,-10.7139],[-76.2242,-10.7019],[-76.2374,-10.6997],[-76.2403,-10.6815],[-76.2586,-10.6756],[-76.2713,-10.6653],[-76.2714,-10.6574],[-76.2848,-10.6508],[-76.2911,-10.6322],[-76.3076,-10.6387],[-76.3109,-10.5891],[-76.3266,-10.5647],[-76.3529,-10.5859],[-76.3647,-10.583],[-76.3831,-10.5654],[-76.4129,-10.5709],[-76.4199,-10.5862],[-76.4179,-10.6117],[-76.4373,-10.6142],[-76.4476,-10.6283],[-76.4506,-10.6473],[-76.465,-10.6497],[-76.4733,-10.6814],[-76.5079,-10.7173],[-76.5026,-10.7346],[-76.5061,-10.7486],[-76.5232,-10.7584],[-76.5374,-10.7523],[-76.5489,-10.764],[-76.5523,-10.755],[-76.5717,-10.7521],[-76.5884,-10.7622],[-76.6014,-10.7573],[-76.6116,-10.7372],[-76.623,-10.7378],[-76.636,-10.6989],[-76.6544,-10.7121],[-76.6424,-10.7462],[-76.627,-10.7675],[-76.6335,-10.7845],[-76.6266,-10.7999],[-76.6151,-10.8165],[-76.6015,-10.8161],[-76.5808,-10.8663],[-76.5649,-10.9649],[-76.5816,-10.9847],[-76.58,-11.013],[-76.5321,-11.0346],[-76.5158,-11.0679],[-76.4915,-11.0896],[-76.4955,-11.1093],[-76.4843,-11.1262],[-76.497,-11.1381],[-76.5078,-11.1371],[-76.5026,-11.162],[-76.5069,-11.1701],[-76.4921,-11.1892],[-76.4945,-11.2091],[-76.4829,-11.2369],[-76.4903,-11.248],[-76.478,-11.2634],[-76.4616,-11.2662],[-76.4569,-11.2723],[-76.4674,-11.2735],[-76.4786,-11.2919],[-76.4633,-11.3124],[-76.4646,-11.3209],[-76.4531,-11.3413],[-76.4445,-11.3488],[-76.4303,-11.3457],[-76.4229,-11.3553],[-76.4195,-11.3761],[-76.4003,-11.4042],[-76.3992,-11.4382],[-76.3909,-11.4483],[-76.3769,-11.448],[-76.3714,-11.4742],[-76.3808,-11.4866],[-76.3769,-11.5013],[-76.3594,-11.5227],[-76.3496,-11.5205],[-76.3508,-11.5428],[-76.3148,-11.5412],[-76.3097,-11.5519],[-76.3137,-11.559],[-76.2999,-11.5756],[-76.3042,-11.5851],[-76.2974,-11.5935],[-76.2926,-11.5887],[-76.2829,-11.5968],[-76.2704,-11.5975],[-76.2666,-11.567],[-76.2377,-11.5692],[-76.2281,-11.5532],[-76.2172,-11.5719],[-76.2052,-11.5748],[-76.1793,-11.6124],[-76.1975,-11.6227],[-76.1883,-11.6432],[-76.2049,-11.6592],[-76.1913,-11.6785],[-76.1972,-11.6933],[-76.2075,-11.6999],[-76.1994,-11.7375],[-76.1844,-11.7404],[-76.1753,-11.7502],[-76.176,-11.759],[-76.1522,-11.7829],[-76.1373,-11.7802],[-76.1351,-11.7906],[-76.1131,-11.811],[-76.0907,-11.8507],[-76.0896,-11.8632],[-76.0792,-11.8628],[-76.0581,-11.8807],[-76.0493,-11.9014],[-76.0504,-11.9097],[-76.0585,-11.9132],[-76.0529,-11.9479],[-76.0128,-11.9858],[-76.0007,-11.9851],[-75.9928,-11.9947],[-75.9757,-11.9841],[-75.9645,-11.9889],[-75.9592,-11.9851],[-75.9478,-11.9948],[-75.9234,-11.9842],[-75.9053,-11.9982],[-75.8863,-11.9935],[-75.8652,-12.0061],[-75.8425,-12.0065],[-75.8345,-12.0241],[-75.819,-12.0136],[-75.7663,-12.0594],[-75.7517,-12.0555],[-75.7488,-12.0471],[-75.733,-12.0547],[-75.7347,-12.0756],[-75.7237,-12.0773],[-75.7165,-12.0941],[-75.7073,-12.0948],[-75.6939,-12.084],[-75.6742,-12.0849],[-75.6611,-12.092],[-75.648,-12.1068],[-75.6479,-12.1153],[-75.6287,-12.1295],[-75.6275,-12.1416],[-75.6419,-12.1504],[-75.6486,-12.1744],[-75.6585,-12.1755],[-75.6571,-12.1836],[-75.6654,-12.1936],[-75.6523,-12.2071],[-75.6397,-12.2354],[-75.616,-12.2568],[-75.6165,-12.2647],[-75.5864,-12.3011],[-75.5931,-12.3133],[-75.5887,-12.325],[-75.597,-12.3367],[-75.6366,-12.3599],[-75.6399,-12.3812],[-75.633,-12.3889],[-75.6446,-12.3979],[-75.6466,-12.4165],[-75.6344,-12.4286],[-75.6281,-12.4678],[-75.6135,-12.4881],[-75.6186,-12.5059],[-75.6086,-12.5386],[-75.6191,-12.5501],[-75.6175,-12.5774],[-75.5959,-12.5643],[-75.5723,-12.5841],[-75.5829,-12.6217],[-75.5781,-12.6537],[-75.5528,-12.6706],[-75.5514,-12.6845],[-75.5544,-12.7025],[-75.5769,-12.716],[-75.5398,-12.7514],[-75.5439,-12.767],[-75.5093,-12.7947],[-75.4955,-12.7938],[-75.4918,-12.8285],[-75.476,-12.8335],[-75.4688,-12.8483],[-75.4476,-12.8387],[-75.4381,-12.8522],[-75.4139,-12.8651],[-75.4111,-12.8516],[-75.3804,-12.845],[-75.3714,-12.8616],[-75.3552,-12.8647],[-75.3525,-12.8801],[-75.3616,-12.8886],[-75.3477,-12.8996],[-75.3442,-12.9324],[-75.3365,-12.9366],[-75.3218,-12.9316],[-75.3179,-12.9146],[-75.3064,-12.9038],[-75.2935,-12.9157],[-75.2808,-12.9174],[-75.2659,-12.9008],[-75.2626,-12.8874],[-75.2461,-12.8813],[-75.214,-12.9131],[-75.2115,-12.9226],[-75.199,-12.927],[-75.1922,-12.9473],[-75.1806,-12.9575],[-75.1732,-12.9547],[-75.1574,-12.9773],[-75.1583,-12.9877],[-75.1408,-12.9985],[-75.1396,-13.0112],[-75.1261,-13.0192],[-75.112,-13.0402],[-75.0381,-13.0904],[-75.0292,-13.106],[-75.0022,-13.1237],[-74.9894,-13.1402],[-74.9858,-13.1627],[-74.9716,-13.1654],[-74.9538,-13.183],[-74.9124,-13.1839],[-74.9129,-13.168],[-74.8977,-13.1663],[-74.8951,-13.1594],[-74.8753,-13.1625],[-74.8721,-13.1935],[-74.8634,-13.1908],[-74.8309,-13.2003],[-74.8324,-13.2195],[-74.8257,-13.234],[-74.7973,-13.241],[-74.7922,-13.2564],[-74.8013,-13.2758],[-74.7911,-13.2801],[-74.7825,-13.2978],[-74.7553,-13.3124],[-74.7582,-13.3245],[-74.7387,-13.3403],[-74.7371,-13.3575],[-74.7509,-13.3693],[-74.7273,-13.3838],[-74.7284,-13.394],[-74.72,-13.4045],[-74.7252,-13.4277],[-74.698,-13.4266],[-74.6748,-13.4367],[-74.672,-13.4231],[-74.6652,-13.4246],[-74.6573,-13.417],[-74.632,-13.4252],[-74.6096,-13.4198],[-74.5753,-13.4662],[-74.5355,-13.4793],[-74.523,-13.4743],[-74.5034,-13.4797],[-74.4749,-13.4757],[-74.4526,-13.4936],[-74.4281,-13.4912],[-74.4125,-13.5116],[-74.3995,-13.5164],[-74.3881,-13.5116],[-74.3604,-13.541],[-74.3428,-13.542],[-74.3372,-13.5204],[-74.315,-13.5092],[-74.3075,-13.4893],[-74.2871,-13.4828],[-74.276,-13.4925],[-74.2619,-13.4772],[-74.2605,-13.461],[-74.241,-13.4507],[-74.243,-13.4402],[-74.2107,-13.4328],[-74.1951,-13.3628],[-74.1788,-13.3417],[-74.1681,-13.3452],[-74.1609,-13.3382],[-74.1448,-13.3453],[-74.1296,-13.3389],[-74.1003,-13.3554],[-74.0901,-13.3515],[-74.0792,-13.3644],[-74.0808,-13.3765],[-74.0734,-13.378],[-74.0708,-13.3904],[-74.0584,-13.3949],[-74.0612,-13.4063],[-74.0475,-13.4166],[-74.0448,-13.4404],[-74.037,-13.4441],[-74.0071,-13.4425],[-73.9631,-13.4246],[-73.9569,-13.4197],[-73.9557,-13.4014],[-73.9638,-13.3805],[-73.9402,-13.3353],[-73.9206,-13.315],[-73.9237,-13.2858],[-73.945,-13.2661],[-73.9473,-13.2271],[-73.9638,-13.2074],[-73.9612,-13.1874],[-73.9696,-13.1735],[-73.9946,-13.1611],[-73.9936,-13.1483],[-74.0093,-13.1293],[-74.0075,-13.1236],[-74.018,-13.1177],[-74.0211,-13.0976],[-74.0264,-13.0923],[-74.0369,-13.0984],[-74.0471,-13.0855],[-74.0494,-13.0666],[-74.0612,-13.0572],[-74.0521,-13.0401],[-74.0674,-13.0301],[-74.0686,-13.004],[-74.0772,-12.9853],[-74.1039,-12.9821],[-74.1124,-12.9615],[-74.1062,-12.9475],[-74.1317,-12.9121],[-74.132,-12.8934],[-74.1615,-12.8648],[-74.1494,-12.8456],[-74.1385,-12.7945],[-74.1572,-12.7734],[-74.154,-12.7439],[-74.176,-12.7352],[-74.1826,-12.7197],[-74.2025,-12.7056],[-74.1931,-12.686],[-74.2038,-12.6691],[-74.2028,-12.6515],[-74.2204,-12.6389],[-74.2343,-12.6397],[-74.2439,-12.6259],[-74.2353,-12.6187],[-74.2293,-12.5906],[-74.2087,-12.5805],[-74.2066,-12.5533],[-74.1966,-12.5492],[-74.1925,-12.5365],[-74.2054,-12.5254],[-74.1885,-12.5153],[-74.1865,-12.5014],[-74.1759,-12.5012],[-74.1562,-12.4773],[-74.1312,-12.4614],[-74.1149,-12.4427],[-74.1058,-12.4195],[-74.0902,-12.4156],[-74.0736,-12.3969],[-74.0532,-12.408],[-74.0347,-12.4095],[-74.0185,-12.3986],[-73.9984,-12.3708],[-73.9932,-12.35],[-74.0021,-12.3362],[-74.0022,-12.3165],[-73.9822,-12.283],[-73.9844,-12.2606],[-73.9785,-12.2475],[-73.99,-12.242],[-74.0035,-12.257],[-74.0132,-12.2498],[-74.0307,-12.2587],[-74.0346,-12.2518],[-74.045,-12.2513],[-74.0515,-12.2397],[-74.0729,-12.233],[-74.0877,-12.2127],[-74.1025,-12.2151],[-74.1172,-12.2082],[-74.1602,-12.252],[-74.1622,-12.2646],[-74.1955,-12.2554],[-74.2145,-12.2423],[-74.2429,-12.2184],[-74.2528,-12.1944],[-74.276,-12.1739],[-74.2765,-12.1464],[-74.2661,-12.1336],[-74.2657,-12.12],[-74.2907,-12.1107],[-74.2929,-12.1045],[-74.282,-12.0925],[-74.2852,-12.0715],[-74.3076,-12.066],[-74.3427,-12.0417],[-74.3537,-12.0269],[-74.3601,-12.0025],[-74.3775,-11.9869],[-74.3894,-11.9867],[-74.3821,-11.9714],[-74.3868,-11.9618],[-74.38,-11.9522],[-74.3866,-11.9348],[-74.3953,-11.9295],[-74.4237,-11.937],[-74.4359,-11.9337],[-74.4718,-11.9013],[-74.4806,-11.9011],[-74.4898,-11.914],[-74.5081,-11.9158],[-74.5336,-11.8786],[-74.5777,-11.8825],[-74.5832,-11.8723],[-74.5808,-11.8539],[-74.5965,-11.8432],[-74.5961,-11.8195],[-74.6106,-11.8075],[-74.606,-11.7924],[-74.6244,-11.7735],[-74.6254,-11.7611],[-74.6373,-11.7517],[-74.6391,-11.7411],[-74.6503,-11.7361],[-74.6422,-11.7014],[-74.6517,-11.6965],[-74.6522,-11.6864],[-74.6755,-11.6723],[-74.6806,-11.6608],[-74.7077,-11.6745],[-74.7209,-11.6647],[-74.7244,-11.6142],[-74.7357,-11.6065],[-74.7618,-11.612],[-74.7662,-11.5985],[-74.7869,-11.6033],[-74.7971,-11.5913],[-74.8058,-11.5948],[-74.8097,-11.5868],[-74.8201,-11.5904],[-74.8326,-11.5748],[-74.838,-11.5774],[-74.8492,-11.5627],[-74.8581,-11.5623],[-74.859,-11.5524],[-74.9105,-11.5283],[-74.9202,-11.5305],[-74.9256,-11.5451],[-74.9331,-11.5472],[-74.9326,-11.5562],[-74.9093,-11.5677],[-74.9131,-11.5839],[-74.9036,-11.5886],[-74.8982,-11.6455],[-74.8919,-11.6517],[-74.8817,-11.6484],[-74.8769,-11.6574],[-74.8858,-11.6659],[-74.8866,-11.6776],[-74.8984,-11.6851],[-74.9148,-11.6814],[-74.9388,-11.688],[-74.9454,-11.7023],[-74.9416,-11.7213],[-74.9577,-11.7539],[-74.9599,-11.7796],[-74.9798,-11.7834],[-74.9852,-11.7979],[-74.9955,-11.8035],[-74.9933,-11.8163],[-75.0207,-11.8252],[-75.0626,-11.8884],[-75.0833,-11.8533],[-75.0976,-11.8626],[-75.1093,-11.8623],[-75.123,-11.8442],[-75.1603,-11.8201],[-75.1659,-11.8029],[-75.1793,-11.7932],[-75.1995,-11.7912],[-75.214,-11.8039],[-75.2283,-11.8062],[-75.2381,-11.806],[-75.2506,-11.7943],[-75.2748,-11.7631],[-75.268,-11.7437],[-75.2541,-11.7369],[-75.2469,-11.7398],[-75.2388,-11.723],[-75.2381,-11.6939],[-75.2444,-11.6925],[-75.2497,-11.6718],[-75.27,-11.6654],[-75.2968,-11.6951],[-75.3055,-11.6752],[-75.3268,-11.6848],[-75.3358,-11.6704],[-75.3484,-11.6705],[-75.3624,-11.6532],[-75.37,-11.6609],[-75.3808,-11.6538],[-75.3884,-11.6566],[-75.3993,-11.6416],[-75.417,-11.6521],[-75.4251,-11.6504],[-75.4322,-11.6612],[-75.4543,-11.6397],[-75.4616,-11.6428],[-75.4721,-11.6325],[-75.4924,-11.644],[-75.5048,-11.6283],[-75.5116,-11.6303],[-75.522,-11.6165],[-75.5406,-11.6103],[-75.5465,-11.5998],[-75.5561,-11.6004],[-75.5748,-11.5814],[-75.5813,-11.5949],[-75.5976,-11.5776],[-75.6239,-11.589],[-75.6333,-11.5797],[-75.6445,-11.5788],[-75.6472,-11.569],[-75.6592,-11.5736],[-75.6632,-11.5639],[-75.6727,-11.568],[-75.6899,-11.5562],[-75.7011,-11.5561],[-75.711,-11.5658],[-75.7175,-11.5432],[-75.7266,-11.5368],[-75.7262,-11.5251],[-75.7349,-11.5219],[-75.749,-11.5414],[-75.772,-11.5364],[-75.7905,-11.5456],[-75.8146,-11.5475],[-75.8444,-11.517],[-75.8284,-11.5026],[-75.841,-11.4735],[-75.8537,-11.4733],[-75.8653,-11.4629],[-75.8734,-11.467],[-75.8833,-11.4587],[-75.892,-11.4603],[-75.8957,-11.4531],[-75.8834,-11.4511],[-75.8851,-11.4351],[-75.8543,-11.4219],[-75.8519,-11.407],[-75.8358,-11.3995],[-75.8545,-11.39],[-75.8335,-11.3818],[-75.8376,-11.3613],[-75.8316,-11.349],[-75.8225,-11.3463],[-75.8172,-11.331],[-75.8308,-11.3215],[-75.8571,-11.3267],[-75.8548,-11.3143],[-75.8628,-11.3119],[-75.8551,-11.3003],[-75.8775,-11.2825],[-75.8737,-11.2751],[-75.8944,-11.272],[-75.8771,-11.2584],[-75.8905,-11.2412],[-75.892,-11.2266],[-75.9039,-11.2222],[-75.9053,-11.2146],[-75.8986,-11.2061],[-75.8796,-11.1999],[-75.8973,-11.1855],[-75.8965,-11.1659],[-75.8844,-11.1571],[-75.9054,-11.128],[-75.8868,-11.1098],[-75.8939,-11.0953],[-75.9105,-11.0885],[-75.8949,-11.07],[-75.8822,-11.0674],[-75.8781,-11.0499],[-75.8852,-11.0373],[-75.8917,-11.0479],[-75.897,-11.046],[-75.908,-11.0183],[-75.9309,-10.9974],[-75.9324,-10.9712],[-75.952,-10.9616],[-75.9672,-10.9311],[-75.9778,-10.931],[-75.9786,-10.9079],[-75.9934,-10.8859],[-75.9783,-10.8817],[-75.973,-10.8729],[-75.9782,-10.8659],[-75.958,-10.8547],[-75.9578,-10.8486],[-75.9715,-10.8424],[-76.0286,-10.7785],[-76.0413,-10.7732],[-76.0499,-10.7485]]],"rios":[[[-74.6084,-13.4141],[-74.5676,-13.4413],[-74.4664,-13.4493],[-74.4379,-13.4681],[-74.4168,-13.4559],[-74.4131,-13.4396],[-74.4021,-13.4342],[-74.3946,-13.4448],[-74.3827,-13.4319],[-74.3651,-13.3842],[-74.341,-13.3565],[-74.3523,-13.3164],[-74.3408,-13.3185],[-74.3375,-13.2959],[-74.3573,-13.2536],[-74.3539,-13.239],[-74.3674,-13.2339],[-74.3656,-13.2224],[-74.3849,-13.2021],[-74.3825,-13.1844],[-74.3985,-13.1608],[-74.389,-13.1523],[-74.3887,-13.1297],[-74.4104,-13.1207],[-74.4125,-13.0935],[-74.3862,-13.0293],[-74.368,-13.0209],[-74.341,-13.0271],[-74.3112,-13.0608],[-74.2798,-13.074],[-74.27,-13.066],[-74.2693,-13.0247],[-74.2971,-12.9686],[-74.296,-12.9361],[-74.3291,-12.9231],[-74.3192,-12.8865],[-74.3341,-12.8523],[-74.3265,-12.8317]],[[-75.0711,-12.8241],[-75.0229,-12.7739],[-74.98,-12.787],[-74.9193,-12.7786],[-74.8974,-12.7869],[-74.8572,-12.778],[-74.8436,-12.7584],[-74.8401,-12.6878],[-74.8483,-12.66],[-74.879,-12.618],[-74.893,-12.5771],[-74.9284,-12.568],[-74.9293,-12.5341]],[[-74.9293,-12.5341],[-74.8853,-12.5161],[-74.8843,-12.5296],[-74.8757,-12.5309],[-74.8381,-12.4973],[-74.8222,-12.4985],[-74.8204,-12.48],[-74.7924,-12.4641],[-74.779,-12.4641],[-74.7505,-12.4852],[-74.7224,-12.4871],[-74.7063,-12.5231],[-74.6914,-12.5228],[-74.6965,-12.5478],[-74.7095,-12.5575],[-74.6884,-12.5731],[-74.6945,-12.5861],[-74.6725,-12.5919],[-74.6146,-12.6715],[-74.5943,-12.6754],[-74.5907,-12.6908],[-74.5486,-12.7154],[-74.5425,-12.745],[-74.5,-12.7704],[-74.5015,-12.7872],[-74.4656,-12.8049],[-74.441,-12.7993],[-74.4041,-12.8122],[-74.3903,-12.808],[-74.3613,-12.8345],[-74.3265,-12.8317]],[[-75.3229,-12.9196],[-75.338,-12.8882],[-75.3322,-12.8654],[-75.2979,-12.8454],[-75.277,-12.7996],[-75.2915,-12.7764],[-75.2918,-12.7566],[-75.2629,-12.7025],[-75.2031,-12.6671],[-75.2152,-12.6185],[-75.21,-12.5817],[-75.1987,-12.5683],[-75.1952,-12.5119],[-75.1488,-12.4149],[-75.1488,-12.3985],[-75.131,-12.3785]],[[-75.131,-12.3785],[-75.1011,-12.3772],[-75.0421,-12.4082],[-75.0212,-12.4399],[-75.0066,-12.4938],[-74.9639,-12.5147],[-74.9509,-12.5111],[-74.9446,-12.5324],[-74.9293,-12.5341]],[[-75.2386,-12.0635],[-75.2314,-12.1178],[-75.2443,-12.1534],[-75.2415,-12.1768],[-75.2073,-12.2495],[-75.1795,-12.2825],[-75.1591,-12.283],[-75.1563,-12.3109],[-75.1305,-12.3286],[-75.1402,-12.3421],[-75.131,-12.3785]],[[-75.6531,-12.1795],[-75.6177,-12.2051],[-75.5911,-12.197],[-75.5563,-12.206],[-75.5038,-12.2496],[-75.4822,-12.2532],[-75.451,-12.2535],[-75.3809,-12.2],[-75.3726,-12.1872],[-75.3806,-12.1577],[-75.4029,-12.1328],[-75.4301,-12.1277],[-75.4487,-12.1074],[-75.4528,-12.0761],[-75.4767,-12.0279],[-75.4782,-12.0039],[-75.4679,-11.9894],[-75.4476,-12.0028],[-75.4372,-12.0245],[-75.3993,-12.0289],[-75.3901,-12.0425],[-75.3638,-12.0513],[-75.3008,-12.0488],[-75.2386,-12.0635]],[[-74.3265,-12.8317],[-74.2935,-12.8268],[-74.2972,-12.801],[-74.2847,-12.7994],[-74.2886,-12.7599],[-74.3124,-12.7373],[-74.3284,-12.7442],[-74.3491,-12.7182],[-74.3408,-12.6902],[-74.3272,-12.6802],[-74.3421,-12.6238],[-74.324,-12.6045],[-74.3633,-12.5943],[-74.3663,-12.5758],[-74.3872,-12.5661],[-74.3843,-12.5448],[-74.4,-12.5246],[-74.3987,-12.5027],[-74.4152,-12.4917],[-74.4016,-12.4675],[-74.4093,-12.4519],[-74.4539,-12.4439],[-74.506,-12.4489],[-74.5217,-12.4368],[-74.5206,-12.4096],[-74.5349,-12.41],[-74.5494,-12.3738],[-74.5646,-12.3609],[-74.5746,-12.3737],[-74.6017,-12.36],[-74.6292,-12.3675],[-74.6295,-12.357],[-74.6642,-12.3271],[-74.6571,-12.3152],[-74.6766,-12.3116],[-74.6732,-12.3029],[-74.6869,-12.2853],[-74.7104,-12.3072],[-74.7589,-12.292],[-74.7678,-12.2967],[-74.7669,-12.2819],[-74.7251,-12.2653],[-74.6981,-12.2321],[-74.711,-12.1947],[-74.6964,-12.1098],[-74.6993,-12.0971],[-74.7258,-12.0817],[-74.7233,-12.0634],[-74.6834,-12.0381],[-74.6792,-12.0183],[-74.6576,-11.9927],[-74.6311,-11.9852],[-74.6128,-11.9879],[-74.6034,-11.9995],[-74.5929,-11.9957],[-74.5938,-11.9868],[-74.572,-11.9847],[-74.567,-11.9975],[-74.5437,-11.9989],[-74.4877,-12.0337],[-74.4804,-12.0266],[-74.4545,-12.0337],[-74.4528,-12.0488],[-74.4426,-12.045],[-74.4333,-12.0698],[-74.4214,-12.0674],[-74.4144,-12.0762],[-74.4196,-12.0933],[-74.4097,-12.1069],[-74.3991,-12.1034],[-74.3631,-12.1381],[-74.3519,-12.1367],[-74.361,-12.1563],[-74.3437,-12.1684],[-74.352,-12.1774],[-74.3448,-12.1949],[-74.334,-12.195],[-74.3298,-12.2111],[-74.3365,-12.2153],[-74.3223,-12.2294],[-74.2914,-12.223],[-74.2842,-12.2406],[-74.2701,-12.2392],[-74.2463,-12.2688],[-74.2182,-12.278],[-74.2184,-12.302],[-74.1881,-12.3031],[-74.1838,-12.3167],[-74.1667,-12.3122],[-74.1471,-12.3244],[-74.1304,-12.3147],[-74.126,-12.3337],[-74.1041,-12.3129],[-74.0976,-12.2838],[-74.0597,-12.2767],[-74.0395,-12.2615],[-73.9996,-12.2835],[-73.9871,-12.2726],[-73.9802,-12.2453]],[[-75.7078,-11.7703],[-75.6891,-11.7915],[-75.6711,-11.7882],[-75.6169,-11.8182],[-75.5995,-11.8135],[-75.5762,-11.7827],[-75.56,-11.7824],[-75.5445,-11.799],[-75.5177,-11.8011],[-75.4987,-11.8246],[-75.4893,-11.8215],[-75.4884,-11.8021],[-75.4591,-11.7969],[-75.446,-11.8047],[-75.4115,-11.841],[-75.4012,-11.874],[-75.3431,-11.9098],[-75.2809,-11.9774],[-75.2642,-11.9828],[-75.2662,-12.0153],[-75.245,-12.0318],[-75.2386,-12.0635]],[[-75.9038,-11.2007],[-75.9228,-11.2199],[-75.9809,-11.2117],[-76.0626,-11.1092],[-76.0754,-11.1073],[-76.0865,-11.0697],[-76.1207,-11.0258],[-76.1993,-10.9708],[-76.2427,-10.9284],[-76.2688,-10.9198]],[[-76.0428,-11.9313],[-76.0395,-11.9175],[-76.0097,-11.9247],[-75.992,-11.944],[-75.9313,-11.9308],[-75.905,-11.9683],[-75.8851,-11.9785],[-75.8432,-11.9779],[-75.8306,-11.9863],[-75.8024,-11.9738],[-75.7708,-11.943],[-75.7387,-11.8848],[-75.7457,-11.847],[-75.7253,-11.8206],[-75.7206,-11.7872],[-75.7078,-11.7703]],[[-76.4093,-10.5851],[-76.4074,-10.5961],[-76.3725,-10.6072],[-76.3593,-10.6507],[-76.3452,-10.6455],[-76.3304,-10.6606],[-76.3066,-10.7366],[-76.3116,-10.7809],[-76.3019,-10.7959],[-76.2799,-10.8043]],[[-76.0628,-11.8589],[-76.0865,-11.8334],[-76.0879,-11.8141],[-76.079,-11.8066],[-76.0987,-11.7565],[-76.1231,-11.7287],[-76.1188,-11.7149],[-76.0583,-11.6333],[-76.0231,-11.6207],[-75.9853,-11.6226],[-75.958,-11.5918],[-75.9575,-11.5693],[-75.9088,-11.5214]],[[-76.3589,-11.1261],[-76.3449,-11.1335],[-76.3288,-11.1866],[-76.3054,-11.2052],[-76.2904,-11.2034],[-76.2828,-11.2122],[-76.2627,-11.2036],[-76.2438,-11.2331],[-76.1912,-11.2239],[-76.1772,-11.2344]],[[-76.2688,-10.9198],[-76.2791,-10.9221],[-76.2767,-10.9505],[-76.2655,-10.9594],[-76.273,-10.9713],[-76.2557,-11.0024],[-76.2597,-11.0276],[-76.2395,-11.0495],[-76.2502,-11.1052],[-76.2141,-11.1511],[-76.2022,-11.15],[-76.2083,-11.1701],[-76.1815,-11.1808],[-76.1931,-11.2012],[-76.1826,-11.2179],[-76.1678,-11.2209],[-76.1772,-11.2344]],[[-76.1772,-11.2344],[-76.165,-11.2708],[-76.1411,-11.2943],[-76.137,-11.3147],[-76.1081,-11.3355],[-76.0747,-11.3976],[-76.039,-11.4013],[-76.0371,-11.4167],[-76.0006,-11.4251],[-75.9676,-11.4556],[-75.9287,-11.5154],[-75.9088,-11.5214]],[[-75.9088,-11.5214],[-75.8957,-11.5241],[-75.8819,-11.5572],[-75.8462,-11.5867],[-75.8374,-11.624],[-75.8202,-11.6295],[-75.8128,-11.6475],[-75.7958,-11.651],[-75.7683,-11.6974],[-75.7523,-11.7028],[-75.7517,-11.7288],[-75.7078,-11.7703]],[[-76.4829,-10.9936],[-76.4659,-10.9922],[-76.4612,-11.0109],[-76.4784,-11.041],[-76.4487,-11.0487],[-76.4217,-11.0704],[-76.4204,-11.0887],[-76.4035,-11.089],[-76.3589,-11.1261]],[[-76.2799,-10.8043],[-76.2627,-10.838],[-76.2688,-10.9198]],[[-75.0388,-13.0764],[-75.0891,-13.0282],[-75.0856,-12.9918],[-75.112,-12.8946],[-75.1007,-12.8747],[-75.0993,-12.8449],[-75.0711,-12.8241]]],"grillas":{"CHIRPS v2":{"lon0":-76.825,"lat0":-10.375,"d":0.05,"nx":63,"ny":68,"v":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,980,1045,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,931,982,1041,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,924,959,1016,1094,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,779,-1,-1,855,877,909,959,1028,955,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,776,826,872,836,863,899,952,1008,946,969,990,992,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,778,833,812,845,865,900,944,880,898,895,923,913,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,750,786,774,791,826,855,871,816,833,845,864,864,758,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,762,746,760,789,819,832,782,796,804,817,827,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,749,718,727,751,782,804,756,774,785,868,867,763,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,738,718,737,751,779,818,758,768,792,929,931,985,814,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,688,726,735,761,806,735,751,756,803,801,759,759,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,680,716,718,744,780,713,724,738,823,823,805,745,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,667,704,720,741,772,700,707,721,779,781,768,706,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,669,703,714,729,741,681,692,704,737,749,695,689,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,692,705,723,737,738,744,754,793,810,735,734,758,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,650,678,702,718,705,715,723,725,743,699,720,742,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,670,685,702,693,703,712,705,726,689,701,733,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,660,671,690,674,693,698,694,709,673,695,743,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,658,672,670,684,698,686,685,625,632,705,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,651,679,693,707,735,720,723,662,607,638,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,674,-1,709,728,711,706,654,634,650,676,698,659,679,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1256,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,707,711,711,714,682,680,690,702,705,660,678,701,735,763,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1173,1245,1309,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,667,693,729,744,730,730,743,730,721,675,682,701,735,755,705,745,790,-1,-1,-1,-1,-1,-1,-1,-1,-1,1180,1216,1271,1216,1274,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,650,695,737,761,745,749,754,737,713,668,671,691,720,742,690,729,780,862,991,-1,-1,-1,-1,-1,-1,1079,1155,1194,1228,1169,1230,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,667,730,750,793,781,784,751,717,686,688,712,745,765,736,761,812,878,1017,-1,-1,-1,-1,-1,-1,1241,1233,1244,1282,1213,1246,1347,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,759,779,851,844,846,785,736,708,701,722,750,773,744,771,818,867,996,944,1021,-1,-1,-1,1342,1359,1242,1244,1302,1233,1223,1279,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,760,861,877,889,789,753,721,720,738,770,792,746,782,818,855,957,898,965,1060,1071,1165,1269,1288,1190,1202,1270,1209,1182,1215,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,750,846,861,877,781,750,725,727,745,777,795,750,780,808,839,929,875,936,1026,1044,1139,1231,1246,1161,1167,1228,1169,1141,1184,1209,1295,1320,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,764,796,816,761,737,724,721,740,771,787,753,774,797,823,848,795,847,921,934,1031,1069,1088,1053,1064,1103,1047,1051,1092,1116,1195,1222,1253,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,725,718,713,743,781,804,773,794,812,830,843,819,858,924,941,1013,1055,1070,1055,1057,1102,1062,1066,1120,1138,1223,1232,1259,1406,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,723,717,744,777,802,773,795,809,819,830,809,846,912,923,995,1038,1045,1030,1031,1079,1038,1047,1092,1115,1205,1216,1248,1389,1575,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,756,791,811,783,783,798,805,818,793,816,847,861,904,909,918,950,978,1020,977,1014,1059,1082,1183,1187,1215,1327,1508,1550,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,768,819,839,792,793,802,799,804,783,804,822,835,883,881,893,920,949,993,956,989,1056,1072,1156,1169,1196,1300,1452,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,763,818,835,797,797,804,798,799,774,788,807,817,863,866,876,906,935,979,946,978,1039,1063,1134,1154,1183,1284,1435,1492,-1,-1,1730,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,829,842,833,825,833,826,827,814,817,839,854,901,913,921,954,975,1019,978,1006,1059,1079,1162,1164,1187,1303,1429,1485,1478,1641,1667,1788,1860,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,824,836,833,816,832,824,827,814,815,827,839,873,883,893,925,952,997,959,991,1038,1063,1137,1116,1127,1254,1393,1442,1405,1559,1577,1719,1833,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,794,829,842,833,832,834,826,823,815,809,814,816,852,860,863,894,933,983,938,967,1022,1045,1127,1111,1129,1244,1368,1426,1394,1545,1565,1719,1835,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,794,820,827,808,818,821,831,838,819,804,819,817,847,847,853,874,911,965,919,955,1001,1025,1077,1042,1068,1155,1254,1308,1280,1431,1454,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,816,830,802,802,810,821,822,807,781,793,794,832,810,819,843,887,915,870,916,945,963,1029,969,995,1073,1161,1195,1170,1306,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,847,859,845,847,857,863,873,863,845,851,854,884,866,873,891,938,972,910,950,988,1013,1066,990,1011,1081,1178,1220,1164,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,849,865,860,865,875,874,872,865,873,863,868,884,892,898,911,926,979,929,927,949,972,1024,948,978,1020,1091,1132,1082,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,846,861,858,854,858,861,856,856,854,861,868,885,885,889,897,928,935,877,912,925,942,978,902,929,982,1018,1061,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,831,829,835,843,836,842,833,850,847,854,872,874,880,884,896,906,850,877,883,889,920,850,875,902,941,972,899,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,822,833,836,848,846,841,835,850,844,848,866,875,874,884,890,908,852,874,864,874,887,825,842,876,898,936,861,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,837,868,876,887,886,899,896,892,908,906,917,909,902,887,901,918,849,893,886,886,910,832,844,877,886,914,858,939,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,860,866,880,896,908,901,905,916,920,910,900,895,878,868,894,827,856,849,852,869,789,801,811,822,852,800,881,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,886,906,897,900,926,931,922,891,894,890,874,886,811,827,836,828,843,748,750,762,785,805,748,839,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,892,-1,-1,904,921,922,924,908,898,894,876,885,805,815,831,827,815,726,726,723,737,759,695,765,792,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,865,879,899,881,881,873,866,857,785,788,795,787,796,703,699,696,700,712,643,690,719,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,925,954,902,897,887,876,868,791,796,799,784,788,705,699,693,697,706,677,726,752,852,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,950,898,891,886,885,896,813,797,799,787,809,712,710,677,674,680,655,701,719,785,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,896,884,895,894,932,848,824,826,814,813,731,722,691,684,680,645,666,698,757,839,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,894,-1,896,924,846,828,827,811,815,731,717,689,688,676,640,667,684,738,810,808,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,935,943,869,875,860,842,848,760,744,723,695,685,651,676,688,743,796,798,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,956,867,873,891,862,861,796,780,753,741,736,728,764,777,822,856,902,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,860,871,885,867,865,794,778,753,747,742,731,768,779,823,855,876,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,876,882,907,899,884,800,784,763,753,744,764,-1,-1,841,875,885,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,873,878,-1,879,882,805,796,785,770,770,781,-1,-1,-1,878,885,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,857,783,776,769,771,767,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},"CHIRPS v3":{"lon0":-76.825,"lat0":-10.375,"d":0.05,"nx":63,"ny":68,"v":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,909,902,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,887,926,947,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,893,935,985,1087,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,646,-1,-1,839,863,880,920,1022,1013,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,675,732,812,839,845,843,850,861,874,925,999,1249,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,685,773,848,840,835,821,802,808,864,949,1176,1234,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,685,737,780,798,826,845,864,831,832,897,1087,1138,1132,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,753,792,805,822,843,864,827,803,812,965,1031,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,750,788,788,802,818,799,801,801,816,938,981,991,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,740,781,809,811,808,793,796,798,816,929,962,970,1053,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,783,798,816,813,804,822,831,852,869,871,866,698,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,757,772,801,806,807,815,821,844,852,853,848,692,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,748,761,775,814,821,809,805,827,823,835,835,696,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,697,698,764,797,803,809,806,808,785,780,773,707,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,666,729,773,780,801,787,780,773,773,756,690,646,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,666,686,786,811,799,788,769,756,750,734,675,622,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,763,898,836,776,775,763,727,730,721,643,606,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,810,902,850,795,774,761,719,725,708,643,627,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,818,817,797,775,734,723,702,674,668,680,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,777,749,629,662,679,675,648,595,617,640,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,686,-1,657,688,689,656,564,569,609,610,609,590,581,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1270,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,638,694,697,668,630,594,608,609,619,618,612,605,646,669,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1206,1249,1308,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,606,666,716,728,742,648,643,633,649,657,651,653,665,665,658,680,701,-1,-1,-1,-1,-1,-1,-1,-1,-1,1122,1140,1174,1251,1299,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,617,683,735,760,773,696,689,682,677,682,674,675,667,645,632,669,706,754,822,-1,-1,-1,-1,-1,-1,1080,1100,1136,1160,1201,1222,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,725,721,746,811,738,716,717,691,695,681,669,663,631,619,658,692,737,790,-1,-1,-1,-1,-1,-1,1094,1103,1131,1143,1148,1174,1220,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,756,786,840,808,761,754,729,709,705,694,681,653,642,668,689,724,757,806,904,-1,-1,-1,1123,1132,1115,1090,1119,1062,1068,1093,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,835,857,833,799,775,736,719,722,709,708,684,664,679,687,695,714,749,857,939,1015,1070,1118,1121,1088,1062,1072,1015,1005,1024,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,845,825,814,796,774,754,734,739,740,742,718,681,692,698,700,716,743,787,885,966,1016,1058,1041,999,990,997,939,935,957,1058,1134,1242,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,914,857,834,802,782,776,761,765,772,751,709,715,715,739,754,778,783,818,876,886,917,908,876,853,857,902,914,949,995,1075,1178,1277,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,804,803,788,774,780,778,737,716,716,736,745,767,779,812,852,831,847,849,847,837,833,876,886,927,968,1044,1153,1246,1349,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,817,807,772,777,770,732,723,720,733,728,734,762,794,820,785,785,784,792,810,801,849,871,909,961,1041,1138,1224,1330,1451,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,854,847,846,777,765,752,737,718,708,727,764,775,712,720,717,736,754,757,812,849,902,963,1050,1161,1233,1312,1433,1696,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,889,882,873,804,801,784,749,710,682,701,742,759,706,712,682,680,700,729,779,824,881,959,1061,1148,1223,1309,1410,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,921,911,897,848,851,831,771,730,707,710,724,749,710,725,684,664,674,695,751,820,895,985,1069,1151,1243,1309,1394,1633,-1,-1,1995,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,914,908,896,904,883,831,780,743,710,728,735,747,709,642,642,668,666,725,828,942,1035,1106,1177,1253,1305,1391,1619,1743,1853,1970,2075,2195,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,917,903,899,907,877,830,781,753,710,716,740,782,719,617,606,638,645,731,877,1033,1117,1169,1221,1246,1287,1360,1567,1701,1814,1942,2054,2173,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,904,893,894,891,891,872,821,795,785,721,724,744,770,728,654,639,648,696,806,999,1192,1246,1233,1228,1220,1231,1317,1508,1651,1751,1877,2043,2150,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,830,832,839,887,882,860,824,815,805,754,755,758,772,736,702,710,724,787,904,1119,1316,1334,1249,1196,1198,1216,1278,1486,1568,1698,1785,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,811,821,871,863,851,843,839,838,791,788,771,753,740,718,761,815,890,979,1128,1276,1248,1107,1072,1102,1151,1200,1351,1418,1561,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,797,809,852,850,855,869,885,872,854,832,803,771,749,742,795,822,879,961,1058,1057,976,883,934,1016,1051,1085,1204,1269,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,808,794,834,832,847,874,917,907,897,869,861,859,854,844,842,862,896,967,997,958,876,837,897,945,1025,1036,1081,1166,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,787,784,820,815,807,827,881,889,881,868,879,896,903,892,878,873,886,922,921,900,881,877,903,911,933,965,989,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,770,780,768,739,727,768,819,852,874,912,947,936,935,921,897,893,887,898,850,843,863,899,876,860,873,912,955,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,669,692,698,693,671,674,746,821,884,943,965,975,962,976,948,934,914,895,852,799,807,832,769,744,743,742,769,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,648,676,687,693,670,676,750,818,901,967,1006,995,972,956,937,918,888,869,814,770,775,778,718,689,687,704,714,764,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,674,692,698,722,733,790,826,903,960,993,990,960,943,916,897,872,837,779,759,770,762,692,632,618,634,657,717,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,747,768,809,840,893,942,982,974,964,923,911,892,860,813,768,745,754,744,699,633,589,576,614,692,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,768,-1,-1,841,880,920,964,960,939,929,913,900,866,863,819,755,731,710,676,627,584,556,608,691,749,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,870,898,944,937,918,903,905,893,876,853,828,779,735,692,686,663,629,607,660,730,783,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,936,942,931,917,906,895,882,865,844,814,777,741,690,703,694,670,648,694,771,842,770,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,972,956,942,921,895,882,848,828,815,782,759,727,719,724,695,667,669,749,837,784,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,947,949,953,934,911,856,821,802,791,768,754,726,725,699,663,667,702,741,750,710,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,954,-1,969,960,894,855,844,838,812,799,745,738,740,682,675,692,724,732,742,712,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,968,962,930,906,882,856,833,825,779,746,773,712,697,702,729,745,761,756,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,958,930,925,902,875,848,841,811,772,783,737,721,728,778,789,783,791,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,977,991,982,898,905,900,870,831,860,883,878,896,905,927,902,836,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,965,987,1003,924,916,930,913,886,904,908,931,-1,-1,938,914,858,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,975,1003,-1,977,958,967,963,974,979,960,957,-1,-1,-1,924,897,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1003,1023,1017,1023,1017,991,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]}},"estaciones":[{"id":"472D9030","nombre":"Marcapomacocha","lat":-11.40443,"lon":-76.32508,"alt":4443.0,"nota":"","meses":88,"clim":{"Estación":[151.88,145.4,178.66,81.29,42.9,11.39,8.74,11.0,48.2,68.66,86.62,123.41],"CHIRPS v2":[74.68,126.98,124.29,49.18,15.33,11.92,9.72,23.78,31.66,49.51,63.92,99.42],"CHIRPS v3":[118.7,149.5,156.4,78.3,23.2,11.6,8.1,23.7,48.1,78.4,89.0,127.9],"PISCOp v3":[169.44,137.23,160.31,78.8,26.48,5.53,7.32,13.75,50.38,52.9,107.0,152.63]},"anual":{"Estación":958.1560000000001,"CHIRPS v2":680.369,"CHIRPS v3":912.7579999999999},"mensual":{"CHIRPS v2":{"kge":0.4999,"sesgo":-28.932,"r":0.7763},"CHIRPS v3":{"kge":0.7778,"sesgo":-4.549,"r":0.8216}},"diario":{"CHIRPS v2":{"pod":0.504,"far":0.3325,"csi":0.4028,"r":0.2727},"CHIRPS v3 SAT":{"pod":0.6806,"far":0.3348,"csi":0.5069,"r":0.4137},"CHIRPS v3 RNL":{"pod":0.8171,"far":0.3838,"csi":0.5415,"r":0.4334}}},{"id":"110037","nombre":"Cerro de Pasco","lat":-10.69341,"lon":-76.26421,"alt":4357.0,"nota":"Años 2019–2022 en revisión; se comparan los meses aceptados.","meses":55,"clim":{"Estación":[140.16,167.68,154.22,89.22,58.0,13.62,7.94,15.75,34.95,90.02,127.58,127.4],"CHIRPS v2":[129.54,173.98,200.16,88.29,53.9,12.74,14.94,26.93,35.53,99.91,118.67,128.63],"CHIRPS v3":[166.1,125.2,186.7,109.2,43.3,11.5,13.3,22.9,30.1,83.3,155.6,116.0],"PISCOp v3":[151.19,158.78,140.9,89.09,39.98,10.21,10.94,23.53,32.3,114.21,124.22,112.58]},"anual":{"Estación":1026.545,"CHIRPS v2":1083.216,"CHIRPS v3":1063.383},"mensual":{"CHIRPS v2":{"kge":0.8123,"sesgo":5.9387,"r":0.8249},"CHIRPS v3":{"kge":0.7552,"sesgo":3.8232,"r":0.7688}},"diario":{"CHIRPS v2":{"pod":0.4673,"far":0.3397,"csi":0.3767,"r":0.233},"CHIRPS v3 SAT":{"pod":0.5956,"far":0.3168,"csi":0.4667,"r":0.3011},"CHIRPS v3 RNL":{"pod":0.7735,"far":0.3622,"csi":0.5374,"r":0.3443}}},{"id":"111046","nombre":"La Oroya","lat":-11.57177,"lon":-75.95762,"alt":3842.0,"nota":"","meses":101,"clim":{"Estación":[115.21,118.28,121.52,52.5,42.25,11.9,8.16,11.12,31.81,52.73,66.02,101.71],"CHIRPS v2":[69.56,98.46,97.33,50.66,19.81,17.66,14.88,24.86,40.24,65.53,64.54,91.96],"CHIRPS v3":[73.1,83.9,72.2,46.1,25.2,8.0,11.9,19.0,30.5,63.9,53.1,77.8],"PISCOp v3":[117.91,114.82,117.62,50.8,32.46,11.13,6.85,14.68,31.51,60.67,63.87,95.7]},"anual":{"Estación":733.212,"CHIRPS v2":655.4720000000001,"CHIRPS v3":564.7280000000001},"mensual":{"CHIRPS v2":{"kge":0.5487,"sesgo":-10.652,"r":0.6956},"CHIRPS v3":{"kge":0.4845,"sesgo":-22.6495,"r":0.7026}},"diario":{"CHIRPS v2":{"pod":0.4889,"far":0.4179,"csi":0.3619,"r":0.237},"CHIRPS v3 SAT":{"pod":0.5444,"far":0.3951,"csi":0.4016,"r":0.3016},"CHIRPS v3 RNL":{"pod":0.7032,"far":0.4503,"csi":0.4461,"r":0.3213}}},{"id":"111005","nombre":"Jauja","lat":-11.78663,"lon":-75.48687,"alt":3363.0,"nota":"","meses":96,"clim":{"Estación":[139.17,136.6,130.15,45.02,24.65,2.82,2.5,2.9,25.9,44.68,74.3,89.1],"CHIRPS v2":[110.03,127.79,130.11,53.98,9.8,9.24,3.1,13.68,28.77,62.39,71.81,98.06],"CHIRPS v3":[99.8,102.0,99.0,49.3,13.5,7.6,2.2,9.5,26.0,46.1,62.7,82.9],"PISCOp v3":[145.71,149.34,133.49,54.85,16.48,3.62,2.4,4.69,24.45,46.72,78.1,103.65]},"anual":{"Estación":717.7829999999999,"CHIRPS v2":718.7490000000001,"CHIRPS v3":600.7},"mensual":{"CHIRPS v2":{"kge":0.8106,"sesgo":-0.7496,"r":0.9017},"CHIRPS v3":{"kge":0.6513,"sesgo":-16.9569,"r":0.8755}},"diario":{"CHIRPS v2":{"pod":0.4705,"far":0.4503,"csi":0.3396,"r":0.2183},"CHIRPS v3 SAT":{"pod":0.5856,"far":0.3938,"csi":0.4242,"r":0.2976},"CHIRPS v3 RNL":{"pod":0.757,"far":0.439,"csi":0.4754,"r":0.3493}}},{"id":"112056","nombre":"Huayao","lat":-12.0402,"lon":-75.32049,"alt":3321.0,"nota":"","meses":94,"clim":{"Estación":[123.11,113.24,121.8,56.05,20.67,6.8,3.11,11.78,32.89,44.55,61.62,100.28],"CHIRPS v2":[127.55,131.2,144.16,72.4,23.43,4.51,7.52,27.67,49.77,66.15,66.54,104.26],"CHIRPS v3":[119.8,115.4,116.1,70.8,18.2,7.5,4.6,15.5,40.4,59.8,61.9,101.9],"PISCOp v3":[134.71,135.9,112.4,58.14,19.25,5.71,3.01,14.55,33.52,49.69,58.25,92.37]},"anual":{"Estación":695.913,"CHIRPS v2":825.159,"CHIRPS v3":731.6520000000002},"mensual":{"CHIRPS v2":{"kge":0.7683,"sesgo":18.5751,"r":0.8818},"CHIRPS v3":{"kge":0.8406,"sesgo":5.0359,"r":0.8904}},"diario":{"CHIRPS v2":{"pod":0.4581,"far":0.5119,"csi":0.3095,"r":0.1498},"CHIRPS v3 SAT":{"pod":0.6861,"far":0.4315,"csi":0.4512,"r":0.314},"CHIRPS v3 RNL":{"pod":0.8064,"far":0.4973,"csi":0.4485,"r":0.3433}}}],"historicas":[{"nombre":"Acobamba","lat":-12.84361,"lon":-74.5616},{"nombre":"Acostambo","lat":-12.36079,"lon":-75.05725},{"nombre":"Carhuacayan","lat":-11.20267,"lon":-76.28505},{"nombre":"Huancalpi","lat":-12.58029,"lon":-75.24179},{"nombre":"Ingenio","lat":-11.87521,"lon":-75.29665},{"nombre":"Lircay","lat":-12.9815,"lon":-74.7181},{"nombre":"Salcabamba","lat":-12.204,"lon":-74.7794},{"nombre":"Santa Ana","lat":-12.00955,"lon":-75.22158},{"nombre":"Viques","lat":-12.15603,"lon":-75.2283},{"nombre":"Yantac","lat":-11.34583,"lon":-76.40453}],"igp":{"nombre":"IGP Huancayo","lat":-12.0401,"lon":-75.32049},"correccion":[{"escenario":"sin estación (LOO)","producto":"CHIRPS v2","metodo":"crudo","n":5,"kge":0.768,"sesgo":13.0},{"escenario":"sin estación (LOO)","producto":"CHIRPS v2","metodo":"red","n":5,"kge":0.635,"sesgo":18.7},{"escenario":"sin estación (LOO)","producto":"CHIRPS v2","metodo":"idw","n":5,"kge":0.676,"sesgo":16.5},{"escenario":"con estación (temporal)","producto":"CHIRPS v2","metodo":"crudo","n":5,"kge":0.746,"sesgo":14.5},{"escenario":"con estación (temporal)","producto":"CHIRPS v2","metodo":"local_2017_2020","n":5,"kge":0.769,"sesgo":9.5},{"escenario":"con estación (histórica)","producto":"CHIRPS v2","metodo":"crudo","n":2,"kge":0.789,"sesgo":9.7},{"escenario":"con estación (histórica)","producto":"CHIRPS v2","metodo":"local_historico","n":2,"kge":0.787,"sesgo":5.6},{"escenario":"sin estación (LOO)","producto":"CHIRPS v3","metodo":"crudo","n":5,"kge":0.755,"sesgo":10.6},{"escenario":"sin estación (LOO)","producto":"CHIRPS v3","metodo":"red","n":5,"kge":0.748,"sesgo":14.3},{"escenario":"sin estación (LOO)","producto":"CHIRPS v3","metodo":"idw","n":5,"kge":0.659,"sesgo":18.3},{"escenario":"con estación (temporal)","producto":"CHIRPS v3","metodo":"crudo","n":5,"kge":0.728,"sesgo":12.9},{"escenario":"con estación (temporal)","producto":"CHIRPS v3","metodo":"local_2017_2020","n":5,"kge":0.738,"sesgo":10.6},{"escenario":"con estación (histórica)","producto":"CHIRPS v3","metodo":"crudo","n":2,"kge":0.746,"sesgo":11.0},{"escenario":"con estación (histórica)","producto":"CHIRPS v3","metodo":"local_historico","n":2,"kge":0.73,"sesgo":9.6}],"pixeles":{"CHIRPS v2":{"pixeles":1147,"km":5.4,"frac1200":0.077,"media":884,"max":1860},"CHIRPS v3":{"pixeles":1147,"km":5.4,"frac1200":0.068,"media":865,"max":2195}}}</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById("datos").textContent);
+// ---------- versión en inglés (?lang=en) ----------
+const I18N = {
+  "Lluvia satelital en el Mantaro": "Satellite rainfall in the Mantaro",
+  "M&T · Caso 3": "M&T · Case 3",
+  "Lluvia satelital frente a estaciones en la cuenca del Mantaro": "Satellite rainfall versus stations in the Mantaro basin",
+  "2017–2025 · CHIRPS v2 y v3": "2017–2025 · CHIRPS v2 and v3",
+  "Controles": "Controls",
+  "Producto satelital": "Satellite product",
+  "Versión 3 publicada en 2026; la 2 es la más usada en estudios del Perú.": "Version 3 was released in 2026; version 2 is the most widely used in studies of Peru.",
+  "Estación SENAMHI": "SENAMHI station",
+  "También puedes hacer clic en una estación del mapa o en una fila del tablero.": "You can also click a station on the map or a row in the dashboard.",
+  "Capa del mapa": "Map layer",
+  "Lluvia anual": "Annual rainfall",
+  "Medida de la corrección": "Correction metric",
+  "Sesgo": "Bias",
+  "Mostrar PISCOp v3 en el ciclo anual (interpolación de estaciones, no satelital)": "Show PISCOp v3 in the annual cycle (station interpolation, not satellite)",
+  "Datos: CHIRPS (dominio público), SENAMHI, IGP y ANA. Las series de SENAMHI no se incluyen; la app solo muestra promedios y métricas.": "Data: CHIRPS (public domain), SENAMHI, IGP and ANA. The SENAMHI series are not included; the app only shows averages and metrics.",
+  "Mapa": "Map",
+  "Estación": "Station",
+  "Tablero": "Dashboard",
+  "Corrección": "Correction",
+  "Método y fuentes": "Method and sources",
+  "Mapa de lluvia de la cuenca del Mantaro": "Rainfall map of the Mantaro basin",
+  "Ubicación del ámbito en el Perú": "Location of the study area in Peru",
+  "SENAMHI con serie reciente": "SENAMHI with recent series",
+  "SENAMHI solo histórica": "SENAMHI historical only",
+  "Ríos (ANA)": "Rivers (ANA)",
+  "Ciclo anual, mm por mes": "Annual cycle, mm per month",
+  "Días de lluvia (≥ 1 mm) en diario": "Rain days (≥ 1 mm), daily data",
+  "Detectados: días con lluvia en la estación que el satélite también marca. Falsas alarmas: días que el satélite marca y la estación no. SAT y RNL son las dos formas en que v3 reparte la lluvia entre los días.": "Detected: rain days at the station that the satellite also flags. False alarms: days the satellite flags and the station does not. SAT and RNL are the two ways v3 distributes rainfall across the days.",
+  "Tablero de las cinco estaciones": "Dashboard of the five stations",
+  "Cuanto más oscura la celda, mejor el valor. La columna del producto elegido queda enmarcada.": "The darker the cell, the better the value. The column of the selected product is outlined.",
+  "Un factor por mes del año (estación ÷ satélite) multiplica la lluvia del producto. Siempre se evalúa con meses o estaciones que no entraron en el cálculo del factor.": "One factor per calendar month (station ÷ satellite) multiplies the product's rainfall. It is always evaluated with months or stations left out of the factor calculation.",
+  "Comparación": "Comparison",
+  "Cada estación se compara con el píxel de CHIRPS que la contiene, en los mismos meses o días. KGE resume ajuste, sesgo y variabilidad (1 es perfecto). El sesgo es la diferencia del total en porcentaje.": "Each station is compared with the CHIRPS pixel that contains it, over the same months or days. KGE summarises fit, bias and variability (1 is perfect). Bias is the difference in the total, as a percentage.",
+  "Control de calidad": "Quality control",
+  "Las series de SENAMHI pasaron por revisión de lecturas, doble masa y faltantes antes de comparar. En Cerro de Pasco, los años 2019–2022 quedan en revisión.": "The SENAMHI series went through checks of readings, double mass and missing data before comparison. At Cerro de Pasco, the years 2019–2022 remain under review.",
+  "Concordancia, no validación": "Agreement, not validation",
+  "CHIRPS incorpora estaciones en su cálculo, probablemente algunas de SENAMHI. La estación automática del IGP en Huancayo sirve como contraste instrumental.": "CHIRPS incorporates stations in its calculation, probably including some from SENAMHI. The IGP automatic station at Huancayo serves as an instrumental cross-check.",
+  "CHIRPS v2.0: Funk et al. 2015, Scientific Data 2, 150066, doi:10.1038/sdata.2015.66. Dominio público.": "CHIRPS v2.0: Funk et al. 2015, Scientific Data 2, 150066, doi:10.1038/sdata.2015.66. Public domain.",
+  "CHIRPS v3.0: Funk et al. 2026, Scientific Data, doi:10.1038/s41597-026-07096-4. Dominio público. Climate Hazards Center, UC Santa Barbara.": "CHIRPS v3.0: Funk et al. 2026, Scientific Data, doi:10.1038/s41597-026-07096-4. Public domain. Climate Hazards Center, UC Santa Barbara.",
+  "IGP, Laboratorio de Microfísica Atmosférica y Radiación (LAMAR), EMA del Observatorio de Huancayo, datosabiertos.gob.pe. Open Data Commons Attribution License.": "IGP, Laboratorio de Microfísica Atmosférica y Radiación (LAMAR), automatic weather station (EMA) at the Huancayo Observatory, datosabiertos.gob.pe. Open Data Commons Attribution License.",
+  "PISCOp v3: Gutierrez y Lavado-Casimiro 2026, doi:10.6084/m9.figshare.32411886.v1. GPL 3.0+.": "PISCOp v3: Gutierrez and Lavado-Casimiro 2026, doi:10.6084/m9.figshare.32411886.v1. GPL 3.0+.",
+  "ANA: cuenca 4996 y red de ríos.": "ANA: basin 4996 and river network.",
+  "Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).": "Outline of Peru in the location map: Natural Earth (public domain).",
+  "Elaboración: M&T. Mapas & Teledetección · Modelos & Tendencias.": "Prepared by: M&T.",
+  // textos que arma el JS
+  "estaciones SENAMHI, una por píxel": "SENAMHI stations, one per pixel",
+  "de lado por píxel": "on each side of a pixel",
+  "de la cuenca con más de 1 200 mm y sin estaciones": "of the basin with more than 1,200 mm and no stations",
+  "Diferencia de lluvia anual, CHIRPS v3 menos v2, mm": "Annual rainfall difference, CHIRPS v3 minus v2, mm",
+  "Dónde cambia la lluvia entre versiones": "Where rainfall changes between versions",
+  "Tonos verdes: v3 da más lluvia que v2; tonos ocres: menos. Pasa el cursor sobre un píxel para ver los dos valores.": "Green tones: v3 gives more rainfall than v2; ochre tones: less. Hover over a pixel to see both values.",
+  "bueno": "good", "aceptable": "acceptable", "débil": "weak",
+  "subestima": "underestimates", "sobrestima": "overestimates",
+  "Años 2019–2022 en revisión; se comparan los meses aceptados.": "Years 2019–2022 under review; only accepted months are compared.",
+  "Lluvia anual estación": "Station annual rainfall",
+  "KGE mensual": "Monthly KGE",
+  "Correlación r": "Correlation r",
+  "Meses comparados": "Months compared",
+  "Días de lluvia detectados y falsas alarmas": "Detected rain days and false alarms",
+  "detect.": "detected",
+  "f. alarma": "false alarms",
+  "Mensual · KGE": "Monthly · KGE",
+  "Mensual · sesgo": "Monthly · bias",
+  "Diario · detectados": "Daily · detected",
+  "Diario · falsas alarmas": "Daily · false alarms",
+  "Sin corregir": "Uncorrected",
+  "Factor común de las vecinas": "Common factor from neighbours",
+  "Factor de las vecinas por distancia": "Neighbours' factor by distance",
+  "Factor de la propia estación, 2017–2020": "On-site station factor, 2017–2020",
+  "Factor de la serie histórica, 2001–2014": "Historical series factor, 2001–2014",
+  "Sin estación en el sitio · 5 estaciones, 2017–2025": "No on-site station · 5 stations, 2017–2025",
+  "Con estación propia · evaluado en 2021–2025": "With on-site station · evaluated in 2021–2025",
+  "Con serie histórica · Jauja y Huayao, 2017–2025": "With historical series · Jauja and Huayao, 2017–2025",
+  "Resultado de la corrección": "Correction result",
+  "KGE mediano (más alto es mejor)": "Median KGE (higher is better)",
+  "Sesgo medio sin signo (más bajo es mejor)": "Mean absolute bias (lower is better)",
+  "Sin estación en el sitio": "No on-site station",
+  "Con estación propia": "With on-site station",
+  "Con serie histórica": "With historical series",
+};
+const T = s => EN ? (I18N[s] ?? s) : s;
+if (EN) {
+  document.title = T(document.title);
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest("script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodos = []; while (tw.nextNode()) nodos.push(tw.currentNode);
+  nodos.forEach(n => { const t = n.nodeValue.trim(); if (t && I18N[t] != null) n.nodeValue = n.nodeValue.replace(t, () => I18N[t]); });
+  ["aria-label", "title", "alt", "placeholder"].forEach(a => document.querySelectorAll(`[${a}]`).forEach(el => { const v = el.getAttribute(a).trim(); if (I18N[v] != null) el.setAttribute(a, I18N[v]); }));
+  document.querySelectorAll("[data-en]").forEach(el => el.innerHTML = el.dataset.en);
+}
+const plural = (n, uno, varios) => n === 1 ? uno : varios;
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MESES = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const SEQ = ["#d0faf6", "#b1e7e2", "#8ad4cd", "#56bfb6", "#04a69d", "#008a82", "#006c66", "#02524d", "#0a3835"];
+const DIV = ["#8a4a00", "#c66b00", "#e8a55c", "#f4dcbd", "#f5f4f0", "#c6e5e1", "#56bfb6", "#008a82", "#02524d"];
+const COLOR = { "CHIRPS v2": "--v2", "CHIRPS v3": "--v3", "PISCOp v3": "--pisco", "CHIRPS v3 SAT": "--v3", "CHIRPS v3 RNL": "--v3" };
+
+// formato de marca: coma decimal, espacio fino para miles, signo menos tipográfico (en inglés: punto decimal y coma de miles)
+function fmt(v, d = 0, signo = false) {
+  if (v == null || !isFinite(v)) return EN ? "n/a" : "s/d";
+  const neg = v < 0, a = Math.abs(v).toFixed(d).split(".");
+  a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : " ");
+  return (neg ? "−" : signo && v > 0 ? "+" : "") + a.join(EN ? "." : ",");
+}
+const pct = (v, signo = true) => fmt(v, 0, signo) + (EN ? "%" : " %");
+
+const st = { prod: "CHIRPS v3", est: "112056", capa: "anual", med: "sesgo", pisco: false, vista: "mapa" };
+const E = id => D.estaciones.find(e => e.id === id);
+
+function lerp(stops, t) {
+  t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  const i = Math.min(Math.floor(t), stops.length - 2), f = t - i;
+  const h = s => [1, 3, 5].map(k => parseInt(s.slice(k, k + 2), 16));
+  const a = h(stops[i]), b = h(stops[i + 1]);
+  return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(",")})`;
+}
+
+// ---------- cifras de cabecera ----------
+function cifras() {
+  const p = D.pixeles[st.prod];
+  $("#cifras").innerHTML = [
+    [fmt(p.pixeles), EN ? `${st.prod} ${plural(p.pixeles, "pixel", "pixels")} in the basin` : `${plural(p.pixeles, "píxel", "píxeles")} de ${st.prod} en la cuenca`],
+    ["15", T("estaciones SENAMHI, una por píxel")],
+    [fmt(p.km, 1) + " km", T("de lado por píxel")],
+    [pct(100 * p.frac1200, false), T("de la cuenca con más de 1 200 mm y sin estaciones")],
+  ].map(([b, s]) => `<div class="cifra"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+
+// ---------- mapa ----------
+const cv = $("#mapa"), tip = $("#tip");
+let geo = null;
+function mapa() {
+  const g = D.grillas[st.prod], g2 = D.grillas["CHIRPS v2"], g3 = D.grillas["CHIRPS v3"];
+  const mismaGrilla = g2.nx === g3.nx && g2.ny === g3.ny && g2.lon0 === g3.lon0 && g2.lat0 === g3.lat0;
+  const dif = st.capa === "dif" && mismaGrilla;
+  const W = cv.clientWidth, kx = Math.cos(12 * Math.PI / 180);
+  const lonMin = g.lon0 - g.d / 2, latMax = g.lat0 + g.d / 2;
+  const s = W / (g.nx * g.d * kx), H = Math.round(g.ny * g.d * s);
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const X = lon => (lon - lonMin) * kx * s, Y = lat => (latMax - lat) * s;
+  c.fillStyle = css("--bg"); c.fillRect(0, 0, W, H);
+  const pw = g.d * kx * s, ph = g.d * s;
+  for (let i = 0; i < g.ny; i++) for (let j = 0; j < g.nx; j++) {
+    const k = i * g.nx + j;
+    let v = g.v[k]; if (v < 0) continue;
+    if (dif) { if (g2.v[k] < 0 || g3.v[k] < 0) continue; c.fillStyle = lerp(DIV, (g3.v[k] - g2.v[k] + 400) / 800); }
+    else c.fillStyle = lerp(SEQ, (v - 400) / 1000);
+    c.fillRect(j * pw, i * ph, pw + 0.6, ph + 0.6);
+  }
+  const linea = (pts, col, w) => { c.beginPath(); pts.forEach(([x, y], n) => n ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))); c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
+  D.rios.forEach(r => linea(r, css("--agua"), 0.9));
+  D.cuenca.forEach(r => linea(r, css("--ink"), 1.4));
+  c.lineWidth = 1.3;
+  D.historicas.forEach(h => { c.beginPath(); c.arc(X(h.lon), Y(h.lat), 4, 0, 7); c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = "#132019"; c.stroke(); });
+  const ix = X(D.igp.lon), iy = Y(D.igp.lat);
+  c.save(); c.translate(ix + 7, iy + 7); c.rotate(Math.PI / 4); c.fillStyle = css("--igp"); c.fillRect(-4.5, -4.5, 9, 9); c.restore();
+  const pts = [];
+  D.estaciones.forEach(e => {
+    const x = X(e.lon), y = Y(e.lat), sel = e.id === st.est;
+    if (sel) { // píxel de la estación
+      const j = Math.round((e.lon - g.lon0) / g.d), i = Math.round((g.lat0 - e.lat) / g.d);
+      c.strokeStyle = "#132019"; c.lineWidth = 2; c.strokeRect(j * pw, i * ph, pw, ph);
+      c.strokeStyle = "#ffffff"; c.lineWidth = 1; c.strokeRect(j * pw - 2, i * ph - 2, pw + 4, ph + 4);
+    }
+    c.beginPath(); c.arc(x, y, sel ? 7.5 : 6, 0, 7); c.fillStyle = css("--senamhi"); c.fill();
+    c.lineWidth = 2; c.strokeStyle = "#ffffff"; c.stroke();
+    c.font = `${sel ? 700 : 500} 12px ${css("--sans")}`; c.lineWidth = 4; c.lineJoin = "round"; c.strokeStyle = css("--map-halo");  // un solo halo de 2 px
+    const izq = ["472D9030", "111046", "112056"].includes(e.id), tx = izq ? x - 11 : x + 11;
+    c.textAlign = izq ? "right" : "left"; c.strokeText(e.nombre, tx, y + 4); c.fillStyle = css("--map-label"); c.fillText(e.nombre, tx, y + 4);
+    pts.push({ id: e.id, x, y });
+  });
+  geo = { g, s, kx, lonMin, latMax, pw, ph, pts, dif };
+  // leyenda
+  const stops = dif ? DIV : SEQ, n = stops.length;
+  const grad = `linear-gradient(to right, ${stops.map((x, k) => `${x} ${(100 * k / (n - 1)).toFixed(0)}%`).join(",")})`;
+  const ticks = dif ? [-400, -200, 0, 200, 400].map(v => fmt(v, 0, true)) : [400, 650, 900, 1150, 1400].map(v => fmt(v));
+  $("#ley").innerHTML = `<span>${dif ? T("Diferencia de lluvia anual, CHIRPS v3 menos v2, mm") : EN ? `${st.prod} mean annual rainfall, 2017–2025, mm` : `Lluvia media anual ${st.prod}, 2017–2025, mm`}</span>
+    <div class="barra" style="background:${grad}"></div><div class="ticks">${ticks.map(t => `<span>${t}</span>`).join("")}</div>`;
+  const p = D.pixeles[st.prod];
+  $("#mapa-tit").textContent = dif ? T("Dónde cambia la lluvia entre versiones") : EN ? `One rainfall value every ${fmt(p.km, 1)} km` : `Un dato de lluvia cada ${fmt(p.km, 1)} km`;
+  $("#mapa-lead").textContent = dif
+    ? T("Tonos verdes: v3 da más lluvia que v2; tonos ocres: menos. Pasa el cursor sobre un píxel para ver los dos valores.")
+    : EN ? `${st.prod} covers the basin with ${fmt(p.pixeles)} ${plural(p.pixeles, "pixel", "pixels")}. In the eastern strip, where the satellite gives more than 1,200 mm per year, there are no stations. Hover to read each pixel.`
+    : `${st.prod} cubre la cuenca con ${fmt(p.pixeles)} ${plural(p.pixeles, "píxel", "píxeles")}. En la franja oriental, donde el satélite da más de 1 200 mm al año, no hay ninguna estación. Pasa el cursor para leer cada píxel.`;
+}
+cv.addEventListener("mousemove", ev => {
+  if (!geo) return;
+  const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  const cerca = geo.pts.find(p => Math.hypot(p.x - mx, p.y - my) < 10);
+  cv.style.cursor = cerca ? "pointer" : "crosshair";
+  const j = Math.floor(mx / geo.pw), i = Math.floor(my / geo.ph), k = i * geo.g.nx + j;
+  let txt = "";
+  if (cerca) txt = `${E(cerca.id).nombre} · ${fmt(E(cerca.id).alt)} m · ${EN ? "click to view" : "clic para ver"}`;
+  else if (j >= 0 && i >= 0 && j < geo.g.nx && i < geo.g.ny && geo.g.v[k] >= 0) {
+    const v2 = D.grillas["CHIRPS v2"].v[k], v3 = D.grillas["CHIRPS v3"].v[k];
+    txt = geo.dif ? `v3 ${fmt(v3)} · v2 ${fmt(v2)} · ${fmt(v3 - v2, 0, true)} mm` : `${fmt(geo.g.v[k])} ${EN ? "mm/year" : "mm/año"}`;
+    txt += ` · ${fmt(geo.g.lat0 - i * geo.g.d, 2)}°, ${fmt(geo.g.lon0 + j * geo.g.d, 2)}°`;
+  }
+  tip.hidden = !txt; tip.textContent = txt; tip.style.left = mx + "px"; tip.style.top = my + "px";
+});
+cv.addEventListener("mouseleave", () => tip.hidden = true);
+cv.addEventListener("click", ev => {
+  const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  const p = geo && geo.pts.find(p => Math.hypot(p.x - mx, p.y - my) < 12);
+  if (p) { set({ est: p.id }); verVista("est"); }
+});
+
+// ---------- estación ----------
+function calif(kge) { return kge >= 0.75 ? ["ok", T("bueno")] : kge >= 0.5 ? ["warn", T("aceptable")] : ["bad", T("débil")]; }
+function estacion() {
+  const e = E(st.est), m = e.mensual[st.prod];
+  $("#est-tit").textContent = `${e.nombre} · ${fmt(e.alt)} m · ${st.prod}`;
+  $("#est-nota").hidden = !e.nota; $("#est-nota").textContent = T(e.nota);
+  const [cl, ct] = calif(m.kge);
+  $("#kpis").innerHTML = [
+    [T("Lluvia anual estación"), fmt(e.anual["Estación"]) + " mm", ""],
+    [EN ? `${st.prod} annual rainfall` : `Lluvia anual ${st.prod}`, fmt(e.anual[st.prod]) + " mm", ""],
+    [T("Sesgo"), pct(m.sesgo), Math.abs(m.sesgo) <= 10 ? `<span class="pill ok">${EN ? "±10%" : "±10 %"}</span>` : `<span class="pill ${Math.abs(m.sesgo) <= 20 ? "warn" : "bad"}">${T(m.sesgo < 0 ? "subestima" : "sobrestima")}</span>`],
+    [T("KGE mensual"), fmt(m.kge, 2), `<span class="pill ${cl}">${ct}</span>`],
+    [T("Correlación r"), fmt(m.r, 2), ""],
+    [T("Meses comparados"), fmt(e.meses), ""],
+  ].map(([k, v, p]) => `<div class="kpi"><span class="k">${k}</span><span class="v">${v}</span>${p}</div>`).join("");
+  // ciclo anual
+  const series = [st.prod].concat(st.pisco ? ["PISCOp v3"] : []);
+  const vmax = Math.max(...e.clim["Estación"], ...series.flatMap(s => e.clim[s]));
+  const top = Math.ceil(vmax / 50) * 50, W = 520, H = 250, L = 38, B = 22, TM = 8, R = 8;
+  const x = i => L + (i + 0.5) * (W - L - R) / 12, y = v => TM + (H - TM - B) * (1 - v / top), bw = (W - L - R) / 12 * 0.62;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${EN ? "Annual rainfall cycle at" : "Ciclo anual de lluvia en"} ${e.nombre}">`;
+  for (let v = 0; v <= top; v += 50) s += `<line class="eje" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  e.clim["Estación"].forEach((v, i) => s += `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}" fill="var(--senamhi)" opacity=".35"><title>${MESES[i]}: ${fmt(v)} mm</title></rect>`);
+  MESES.forEach((m, i) => s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${m}</text>`);
+  series.forEach(sr => {
+    const col = `var(${COLOR[sr]})`, v = e.clim[sr];
+    s += `<polyline fill="none" stroke="${col}" stroke-width="2.4" points="${v.map((a, i) => `${x(i)},${y(a)}`).join(" ")}"/>`;
+    v.forEach((a, i) => s += `<circle cx="${x(i)}" cy="${y(a)}" r="3.2" fill="${col}"><title>${sr} ${MESES[i]}: ${fmt(a)} mm</title></circle>`);
+  });
+  $("#clim").innerHTML = s + "</svg>";
+  $("#clim-ley").innerHTML = `<span><i style="background:var(--senamhi);opacity:.35"></i>${T("Estación")}</span>` +
+    series.map(sr => `<span><i style="background:var(${COLOR[sr]});height:3px;vertical-align:3px"></i>${sr}</span>`).join("");
+  // diario
+  const ks = ["CHIRPS v2", "CHIRPS v3 SAT", "CHIRPS v3 RNL"], W2 = 380, rowH = 52, H2 = ks.length * rowH + 26, L2 = 104;
+  const xx = v => L2 + (W2 - L2 - 40) * v;
+  let d = `<svg viewBox="0 0 ${W2} ${H2}" width="100%" role="img" aria-label="${T("Días de lluvia detectados y falsas alarmas")}">`;
+  [0, .25, .5, .75, 1].forEach(t => d += `<line class="eje" x1="${xx(t)}" x2="${xx(t)}" y1="4" y2="${H2 - 20}"/><text x="${xx(t)}" y="${H2 - 6}" text-anchor="middle">${fmt(100 * t)}</text>`);
+  ks.forEach((k, n) => {
+    const v = e.diario[k], y0 = 8 + n * rowH, act = k === "CHIRPS v2" ? st.prod === "CHIRPS v2" : st.prod === "CHIRPS v3";
+    const col = `var(${k === "CHIRPS v2" ? "--v2" : "--v3"})`;
+    d += `<text x="${L2 - 8}" y="${y0 + 15}" text-anchor="end" style="font-weight:${act ? 700 : 400};fill:var(--ink)">${k.replace("CHIRPS ", "")}</text>`;
+    d += `<rect x="${L2}" y="${y0 + 4}" width="${xx(v.pod) - L2}" height="15" fill="${col}" opacity="${act ? 1 : .45}"/><text x="${xx(v.pod) + 5}" y="${y0 + 16}">${fmt(100 * v.pod)} ${T("detect.")}</text>`;
+    d += `<rect x="${L2}" y="${y0 + 23}" width="${xx(v.far) - L2}" height="11" fill="var(--alerta)" opacity="${act ? .7 : .3}"/><text x="${xx(v.far) + 5}" y="${y0 + 33}">${fmt(100 * v.far)} ${T("f. alarma")}</text>`;
+  });
+  $("#diario").innerHTML = d + "</svg>";
+}
+
+// ---------- tablero ----------
+const COLS = [
+  ["Mensual · KGE", "v2", e => e.mensual["CHIRPS v2"].kge, v => (v + 0.2) / 1.2, v => fmt(v, 2), "CHIRPS v2"],
+  ["Mensual · KGE", "v3", e => e.mensual["CHIRPS v3"].kge, v => (v + 0.2) / 1.2, v => fmt(v, 2), "CHIRPS v3"],
+  ["Mensual · sesgo", "v2", e => e.mensual["CHIRPS v2"].sesgo, v => 1 - Math.min(Math.abs(v), 40) / 40, v => pct(v), "CHIRPS v2"],
+  ["Mensual · sesgo", "v3", e => e.mensual["CHIRPS v3"].sesgo, v => 1 - Math.min(Math.abs(v), 40) / 40, v => pct(v), "CHIRPS v3"],
+  ["Diario · detectados", "v2", e => e.diario["CHIRPS v2"].pod, v => v, v => pct(100 * v, false), "CHIRPS v2"],
+  ["Diario · detectados", "v3 SAT", e => e.diario["CHIRPS v3 SAT"].pod, v => v, v => pct(100 * v, false), "CHIRPS v3"],
+  ["Diario · detectados", "v3 RNL", e => e.diario["CHIRPS v3 RNL"].pod, v => v, v => pct(100 * v, false), "CHIRPS v3"],
+  ["Diario · falsas alarmas", "v2", e => e.diario["CHIRPS v2"].far, v => 1 - v, v => pct(100 * v, false), "CHIRPS v2"],
+  ["Diario · falsas alarmas", "v3 SAT", e => e.diario["CHIRPS v3 SAT"].far, v => 1 - v, v => pct(100 * v, false), "CHIRPS v3"],
+  ["Diario · falsas alarmas", "v3 RNL", e => e.diario["CHIRPS v3 RNL"].far, v => 1 - v, v => pct(100 * v, false), "CHIRPS v3"],
+];
+function tablero() {
+  const grupos = []; COLS.forEach(c => { const g = grupos[grupos.length - 1]; g && g[0] === c[0] ? g[1]++ : grupos.push([c[0], 1]); });
+  let h = `<thead><tr><th class="g"></th>${grupos.map(([g, n]) => `<th class="g" colspan="${n}">${T(g)}</th>`).join("")}</tr>`;
+  h += `<tr><th style="text-align:left">${T("Estación")}</th>${COLS.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>`;
+  D.estaciones.forEach(e => {
+    h += `<tr data-id="${e.id}" class="${e.id === st.est ? "sel" : ""}"><td class="n">${e.nombre}</td>`;
+    COLS.forEach(c => {
+      const v = c[2](e), q = Math.max(0, Math.min(1, c[3](v)));
+      h += `<td class="${c[5] === st.prod ? "col-sel" : ""}" style="background:${lerp(SEQ.slice(0, 8), q)};color:${q > 0.55 ? "#ffffff" : "#132019"}">${c[4](v)}</td>`;
+    });
+    h += "</tr>";
+  });
+  $("#tablero").innerHTML = h + "</tbody>";
+  $("#tablero").querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => set({ est: tr.dataset.id }));
+}
+
+// ---------- corrección ----------
+const ESC = [
+  ["sin estación (LOO)", "crudo", "Sin corregir"],
+  ["sin estación (LOO)", "red", "Factor común de las vecinas"],
+  ["sin estación (LOO)", "idw", "Factor de las vecinas por distancia"],
+  ["con estación (temporal)", "crudo", "Sin corregir"],
+  ["con estación (temporal)", "local_2017_2020", "Factor de la propia estación, 2017–2020"],
+  ["con estación (histórica)", "crudo", "Sin corregir"],
+  ["con estación (histórica)", "local_historico", "Factor de la serie histórica, 2001–2014"],
+];
+const GRUPO = { "sin estación (LOO)": "Sin estación en el sitio · 5 estaciones, 2017–2025", "con estación (temporal)": "Con estación propia · evaluado en 2021–2025", "con estación (histórica)": "Con serie histórica · Jauja y Huayao, 2017–2025" };
+function correccion() {
+  const med = st.med, fila = (es, me) => D.correccion.find(r => r.escenario === es && r.producto === st.prod && r.metodo === me);
+  $("#cor-tit").textContent = EN ? `Correcting ${st.prod} with stations` : `Corregir ${st.prod} con estaciones`;
+  const vals = ESC.map(([es, me]) => fila(es, me)[med]), top = med === "kge" ? 1 : Math.ceil(Math.max(...vals) / 5) * 5;
+  const W = 640, L = 250, R = 56, rowH = 26, gap = 22;
+  let y = 6, s = "", prev = null;
+  const x = v => L + (W - L - R) * v / top;
+  ESC.forEach(([es, me, et], n) => {
+    if (es !== prev) { y += prev ? gap : 0; s += `<text x="0" y="${y + 12}" style="font-family:var(--sans);font-weight:600;fill:var(--ink);font-size:12px">${T(GRUPO[es])}</text>`; y += 20; prev = es; }
+    const v = fila(es, me)[med], base = me === "crudo";
+    s += `<text x="${L - 8}" y="${y + 13}" text-anchor="end" style="font-family:var(--sans);font-size:12px">${T(et)}</text>`;
+    s += `<rect x="${L}" y="${y + 2}" width="${Math.max(1, x(v) - L)}" height="15" fill="var(${COLOR[st.prod]})" opacity="${base ? .35 : 1}"><title>${T(et)}: ${med === "kge" ? fmt(v, 2) : pct(v, false)}</title></rect>`;
+    s += `<text x="${x(v) + 6}" y="${y + 14}" style="fill:var(--ink)">${med === "kge" ? fmt(v, 2) : pct(v, false)}</text>`;
+    y += rowH;
+  });
+  const H = y + 26;
+  const ticks = med === "kge" ? [0, .25, .5, .75, 1] : Array.from({ length: top / 5 + 1 }, (_, i) => i * 5);
+  let ej = ticks.map(t => `<line class="eje" x1="${x(t)}" x2="${x(t)}" y1="26" y2="${H - 20}"/><text x="${x(t)}" y="${H - 6}" text-anchor="middle">${med === "kge" ? fmt(t, 2) : fmt(t)}</text>`).join("");
+  $("#cor").innerHTML = `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:520px" role="img" aria-label="${T("Resultado de la corrección")}">${ej}${s}
+    <text x="${W - R}" y="${H - 6}" text-anchor="end" style="font-family:var(--sans)">${T(med === "kge" ? "KGE mediano (más alto es mejor)" : "Sesgo medio sin signo (más bajo es mejor)")}</text></svg></div>`;
+  const r = (es, me) => fila(es, me).sesgo;
+  $("#cor-cards").innerHTML = [
+    ["Sin estación en el sitio", EN ? `With the neighbouring stations' factor, the bias goes from ${pct(r("sin estación (LOO)", "crudo"), false)} to ${pct(r("sin estación (LOO)", "red"), false)}. The error changes sign from one site to another, so one station's factor does not work for another.` : `Con el factor de las vecinas, el sesgo pasa de ${pct(r("sin estación (LOO)", "crudo"), false)} a ${pct(r("sin estación (LOO)", "red"), false)}. El error cambia de signo de un sitio a otro, así que el factor de una estación no sirve para otra.`],
+    ["Con estación propia", EN ? `Four years of the on-site station lower the bias from ${pct(r("con estación (temporal)", "crudo"), false)} to ${pct(r("con estación (temporal)", "local_2017_2020"), false)} in the following years.` : `Cuatro años de la estación del sitio bajan el sesgo de ${pct(r("con estación (temporal)", "crudo"), false)} a ${pct(r("con estación (temporal)", "local_2017_2020"), false)} en los años siguientes.`],
+    ["Con serie histórica", EN ? `A factor calculated with 2001–2014 still works a decade later: ${pct(r("con estación (histórica)", "crudo"), false)} uncorrected, ${pct(r("con estación (histórica)", "local_historico"), false)} corrected.` : `Un factor calculado con 2001–2014 sigue sirviendo una década después: ${pct(r("con estación (histórica)", "crudo"), false)} sin corregir, ${pct(r("con estación (histórica)", "local_historico"), false)} corregido.`],
+  ].map(([t, x]) => `<div class="card"><b>${T(t)}</b>${x}</div>`).join("");
+}
+
+// ---------- reactividad ----------
+const render = { mapa, est: estacion, tab: tablero, cor: correccion, met: () => {} };
+function verVista(v) {
+  st.vista = v;
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll(".vista").forEach(s => s.hidden = s.id !== "v-" + v);
+  render[v]();
+}
+function set(cambio) {
+  Object.assign(st, cambio);
+  $("#est").value = st.est;
+  const vista = $("#v-" + st.vista);
+  vista.classList.add("recalc");
+  setTimeout(() => { cifras(); render[st.vista](); vista.classList.remove("recalc"); }, 120);
+}
+$("#est").innerHTML = D.estaciones.map(e => `<option value="${e.id}">${e.nombre} (${fmt(e.alt)} m)</option>`).join("");
+$("#est").value = st.est;
+$("#est").onchange = ev => set({ est: ev.target.value });
+document.querySelectorAll("input[name=prod]").forEach(i => i.onchange = () => set({ prod: i.value }));
+document.querySelectorAll("input[name=capa]").forEach(i => i.onchange = () => { if (st.vista !== "mapa") verVista("mapa"); set({ capa: i.value }); });
+document.querySelectorAll("input[name=med]").forEach(i => i.onchange = () => { if (st.vista !== "cor") verVista("cor"); set({ med: i.value }); });
+$("#pisco").onchange = ev => { if (st.vista !== "est") verVista("est"); set({ pisco: ev.target.checked }); };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => verVista(b.dataset.v));
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => st.vista === "mapa" && mapa(), 150); });
+window.addEventListener("temacambio", () => render[st.vista]());
+cifras(); mapa();
+})();
+</script>

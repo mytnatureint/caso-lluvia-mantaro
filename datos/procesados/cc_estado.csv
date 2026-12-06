@@ -1,0 +1,6 @@
+id,nombre,razon_vecinas_anios_sin_marca,meses_comunes_sin_marca,razon_vecinas_anios_en_revision,meses_validos_2017_2025,meses_validos_fuera_de_revision,dias_menor1mm_mediana,estado,nota,anios_en_revision
+110037,Cerro de Pasco,1.1896,33.0000,2.3605,84,55,8.0000,aceptada con nota,"años 2019, 2020, 2021, 2022 en revisión por lecturas enteras y salto de doble masa (o sin meses para probarlo); lecturas enteras sin salto de doble masa en 2018; casi no registra lluvias menores que 1 mm (mediana 8 días al año)",2019 2020 2021 2022
+472D9030,Marcapomacocha,,,,88,88,51.4227,aceptada,,
+111046,La Oroya,,,,101,101,27.1202,aceptada,,
+111005,Jauja,,,,96,96,39.3556,aceptada,,
+112056,Huayao,,,,94,94,46.0000,aceptada,,

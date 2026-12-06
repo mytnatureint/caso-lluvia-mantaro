@@ -1,0 +1,103 @@
+{
+ "producto": {
+  "PISCOp v3": {
+   "tamano_pixel_grados": 0.09999999999999432,
+   "tamano_pixel_km": [
+    10.9,
+    11.1
+   ],
+   "pixeles_en_cuenca": 284,
+   "pixeles_con_estacion": 15,
+   "frac_pixeles_con_estacion": 0.0528169014084507,
+   "frac_cuenca_mas_de_1200": 0.11619718309859155,
+   "estaciones_en_pixeles_de_mas_de_1200": 0,
+   "max_en_pixel_con_estacion": 1080.6378173828125,
+   "estacion_max": "Cerro De Pasco",
+   "media_cuenca_mm": 975.7554931640625,
+   "max_cuenca_mm": 6450.37353515625,
+   "lluvia_en_pixel_de_estacion": {
+    "Acobamba": 746.6146850585938,
+    "Acostambo": 649.5554809570312,
+    "Carhuacayan": 1025.0208740234375,
+    "Huancalpi": 929.0073852539062,
+    "Ingenio": 756.397705078125,
+    "Lircay": 805.1947021484375,
+    "Salcabamba": 811.1737670898438,
+    "Santa Ana": 799.619873046875,
+    "Viques": 672.8388061523438,
+    "Yantac": 825.5748901367188,
+    "Cerro De Pasco": 1080.6378173828125,
+    "Huayao": 715.2989501953125,
+    "Jauja": 773.4956665039062,
+    "La Oroya": 717.4104614257812,
+    "Marcapomacocha": 1010.0068969726562
+   }
+  },
+  "CHIRPS v2": {
+   "tamano_pixel_grados": 0.05000000074505806,
+   "tamano_pixel_km": [
+    5.4,
+    5.6
+   ],
+   "pixeles_en_cuenca": 1147,
+   "pixeles_con_estacion": 15,
+   "frac_pixeles_con_estacion": 0.013077593722755012,
+   "frac_cuenca_mas_de_1200": 0.07672188317349608,
+   "estaciones_en_pixeles_de_mas_de_1200": 0,
+   "max_en_pixel_con_estacion": 1093.872802734375,
+   "estacion_max": "Cerro De Pasco",
+   "media_cuenca_mm": 883.6857299804688,
+   "max_cuenca_mm": 1859.9991455078125,
+   "lluvia_en_pixel_de_estacion": {
+    "Acobamba": 851.9609375,
+    "Acostambo": 815.92431640625,
+    "Carhuacayan": 741.0567626953125,
+    "Huancalpi": 864.889404296875,
+    "Ingenio": 957.2863159179688,
+    "Lircay": 785.16162109375,
+    "Salcabamba": 979.2109985351562,
+    "Santa Ana": 819.0165405273438,
+    "Viques": 783.156494140625,
+    "Yantac": 650.25341796875,
+    "Cerro De Pasco": 1093.872802734375,
+    "Huayao": 829.6123657226562,
+    "Jauja": 735.7389526367188,
+    "La Oroya": 654.119384765625,
+    "Marcapomacocha": 670.9051513671875
+   }
+  },
+  "CHIRPS v3": {
+   "tamano_pixel_grados": 0.05000000074505806,
+   "tamano_pixel_km": [
+    5.4,
+    5.6
+   ],
+   "pixeles_en_cuenca": 1147,
+   "pixeles_con_estacion": 15,
+   "frac_pixeles_con_estacion": 0.013077593722755012,
+   "frac_cuenca_mas_de_1200": 0.06800348735832606,
+   "estaciones_en_pixeles_de_mas_de_1200": 0,
+   "max_en_pixel_con_estacion": 1086.759033203125,
+   "estacion_max": "Cerro De Pasco",
+   "media_cuenca_mm": 865.318603515625,
+   "max_cuenca_mm": 2194.6875,
+   "lluvia_en_pixel_de_estacion": {
+    "Acobamba": 758.9141845703125,
+    "Acostambo": 744.491943359375,
+    "Carhuacayan": 802.578125,
+    "Huancalpi": 907.4088745117188,
+    "Ingenio": 713.8679809570312,
+    "Lircay": 876.0280151367188,
+    "Salcabamba": 694.8394775390625,
+    "Santa Ana": 767.3876953125,
+    "Viques": 682.20263671875,
+    "Yantac": 666.1841430664062,
+    "Cerro De Pasco": 1086.759033203125,
+    "Huayao": 735.8184814453125,
+    "Jauja": 618.6027221679688,
+    "La Oroya": 564.4013061523438,
+    "Marcapomacocha": 902.2518310546875
+   }
+  }
+ }
+}
